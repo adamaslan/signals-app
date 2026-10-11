@@ -27,3 +27,4 @@ fine; env var *values* never appear.
 | Date | Entry | Repo(s) | Subject |
 |---|---|---|---|
 | 2026-09-29 | [pr39-rebase-coderabbit](2026-09-29-pr39-rebase-coderabbit.md) | signals-app | PR #39 (/v1 integration API) rebase + 2 CodeRabbit rounds; cloud signal-scan never exercises the new /v1 code path |
+| 2026-10-11 | [swing-grid-openrouter-e2e](2026-10-11-swing-grid-openrouter-e2e.md) | signals-app, holdemfoldem | PRs #49/#20 swing_grid + /api/thesis swing; one-run OpenRouter e2e; dead default model |
