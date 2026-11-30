@@ -3,6 +3,7 @@
 Branch `feat/graded-confluence` in `signals-app`, worktree `~/code/signals-app-graded`, pushed to origin.
 No PR is open (the repo is at the 3-PR cap: #43, #44, #45). Spec: `homebase/docs/states-and-near-a-level-as-signals-2026-10-06.md` §8.3.
 Longer reference: `docs/graded-confluence-rollout-2026-10-06.md` (status, deviations, caveats, full steps).
+All databases, ranked by security need, plus proprietary-data exposure and a hardening checklist: `docs/db-permissions-landscape-2026-10-06.md`.
 
 ## What was done
 
@@ -18,7 +19,7 @@ Longer reference: `docs/graded-confluence-rollout-2026-10-06.md` (status, deviat
 | P7 | Machinery only: `SIGNALS_RANKER=graded` refuses to start without thresholds derived from shadow data. **Not flipped** |
 | P8 | Rung-3 features and an AUC/leakage gate; smoke retrain not adopted. **No model published** |
 
-Tests: 495 passing. Nothing changes production behavior unless an env flag is set.
+Tests: 517 passing (re-run 2026-10-06 after `db_tool.py` and later commits; this line said 495 before). Nothing changes production behavior unless an env flag is set.
 
 ## Measured results
 
@@ -78,6 +79,16 @@ print(r.status_code, r.text[:60])
 ```
 Expect: `200 []`. At last check it returned 404.
 
+⚠️ **Add row-level security right after this migration.** The migration never runs `enable row level security`, and the anon key is public, so on Supabase the table would be readable and writable from a browser. The older internal tables are RLS-on with no policy. Paste:
+```bash
+pbcopy <<< 'alter table confluence_shadow enable row level security;' && echo copied
+```
+Expect: `copied`. Paste into the same SQL Editor. Verify (expects `401` or `403`, never `200`):
+```bash
+set -a && . ~/code/signals-app/.env && set +a && curl -s -o /dev/null -w "anon read: %{http_code}\n" -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" "$SUPABASE_URL/rest/v1/confluence_shadow?select=id&limit=1"
+```
+A read returns `200 []` for RLS-with-no-policy as well, so also run the write probe in `docs/db-permissions-landscape-2026-10-06.md` §3.1 step 2. The service-role writer bypasses RLS and is unaffected. The migration file itself is unedited.
+
 ### 3. Free a PR slot, then open the PR
 
 The repo has 3 open PRs. Merge or park #44 and #45 first (they contain P3 rows 3.1/3.5 and the Kumo removal; this branch will conflict in `config.py` and `detection/trend.py`, resolutions are small).
@@ -132,7 +143,7 @@ Expect: JSON and `wrote calibration/evidence/thresholds-<date>.json` (exits 1 wi
 ```bash
 cd ~/code/signals-app-graded && SIGNALS_RANKER=graded SIGNALS_THRESHOLDS_FILE=$(ls calibration/evidence/thresholds-*.json | tail -1) PYTHONPATH=src mamba run -n signals-app python scripts/scan_universe.py AAPL --period 1y --dry-run 2>&1 | tail -3
 ```
-Expect: a published/gated result line. Before flipping live: sweep the consumers listed in `docs/graded-confluence-rollout-2026-10-06.md` Step 7 (about 14 scripts still call `ConfluenceRanker` directly; web and mobile read the score on other scales), and re-run calibration on the `+graded` code version (`scripts/calibrate_supabase.py --help` first; its flags were not verified). Rollback: unset `SIGNALS_RANKER`.
+Expect: a published/gated result line (`--dry-run` exists on `scan_universe.py`: gate and log only, no LLM calls or writes). Before flipping live: sweep the consumers listed in `docs/graded-confluence-rollout-2026-10-06.md` Step 7 (about 14 scripts still call `ConfluenceRanker` directly; web and mobile read the score on other scales), and re-run calibration on the `+graded` code version (`scripts/calibrate_supabase.py --help` first; the one flag I checked is `--horizon-days`, the rest were not verified). Rollback: unset `SIGNALS_RANKER`.
 
 ### 8. Rung-3 retrain on the full universe (only after step 7)
 
@@ -140,12 +151,12 @@ No publish until it adopts:
 ```bash
 cd ~/code/signals-app-graded && PYTHONPATH=src:. mamba run -n signals-app python scripts/train_scorer.py --rung3 --horizon 20 --out /tmp/scorer-rung3.json --report-dir /tmp 2>&1 | tail -20
 ```
-Expect: `rung3 adopted` or `rung3 NOT adopted:` with reasons (AUC gain under 0.005, AUC over 0.60 as a leakage flag, or ship bar missed). The 60-symbol smoke was not adopted.
+Expect (`--rung3` and `--report-dir` confirmed in the argparse): `rung3 adopted` or `rung3 NOT adopted:` with reasons (AUC gain under 0.005, AUC over 0.60 as a leakage flag, or ship bar missed). The 60-symbol smoke was not adopted.
 
 ## DB commands (`scripts/db_tool.py`), ranked
 
 Added this session, tested against a fake runner (22 tests). **It could not be run against the live database:**
-`SUPABASE_ACCESS_TOKEN` in `~/code/signals-app/.env` returns 401 (expired or revoked), there is no `DATABASE_URL` for
+`SUPABASE_ACCESS_TOKEN` in `~/code/signals-app/.env` returns 401 (expired or revoked; re-confirmed 2026-10-06 against the Management API and via `db_tool.py status`), there is no `DATABASE_URL` for
 this project, and no Postgres driver is installed. The data is not precious (your call), so the only blocker on
 applying the migrations from the terminal is a working credential.
 
@@ -193,11 +204,11 @@ outward-action rules.
 | Needed for | Status | Check |
 |---|---|---|
 | GitHub: push branch, open and merge PRs, dispatch workflows (todos 3, 4) | **In place.** `gh` is logged in as `adamaslan` with scopes `repo` and `workflow`, and has admin on `adamaslan/signals-app` | `gh auth status` and `gh api repos/adamaslan/signals-app --jq .permissions` |
-| GitHub Actions secrets `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (todo 4 scan writes) | **In place** (both set 2026-08-19) | `gh secret list --repo adamaslan/signals-app` |
+| GitHub Actions secrets `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (todo 4 scan writes) | **In place** (both set 2026-08-19). The workflow also references `OPENROUTER_API_KEY`, which is **not** a repo secret; the last four scheduled runs succeeded anyway | `gh secret list --repo adamaslan/signals-app` |
 | Supabase service-role key in `~/code/signals-app/.env` (todos 1, 2, 4, 6, 7 read checks) | **In place** (names present; values never printed) | `grep -oE '^(SUPABASE_URL\|SUPABASE_SERVICE_ROLE_KEY)=' ~/code/signals-app/.env` |
 | A working DDL route to Supabase (todos 1, 2) | **Missing.** `SUPABASE_ACCESS_TOKEN` in `.env` returns 401, there is no `DATABASE_URL`, no Supabase CLI or `psql`. Either paste the SQL in the dashboard, or fix the token and use `scripts/db_tool.py` (section above) | Open the project in the dashboard and confirm the SQL Editor runs a write |
 | `pbcopy`, `mamba` env `signals-app`, network to yfinance (todos 1 to 8) | In place | `which pbcopy && mamba env list \| grep signals-app` |
-| Disk and CPU for the evaluator and retrain (todos 5, 8) | In place; `/tmp/sigcache` holds ~940 cached price files, cleared on reboot | `ls /tmp/sigcache \| wc -l` |
+| Disk and CPU for the evaluator and retrain (todos 5, 8) | In place; `/tmp/sigcache` holds ~950 cached price files (953 at last count), cleared on reboot | `ls /tmp/sigcache \| wc -l` |
 | A free slot under the 3-PR cap (todo 3) | **Missing.** #43, #44, #45 are open | `gh pr list --repo adamaslan/signals-app` |
 | Merge rights on #44 and #45 | In place (admin), but merging is your decision | |
 
