@@ -1,26 +1,26 @@
 "use client";
 
 import Link from "next/link";
+import { useDefaultUniverse } from "./useDefaultUniverse";
 import { useMemo } from "react";
 import { sortForHeatmap } from "@/lib/landing";
 import { SIGNAL_COLORS, SIGNAL_LABELS } from "@/lib/types";
 import { useLandingData } from "./LandingData";
-import { EmptyState, Section, SkeletonBlock } from "./Shared";
+import { EmptyState, Section, SectionLink, SkeletonBlock } from "./Shared";
 
 /** One 12px cell per published ticker (≤ ~1,000 DOM nodes), height-capped. */
 export function HeatmapPreview() {
   const { loaded, signals } = useLandingData();
+  const { href: universeHref } = useDefaultUniverse();
   const cells = useMemo(() => (signals ? sortForHeatmap(signals) : []), [signals]);
 
   return (
     <Section
       testId="landing-heatmap"
+      eyebrow="Market breadth"
       title="Market heatmap"
-      aside={
-        <Link href="/universe/" className="text-xs text-gray-500 hover:text-gray-300">
-          View full universe →
-        </Link>
-      }
+      description="Every published ticker at a glance — brighter cells mean higher confidence."
+      aside={<SectionLink href={universeHref}>Scan the full universe →</SectionLink>}
     >
       {!loaded ? (
         <SkeletonBlock height="h-32" />

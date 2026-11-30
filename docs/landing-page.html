@@ -1,0 +1,523 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #edf0f1;
+    --paper: #f7f9f9;
+    --ink: #0f171c;
+    --ink-2: #45545c;
+    --line: #cad3d7;
+    --grid: rgba(15, 23, 28, 0.045);
+    --accent: #2a45e0;
+    --accent-ink: #ffffff;
+    --accent-wash: rgba(42, 69, 224, 0.1);
+    --bull: #00a344;
+    --bear: #d50000;
+    --idle: #9aa8ae;
+
+    --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1216;
+      --paper: #121b21;
+      --ink: #e7eef1;
+      --ink-2: #93a4ad;
+      --line: #24323a;
+      --grid: rgba(231, 238, 241, 0.045);
+      --accent: #8497ff;
+      --accent-ink: #0c1216;
+      --accent-wash: rgba(132, 151, 255, 0.14);
+      --bull: #3ddc84;
+      --bear: #ff6b5e;
+      --idle: #5b6c75;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1216;
+    --paper: #121b21;
+    --ink: #e7eef1;
+    --ink-2: #93a4ad;
+    --line: #24323a;
+    --grid: rgba(231, 238, 241, 0.045);
+    --accent: #8497ff;
+    --accent-ink: #0c1216;
+    --accent-wash: rgba(132, 151, 255, 0.14);
+    --bull: #3ddc84;
+    --bear: #ff6b5e;
+    --idle: #5b6c75;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font: 16px/1.55 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+  .section { padding-block: clamp(48px, 8vw, 96px); }
+  .eyebrow {
+    font: 500 0.72rem/1 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: 1.25rem; line-height: 1.2; font-weight: 700; }
+  .lede { color: var(--ink-2); font-size: 1.0625rem; max-width: 58ch; margin: 16px 0 0; }
+  .mono { font-family: var(--font-mono); }
+
+  /* ── Header ─────────────────────────────── */
+  .topbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar__row { display: flex; align-items: center; gap: 24px; min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 1.25rem/1 var(--font-display); letter-spacing: -0.02em; }
+  .brand svg { width: 26px; height: 26px; }
+  .topbar__nav { display: none; gap: 24px; margin-left: auto; font-size: 0.9rem; color: var(--ink-2); }
+  .topbar__nav a { text-decoration: none; }
+  .topbar__nav a:hover { color: var(--ink); }
+  .topbar__cta { margin-left: auto; }
+  @media (min-width: 760px) {
+    .topbar__nav { display: flex; }
+    .topbar__cta { margin-left: 0; }
+  }
+
+  /* ── Buttons ────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font: 600 0.95rem/1 var(--font-body);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+  }
+  .btn--primary { background: var(--accent); color: var(--accent-ink); }
+  .btn--primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn--ghost { border-color: var(--line); background: var(--paper); color: var(--ink); }
+  .btn--ghost:hover { border-color: var(--ink-2); }
+  .btn--sm { padding: 9px 14px; font-size: 0.85rem; }
+
+  /* ── Hero ───────────────────────────────── */
+  .hero { padding-block: clamp(40px, 7vw, 88px) clamp(32px, 5vw, 56px); }
+  .hero__grid { display: grid; gap: clamp(32px, 5vw, 56px); align-items: center; }
+  @media (min-width: 940px) { .hero__grid { grid-template-columns: 1.05fr 1fr; } }
+  .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4rem); line-height: 1.02; font-weight: 700; }
+  .hero h1 mark {
+    background: none; color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.12em;
+  }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero__facts {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px;
+    margin: 40px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line);
+  }
+  @media (min-width: 560px) { .hero__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .hero__facts dt { font: 700 1.75rem/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .hero__facts dd { margin: 6px 0 0; font-size: 0.8rem; color: var(--ink-2); line-height: 1.35; }
+
+  /* verdict card */
+  .verdict {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: clamp(16px, 2.4vw, 24px);
+    box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(15, 23, 28, 0.35);
+  }
+  .verdict__head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .verdict__tag { font: 500 0.7rem/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+  .verdict__chart { display: block; width: 100%; height: auto; margin-top: 12px; }
+  .chart-grid { stroke: var(--line); stroke-width: 1; }
+  .chart-area { fill: var(--accent-wash); }
+  .chart-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .chart-up { fill: var(--bull); }
+  .chart-down { fill: var(--bear); }
+  .chart-dot { fill: var(--accent); stroke: var(--paper); stroke-width: 3; }
+  .chart-pill { fill: var(--ink); }
+  .chart-pill-text { fill: var(--paper); font: 500 12px var(--font-mono); }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.78rem; color: var(--ink-2); }
+  .chart-legend .up { color: var(--bull); }
+  .chart-legend .down { color: var(--bear); }
+
+  .votes { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+  .votes__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .votes__label { font-size: 0.85rem; color: var(--ink-2); }
+  .votes__label strong { color: var(--ink); font-weight: 600; }
+  .votes__cells { display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 3px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .votes__cells li { aspect-ratio: 1; border-radius: 2px; background: var(--idle); }
+  .votes__cells .b { background: var(--bull); }
+  .votes__cells .r { background: var(--bear); }
+  .gate {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 14px; padding: 6px 10px;
+    font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.04em;
+    border: 1px solid var(--bull); color: var(--bull); border-radius: 4px;
+  }
+
+  /* ── Where to start ─────────────────────── */
+  .steps { display: grid; gap: 32px; margin-top: 40px; }
+  @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } }
+  .step { border-top: 2px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; }
+  .step__verb { font: 500 0.75rem/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .step p { color: var(--ink-2); margin: 10px 0 0; }
+  .step ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 0.92rem; }
+  .step li { display: flex; gap: 10px; }
+  .step li::before { content: "→"; color: var(--accent); font-family: var(--font-mono); }
+  .step__link { margin-top: 20px; font-weight: 600; text-decoration: none; color: var(--accent); }
+  .step__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ── Pipeline ───────────────────────────── */
+  .band { background: var(--paper); border-block: 1px solid var(--line); }
+  .pipeline-scroll { overflow-x: auto; margin-top: 40px; padding-bottom: 8px; }
+  .pipeline { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(148px, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; min-width: 1040px; }
+  .stage { position: relative; padding: 18px 16px 18px 0; }
+  .stage::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--line); }
+  .stage::after { content: ""; position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+  .stage__layer { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.1em; color: var(--ink-2); margin-top: 8px; }
+  .stage__name { font: 700 1.1rem/1.2 var(--font-display); margin-top: 8px; }
+  .stage__note { font-size: 0.85rem; color: var(--ink-2); margin-top: 6px; }
+  .stage--gate::before { background: var(--bull); height: 4px; top: -1px; }
+  .stage--gate::after { background: var(--bull); width: 14px; height: 14px; top: -5px; }
+  .stage--gate .stage__name { color: var(--bull); }
+  .pipeline-note { margin: 24px 0 0; font-size: 0.95rem; color: var(--ink-2); max-width: 64ch; }
+  .pipeline-note strong { color: var(--ink); }
+
+  /* ── Verdict ladder ─────────────────────── */
+  .ladder-wrap { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 900px) { .ladder-wrap { grid-template-columns: 0.9fr 1.1fr; gap: 64px; } }
+  .ladder { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .ladder li { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .ladder__bar { height: 84px; border-radius: 4px; }
+  .ladder li:nth-child(1) .ladder__bar { background: #d50000; }
+  .ladder li:nth-child(2) .ladder__bar { background: #ff6d00; }
+  .ladder li:nth-child(3) .ladder__bar { background: #ffd740; }
+  .ladder li:nth-child(4) .ladder__bar { background: #69f0ae; }
+  .ladder li:nth-child(5) .ladder__bar { background: #00c853; }
+  .ladder li:nth-child(1) .ladder__bar { height: 84px; }
+  .ladder li:nth-child(2) .ladder__bar { height: 68px; }
+  .ladder li:nth-child(3) .ladder__bar { height: 52px; }
+  .ladder li:nth-child(4) .ladder__bar { height: 68px; }
+  .ladder li:nth-child(5) .ladder__bar { height: 84px; }
+  .ladder__name { font: 600 0.8rem/1.2 var(--font-body); text-align: center; }
+  .ladder__arrow { font: 500 0.75rem/1 var(--font-mono); text-align: center; color: var(--ink-2); }
+  .freshness { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--ink-2); }
+  .freshness li { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot--fresh { background: #00c853; }
+  .dot--aging { background: #ffd740; }
+  .dot--stale { background: #d50000; }
+
+  /* ── Uncertainty ────────────────────────── */
+  .proof { display: grid; gap: 36px; align-items: center; }
+  @media (min-width: 900px) { .proof { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  .proof__card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: clamp(16px, 2.4vw, 24px); }
+  .bucket { display: grid; grid-template-columns: 1fr; gap: 6px; padding-block: 14px; border-top: 1px solid var(--line); }
+  .bucket:first-of-type { border-top: 0; padding-top: 0; }
+  .bucket--thin { opacity: 0.55; }
+  .bucket__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .bucket__name { font-weight: 600; }
+  .bucket__stat { font: 500 0.82rem/1.3 var(--font-mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .bucket__stat b { color: var(--ink); font-weight: 500; }
+  .interval { display: block; width: 100%; height: 26px; }
+  .interval-axis { stroke: var(--line); stroke-width: 2; }
+  .interval-bar { stroke: var(--accent); stroke-width: 8; stroke-linecap: round; }
+  .interval-dot { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+  .proof__caption { margin: 14px 0 0; font-size: 0.78rem; color: var(--ink-2); }
+
+  /* ── Local-first ────────────────────────── */
+  .local { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .local { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  .local dl { margin: 0; display: grid; gap: 0; }
+  .local dl div { padding-block: 16px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+  .local dl div:last-child { border-bottom: 1px solid var(--line); }
+  .local dt { font-weight: 600; }
+  .local dd { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
+
+  /* ── Closing ────────────────────────────── */
+  .closing { background: var(--accent); color: var(--accent-ink); }
+  .closing .eyebrow { color: inherit; opacity: 0.75; }
+  .closing__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+  .closing p { margin: 14px 0 0; max-width: 52ch; opacity: 0.85; }
+  .closing .btn { background: var(--accent-ink); color: var(--accent); }
+  .closing .btn:hover { transform: translateY(-1px); }
+  .closing .btn--ghost { background: transparent; color: var(--accent-ink); border-color: currentColor; opacity: 0.9; }
+
+  footer { padding-block: 32px 48px; font-size: 0.82rem; color: var(--ink-2); }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+  .foot p { margin: 0; max-width: 62ch; }
+  .foot a { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+    .btn--primary:hover, .closing .btn:hover { transform: none; }
+  }
+</style>
+
+<header class="topbar">
+  <div class="wrap topbar__row">
+    <a class="brand" href="#top" aria-label="Signals home">
+      <svg viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="5" fill="var(--ink)"/>
+        <polyline points="5,18 10,12 14,15 21,7" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Signals
+    </a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <a href="#start">Where to start</a>
+      <a href="#pipeline">How it works</a>
+      <a href="#verdicts">Verdicts</a>
+      <a href="#proof">Track record</a>
+    </nav>
+    <a class="btn btn--primary btn--sm topbar__cta" href="https://adamaslan.github.io/signals-app/">Open the app</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow">Technical signal analysis</p>
+        <h1>Eighteen detectors vote on every ticker. <mark>Only the strong opinions</mark> survive.</h1>
+        <p class="lede">A gate throws out the weak calls before any AI spend. What's left arrives with evidence, counter-evidence, and a confidence you can check against history.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://adamaslan.github.io/signals-app/universe/">Scan 954 tickers →</a>
+          <a class="btn btn--ghost" href="#pipeline">See how a signal is made</a>
+        </div>
+        <dl class="hero__facts">
+          <div><dt>954</dt><dd>tickers in the default universe</dd></div>
+          <div><dt>18</dt><dd>technical detectors voting</dd></div>
+          <div><dt>6</dt><dd>timeframes per ticker</dd></div>
+          <div><dt>0</dt><dd>accounts needed to start</dd></div>
+        </dl>
+      </div>
+
+      <figure class="verdict" style="margin:0">
+        <div class="verdict__head">
+          <h3>Example verdict</h3>
+          <span class="verdict__tag">Illustrative · not a live signal</span>
+        </div>
+        <svg class="verdict__chart" viewBox="0 0 640 300" role="img" aria-label="Rising price line with five bullish detector markers and one bearish counter-signal, ending in a Buy verdict at 62 percent confidence.">
+          <g class="chart-grid">
+            <line x1="20" y1="50" x2="620" y2="50"/>
+            <line x1="20" y1="110" x2="620" y2="110"/>
+            <line x1="20" y1="170" x2="620" y2="170"/>
+            <line x1="20" y1="230" x2="620" y2="230"/>
+          </g>
+          <polygon class="chart-area" points="20,210 35,205 50,212 65,200 80,196 95,203 110,190 125,186 140,192 155,180 170,184 185,176 200,182 215,170 230,166 245,174 260,168 275,160 290,165 305,158 320,162 335,150 350,156 365,148 380,140 395,146 410,138 425,144 440,132 455,128 470,136 485,130 500,122 515,128 530,118 545,112 560,120 575,110 590,104 605,108 620,98 620,270 20,270"/>
+          <polyline class="chart-line" points="20,210 35,205 50,212 65,200 80,196 95,203 110,190 125,186 140,192 155,180 170,184 185,176 200,182 215,170 230,166 245,174 260,168 275,160 290,165 305,158 320,162 335,150 350,156 365,148 380,140 395,146 410,138 425,144 440,132 455,128 470,136 485,130 500,122 515,128 530,118 545,112 560,120 575,110 590,104 605,108 620,98"/>
+          <g class="chart-up">
+            <polygon points="230,180 224,192 236,192"/>
+            <polygon points="335,164 329,176 341,176"/>
+            <polygon points="440,146 434,158 446,158"/>
+            <polygon points="545,126 539,138 551,138"/>
+            <polygon points="125,200 119,212 131,212"/>
+          </g>
+          <polygon class="chart-down" points="470,118 464,106 476,106"/>
+          <circle class="chart-dot" cx="620" cy="98" r="7"/>
+          <rect class="chart-pill" x="470" y="40" width="150" height="28" rx="4"/>
+          <text class="chart-pill-text" x="483" y="58">BUY · 62% conf</text>
+        </svg>
+        <ul class="chart-legend">
+          <li><span class="up">▲</span> detector fires bullish</li>
+          <li><span class="down">▼</span> counter-signal, shown not hidden</li>
+        </ul>
+
+        <div class="votes">
+          <div class="votes__row">
+            <span class="votes__label"><strong>18 detectors:</strong> 11 bullish · 5 neutral · 2 bearish</span>
+          </div>
+          <ul class="votes__cells" aria-hidden="true">
+            <li class="b"></li><li class="b"></li><li class="b"></li><li class="b"></li><li class="b"></li><li class="b"></li>
+            <li class="b"></li><li class="b"></li><li class="b"></li><li class="b"></li><li class="b"></li>
+            <li></li><li></li><li></li><li></li><li></li>
+            <li class="r"></li><li class="r"></li>
+          </ul>
+          <span class="gate">✓ passes the publication gate → AI writes the evidence</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="wrap">
+      <p class="eyebrow">Where to start</p>
+      <h2>Read one name, scan the market, then check the record.</h2>
+      <p class="lede">The three features that carry the most value, in the order they build on each other.</p>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step__verb">Read</span>
+          <h3>Analyse any ticker</h3>
+          <p>One symbol across every timeframe, with the reasoning laid out next to the verdict.</p>
+          <ul>
+            <li>Multi-timeframe signal matrix</li>
+            <li>AI evidence and counter-evidence</li>
+            <li>Freshness and data-quality badges</li>
+          </ul>
+          <a class="step__link" href="https://adamaslan.github.io/signals-app/signal/?symbol=SPY&period=3mo">Deep dive SPY →</a>
+        </article>
+
+        <article class="step">
+          <span class="step__verb">Scan</span>
+          <h3>Scan the whole market</h3>
+          <p>The 954-ticker universe is seeded on first visit. Run it in one pass and see where the edge is.</p>
+          <ul>
+            <li>Heatmap grouped by direction</li>
+            <li>Filter by confidence and freshness</li>
+            <li>Drift view: what changed since the last run</li>
+          </ul>
+          <a class="step__link" href="https://adamaslan.github.io/signals-app/universe/">Open All Symbols →</a>
+        </article>
+
+        <article class="step">
+          <span class="step__verb">Verify</span>
+          <h3>Backtest before you trust</h3>
+          <p>Check whether signals actually worked on realized forward returns before you lean on the next one.</p>
+          <ul>
+            <li>Hit rates with 95% Wilson intervals</li>
+            <li>Per-universe backtests, cached</li>
+            <li>Every scan and backtest in one history</li>
+          </ul>
+          <a class="step__link" href="https://adamaslan.github.io/signals-app/admin">Open run history →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="pipeline">
+    <div class="wrap">
+      <p class="eyebrow">How a signal is made</p>
+      <h2>Most symbols stop at the gate.</h2>
+      <p class="lede">Every ticker moves through the same six layers. The publication gate sits before the expensive one, so weak setups never cost an AI call.</p>
+
+      <div class="pipeline-scroll" tabindex="0" role="region" aria-label="Pipeline stages, scrolls sideways on small screens">
+        <ol class="pipeline">
+          <li class="stage"><div class="stage__layer">L1</div><div class="stage__name">Fetch</div><div class="stage__note">yfinance OHLCV</div></li>
+          <li class="stage"><div class="stage__layer">L2</div><div class="stage__name">Indicators</div><div class="stage__note">RSI, MACD, ADX, Bollinger…</div></li>
+          <li class="stage"><div class="stage__layer">L3</div><div class="stage__name">Detect</div><div class="stage__note">18 detectors</div></li>
+          <li class="stage"><div class="stage__layer">L4</div><div class="stage__name">Vote</div><div class="stage__note">confluence score</div></li>
+          <li class="stage stage--gate"><div class="stage__layer">GATE</div><div class="stage__name">Publish?</div><div class="stage__note">no LLM spend on rejects</div></li>
+          <li class="stage"><div class="stage__layer">L5</div><div class="stage__name">Explain</div><div class="stage__note">evidence + counter-evidence</div></li>
+          <li class="stage"><div class="stage__layer">L6</div><div class="stage__name">Store</div><div class="stage__note">Supabase</div></li>
+        </ol>
+      </div>
+      <p class="pipeline-note"><strong>Why the order matters.</strong> Voting is cheap and the LLM is not. Filtering first keeps the narrative for setups that earned it, and keeps the rejected count visible instead of silently dropped.</p>
+    </div>
+  </section>
+
+  <section class="section" id="verdicts">
+    <div class="wrap ladder-wrap">
+      <div>
+        <p class="eyebrow">Verdicts</p>
+        <h2>Five verdicts on one scale.</h2>
+        <p class="lede">Every ticker lands somewhere between strong sell and strong buy, with a confidence beside it. A freshness dot shows how old the bar is, so a stale signal never passes for a live one.</p>
+        <ul class="freshness">
+          <li><span class="dot dot--fresh"></span> fresh</li>
+          <li><span class="dot dot--aging"></span> aging</li>
+          <li><span class="dot dot--stale"></span> stale</li>
+        </ul>
+      </div>
+      <ol class="ladder" aria-label="Verdict scale from strong sell to strong buy">
+        <li><span class="ladder__bar"></span><span class="ladder__name">Strong sell</span><span class="ladder__arrow">▼▼</span></li>
+        <li><span class="ladder__bar"></span><span class="ladder__name">Sell</span><span class="ladder__arrow">▼</span></li>
+        <li><span class="ladder__bar"></span><span class="ladder__name">Hold</span><span class="ladder__arrow">●</span></li>
+        <li><span class="ladder__bar"></span><span class="ladder__name">Buy</span><span class="ladder__arrow">▲</span></li>
+        <li><span class="ladder__bar"></span><span class="ladder__name">Strong buy</span><span class="ladder__arrow">▲▲</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band" id="proof">
+    <div class="wrap proof">
+      <div>
+        <p class="eyebrow">Track record</p>
+        <h2>We show the uncertainty, not just the hit rate.</h2>
+        <p class="lede">Each strength bucket reports how often it was right on realized forward returns, with a 95% Wilson interval and the sample size. Buckets with too few samples are greyed out rather than hidden, so a lucky streak can't pose as an edge.</p>
+      </div>
+      <div class="proof__card">
+        <div class="bucket">
+          <div class="bucket__top"><span class="bucket__name">Buy</span><span class="bucket__stat"><b>58%</b> · 51–65% · n=212</span></div>
+          <svg class="interval" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+            <line class="interval-axis" x1="0" y1="13" x2="400" y2="13"/>
+            <line class="interval-bar" x1="204" y1="13" x2="260" y2="13"/>
+            <circle class="interval-dot" cx="232" cy="13" r="6"/>
+          </svg>
+        </div>
+        <div class="bucket bucket--thin">
+          <div class="bucket__top"><span class="bucket__name">Strong sell</span><span class="bucket__stat"><b>40%</b> · 19–65% · n=14 · thin sample</span></div>
+          <svg class="interval" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true">
+            <line class="interval-axis" x1="0" y1="13" x2="400" y2="13"/>
+            <line class="interval-bar" x1="76" y1="13" x2="260" y2="13"/>
+            <circle class="interval-dot" cx="160" cy="13" r="6"/>
+          </svg>
+        </div>
+        <p class="proof__caption">Axis runs 0–100%. Illustrative values showing how a bucket is drawn — not a track record.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap local">
+      <div>
+        <p class="eyebrow">Local-first</p>
+        <h2>Your runs stay on your device.</h2>
+        <p class="lede">Signals come from a shared scan. Everything you do with them — history, watchlist, universes, backtests — lives in your browser.</p>
+      </div>
+      <dl>
+        <div><dt>No account required</dt><dd>Open the app and start. Your profile is a name saved on this device.</dd></div>
+        <div><dt>One history for every run</dt><dd>Universe scans, backtests, and single-ticker analyses, all in the admin page.</dd></div>
+        <div><dt>Export or wipe any time</dt><dd>Settings has a full export and a forget-me button.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section closing">
+    <div class="wrap closing__row">
+      <div>
+        <p class="eyebrow">Start with the market</p>
+        <h2>Start wide, then narrow to a name.</h2>
+        <p>Run the default universe, open the strongest signals, and read the evidence before you decide.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn" href="https://adamaslan.github.io/signals-app/universe/">Scan All Symbols →</a>
+        <a class="btn btn--ghost" href="https://adamaslan.github.io/signals-app/">Open the app</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>Signals are generated by rules and an AI model from public market data (yfinance). Not financial advice.</p>
+    <p><a href="https://github.com/adamaslan/signals-app">Source on GitHub</a> · Methodology in <span class="mono">docs/COMPLETE_FEATURES_GUIDE.md</span></p>
+  </div>
+</footer>

@@ -1,0 +1,444 @@
+<title>Signal Scan Report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#EEF1ED; --surface:#FFFFFF; --surface-2:#E3E8E2; --border:#CBD3C8;
+  --ink:#141A16; --ink-dim:#5B665A; --ink-faint:#8A9488;
+  --accent:#1F7A54; --accent-ink:#0E4A31; --accent-soft:#DCEDE2;
+  --gold:#A8791F; --gold-soft:#F1E6CC;
+  --warn:#B23A3D; --warn-soft:#F6DEDD;
+  --mono-bg:#10151A;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1310; --surface:#161C18; --surface-2:#1D241F; --border:#2C352E;
+    --ink:#E7EDE6; --ink-dim:#A6B2A2; --ink-faint:#6F7C6C;
+    --accent:#4FCB93; --accent-ink:#BFF0D8; --accent-soft:#1B3B2C;
+    --gold:#E0B458; --gold-soft:#3A2E15;
+    --warn:#E8898B; --warn-soft:#3A1E1F;
+    --mono-bg:#0A0E0B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1310; --surface:#161C18; --surface-2:#1D241F; --border:#2C352E;
+  --ink:#E7EDE6; --ink-dim:#A6B2A2; --ink-faint:#6F7C6C;
+  --accent:#4FCB93; --accent-ink:#BFF0D8; --accent-soft:#1B3B2C;
+  --gold:#E0B458; --gold-soft:#3A2E15;
+  --warn:#E8898B; --warn-soft:#3A1E1F;
+  --mono-bg:#0A0E0B;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Public Sans",-apple-system,sans-serif;
+  padding-inline:20px; padding-block:32px 60px;
+  max-width:1180px; margin-inline:auto;
+}
+h1,h2,h3{font-family:"Fraunces","Georgia",serif; text-wrap:balance; margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+a{color:var(--accent)}
+
+.eyebrow{
+  font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:0.09em;
+  text-transform:uppercase; color:var(--ink-faint); display:flex; gap:10px; flex-wrap:wrap;
+}
+.eyebrow b{color:var(--ink-dim); font-weight:600}
+header{margin-bottom:28px}
+h1{font-size:clamp(28px,4vw,42px); font-weight:600; margin-top:10px; line-height:1.1}
+.lede{color:var(--ink-dim); font-size:15.5px; max-width:640px; margin-top:10px; line-height:1.55}
+
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:24px}
+.tile{
+  background:var(--surface); border:1px solid var(--border); border-radius:10px;
+  padding:14px 16px;
+}
+.tile .num{font-family:"Fraunces",serif; font-size:28px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.1}
+.tile .lbl{font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.06em; margin-top:4px}
+.tile.accent .num{color:var(--accent-ink)}
+.tile.warn .num{color:var(--warn)}
+
+.rank-cols{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.rank-card{background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden}
+.rank-head{padding:14px 16px; display:flex; align-items:baseline; justify-content:space-between; gap:10px}
+.rank-head.bull{background:var(--accent-soft)}
+.rank-head.bear{background:var(--warn-soft)}
+.rank-head h3{font-size:16px; font-weight:600}
+.rank-head.bull h3{color:var(--accent-ink)}
+.rank-head.bear h3{color:var(--warn)}
+.rank-head .cnt{font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--ink-faint)}
+.rank-list{max-height:640px; overflow-y:auto}
+.rank-row{display:grid; grid-template-columns:26px 1fr 56px; align-items:center; gap:10px; padding:8px 16px; border-top:1px solid var(--border)}
+.rank-row:hover{background:var(--surface-2)}
+.rank-row .n{font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--ink-faint); text-align:right}
+.rank-row .who .t{font-family:"JetBrains Mono",monospace; font-weight:700; font-size:13px}
+.rank-row .who .nm{font-size:11px; color:var(--ink-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rank-row .sc{font-family:"JetBrains Mono",monospace; font-size:12.5px; text-align:right; font-variant-numeric:tabular-nums; font-weight:600}
+.rank-row.bull .sc{color:var(--accent-ink)}
+.rank-row.bear .sc{color:var(--warn)}
+
+section{margin-top:44px}
+.section-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.section-head h2{font-size:21px; font-weight:600}
+.section-note{font-size:12.5px; color:var(--ink-faint); max-width:420px; text-align:right}
+
+.card{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px}
+
+/* funnel */
+.funnel{display:flex; flex-direction:column; gap:0; overflow-x:auto}
+.funnel-row{display:grid; grid-template-columns:150px 1fr 90px; align-items:center; gap:14px; padding-block:11px; border-top:1px solid var(--border)}
+.funnel-row:first-child{border-top:none}
+.funnel-row .stage{font-size:13px; color:var(--ink-dim)}
+.funnel-row .stage b{color:var(--ink); display:block; font-family:"Fraunces",serif; font-size:15px}
+.funnel-track{position:relative; height:22px; background:var(--surface-2); border-radius:6px; overflow:hidden; min-width:180px}
+.funnel-fill{position:absolute; inset:0; border-radius:6px; background:var(--accent); transition:width .3s}
+.funnel-fill.warn{background:var(--warn)}
+.funnel-fill.dim{background:var(--ink-faint)}
+.funnel-row .count{font-family:"JetBrains Mono",monospace; font-size:13.5px; text-align:right; font-variant-numeric:tabular-nums}
+
+.charts-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:16px}
+.chart-box{position:relative}
+.chart-box canvas{max-width:100%}
+.chart-caption{font-size:11.5px; color:var(--ink-faint); margin-top:10px}
+
+/* directory */
+.controls{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+input#q{
+  flex:1; min-width:160px; background:var(--surface-2); border:1px solid var(--border);
+  border-radius:8px; padding:9px 12px; color:var(--ink); font-family:"JetBrains Mono",monospace; font-size:13px;
+}
+input#q:focus, select#secf:focus{outline:2px solid var(--accent); outline-offset:1px}
+select#secf{
+  background:var(--surface-2); border:1px solid var(--border); border-radius:8px;
+  padding:9px 10px; color:var(--ink); font-size:13px; font-family:"Public Sans",sans-serif;
+}
+.grid-count{font-size:12px; color:var(--ink-faint); margin-bottom:10px}
+.dir-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px;
+  max-height:520px; overflow-y:auto; padding-right:4px;
+}
+.sym{
+  border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:7px;
+  padding:8px 10px; background:var(--surface-2);
+}
+.sym .t{font-family:"JetBrains Mono",monospace; font-weight:700; font-size:13.5px}
+.sym .n{font-size:11px; color:var(--ink-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px}
+.sym .s{font-size:10px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.03em; margin-top:3px}
+.sym.etf{border-left-color:var(--gold)}
+.sym.crypto{border-left-color:var(--warn)}
+
+table.fail{width:100%; border-collapse:collapse; font-size:13.5px}
+table.fail th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-faint); padding-bottom:8px; border-bottom:1px solid var(--border)}
+table.fail td{padding-block:9px; border-bottom:1px solid var(--border); vertical-align:top}
+table.fail td.sym{font-family:"JetBrains Mono",monospace; font-weight:700}
+.badge{display:inline-block; font-size:10.5px; padding:2px 7px; border-radius:100px; background:var(--warn-soft); color:var(--warn); font-family:"JetBrains Mono",monospace}
+
+.cmd{
+  background:var(--mono-bg); color:#B9E6C9; font-family:"JetBrains Mono",monospace; font-size:12.5px;
+  border-radius:8px; padding:12px 14px; overflow-x:auto; white-space:pre;
+}
+
+footer{margin-top:52px; padding-top:20px; border-top:1px solid var(--border); font-size:12px; color:var(--ink-faint); line-height:1.7}
+footer b{color:var(--ink-dim)}
+
+@media (max-width:720px){
+  .charts-grid{grid-template-columns:1fr}
+  .funnel-row{grid-template-columns:96px 1fr 60px}
+  .section-note{text-align:left}
+}
+</style>
+
+<header>
+  <div class="eyebrow">
+    <span>signals-app</span>·<span>local dry-run</span>·<b>seed/universe_symbols.csv</b>·<span>read 2026-09-29</span>
+  </div>
+  <h1>One scan of the whole tracked universe, 50 seconds, zero LLM cost</h1>
+  <p class="lede">
+    <span class="mono">python scripts/scan_universe.py --seed seed/universe_symbols.csv --dry-run</span>
+    was run against the mamba <span class="mono">signals-app</span> environment. It fetches 1y of
+    daily bars per symbol, runs 28 detectors, and applies the publication gate — no LLM synthesis,
+    no Supabase writes. This page is that run's actual output.
+  </p>
+  <div class="tiles">
+    <div class="tile"><div class="num">954</div><div class="lbl">Symbols in universe</div></div>
+    <div class="tile"><div class="num">950</div><div class="lbl">Fetched OK</div></div>
+    <div class="tile accent"><div class="num">308</div><div class="lbl">Published</div></div>
+    <div class="tile"><div class="num">32.4%</div><div class="lbl">Pass rate (of OK)</div></div>
+    <div class="tile warn"><div class="num">4</div><div class="lbl">Hard failures</div></div>
+    <div class="tile"><div class="num">50.3s</div><div class="lbl">Wall time</div></div>
+  </div>
+</header>
+
+<section>
+  <div class="section-head">
+    <h2>Where symbols dropped out</h2>
+    <div class="section-note">954 in the seed file → 950 returned usable bars → 308 cleared the confluence gate.</div>
+  </div>
+  <div class="card">
+    <div class="funnel">
+      <div class="funnel-row">
+        <div class="stage"><b>Universe</b>seed CSV</div>
+        <div class="funnel-track"><div class="funnel-fill dim" style="width:100%"></div></div>
+        <div class="count">954</div>
+      </div>
+      <div class="funnel-row">
+        <div class="stage"><b>Fetched</b>yfinance, 1y</div>
+        <div class="funnel-track"><div class="funnel-fill dim" style="width:99.6%"></div></div>
+        <div class="count">950</div>
+      </div>
+      <div class="funnel-row">
+        <div class="stage"><b>Published</b>cleared gate</div>
+        <div class="funnel-track"><div class="funnel-fill" style="width:32.3%"></div></div>
+        <div class="count">308</div>
+      </div>
+      <div class="funnel-row">
+        <div class="stage"><b>Failed</b>no usable data</div>
+        <div class="funnel-track"><div class="funnel-fill warn" style="width:0.42%"></div></div>
+        <div class="count">4</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>What cleared the gate</h2>
+    <div class="section-note">Sector and asset-type mix of the 308 published symbols.</div>
+  </div>
+  <div class="charts-grid">
+    <div class="card chart-box">
+      <canvas id="sectorChart" height="330"></canvas>
+      <div class="chart-caption">Top sectors by published count. Industrials (44) and Consumer Cyclical (41) lead; the two ETF-heavy groups — "Index / Sector / Thematic" and "Leveraged &amp; Inverse" — sit mid-pack at 18 and 17.</div>
+    </div>
+    <div class="card chart-box">
+      <canvas id="typeChart" height="330"></canvas>
+      <div class="chart-caption">268 equities, 39 ETFs, 1 crypto pair (DOGE-USD) cleared the gate.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Top 50 bullish / top 50 bearish</h2>
+    <div class="section-note">Ranked by raw confluence score across all 950 successfully-fetched symbols — a separate scoring pass, not limited to the 308 that cleared the publication gate.</div>
+  </div>
+  <div class="rank-cols">
+    <div class="rank-card">
+      <div class="rank-head bull"><h3>▲ Top 50 bullish</h3><span class="cnt" id="bullRange"></span></div>
+      <div class="rank-list" id="bullList"></div>
+    </div>
+    <div class="rank-card">
+      <div class="rank-head bear"><h3>▼ Top 50 bearish</h3><span class="cnt" id="bearRange"></span></div>
+      <div class="rank-list" id="bearList"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Detector density</h2>
+    <div class="section-note">Total signals fired per symbol across all 950 successful fetches, not just published ones.</div>
+  </div>
+  <div class="card chart-box">
+    <canvas id="histChart" height="140"></canvas>
+    <div class="chart-caption">Median symbol fires 9–11 of the 28 detectors. The right tail (16+) is mostly leveraged ETFs and small caps where volatility trips multiple thresholds at once.</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Published directory <span class="mono" style="color:var(--ink-faint); font-size:13px;">— 308 symbols</span></h2>
+    <div class="section-note">Search by ticker or company, or filter to one sector.</div>
+  </div>
+  <div class="card">
+    <div class="controls">
+      <input id="q" type="text" placeholder="Search ticker or name…" autocomplete="off">
+      <select id="secf"><option value="">All sectors</option></select>
+    </div>
+    <div class="grid-count" id="gridCount"></div>
+    <div class="dir-grid" id="dirGrid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Hard failures <span class="mono" style="color:var(--ink-faint); font-size:13px;">— 4 of 954</span></h2>
+  </div>
+  <div class="card">
+    <table class="fail">
+      <thead><tr><th>Symbol</th><th>Reason</th></tr></thead>
+      <tbody id="failBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p><b>Commands:</b></p>
+  <div class="cmd">cd ~/code/signals-app
+
+# gate scan — funnel, sector/type mix, detector density
+mamba run -n signals-app python scripts/scan_universe.py --seed seed/universe_symbols.csv --dry-run
+
+# confluence scoring pass — top 50 bull/bear (phase one only: fetch → indicators
+# → detect → confluence; skips the publish gate so every scored symbol is kept)
+mamba run -n signals-app python scripts/scan_universe_scores.py \
+  --seed seed/universe_symbols.csv --out scores.json</div>
+  <p style="margin-top:16px">
+    <b>Scope of this run:</b> detectors + confluence scoring only. No LLM synthesis ran (that step costs
+    ~$0.001–0.005 per published symbol and adds ~15s each, ≈2–3h for all 308) and no writes went to
+    Supabase — this was <span class="mono">SIGNALS_ENV=local</span>, dry-run. The top 50 bull/bear tables
+    rank all 950 successfully-scored symbols by raw confluence score (<span class="mono">signals_app.scoring.confluence.ConfluenceRanker</span>,
+    range [-1, 1]) — that score alone, not the publication gate's data-quality/signal-count/family floors,
+    so some entries there did not clear the "What cleared the gate" section's 308. <b>Not checked in this
+    run:</b> the LLM-written signal reports, and whether Supabase's existing rows match this gate's output.
+  </p>
+  <p style="margin-top:10px">Source: <span class="mono">~/code/signals-app</span> · seed file: <span class="mono">seed/universe_symbols.csv</span> (954 rows) · sector labels from that same file.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var PUBLISHED = [{"s":"AA","n":"Alcoa","sec":"Basic Materials","t":"Equity"},{"s":"ABNB","n":"Airbnb","sec":"Consumer Cyclical","t":"Equity"},{"s":"ABT","n":"Abbott Laboratories","sec":"Healthcare","t":"Equity"},{"s":"ACGL","n":"Arch Capital Group","sec":"Financial Services","t":"Equity"},{"s":"ADBE","n":"Adobe","sec":"Technology","t":"Equity"},{"s":"AEE","n":"Ameren","sec":"Utilities","t":"Equity"},{"s":"AEP","n":"American Electric Power Company","sec":"Utilities","t":"Equity"},{"s":"AFL","n":"Aflac Incorporated","sec":"Financial Services","t":"Equity"},{"s":"AFRM","n":"Affirm Holdings","sec":"Financial Services","t":"Equity"},{"s":"AJG","n":"Arthur J. Gallagher &","sec":"Financial Services","t":"Equity"},{"s":"AKAM","n":"Akamai Technologies","sec":"Technology","t":"Equity"},{"s":"ALB","n":"Albemarle","sec":"Basic Materials","t":"Equity"},{"s":"ALGN","n":"Align Technology","sec":"Healthcare","t":"Equity"},{"s":"ALGT","n":"Allegiant Travel","sec":"Industrials","t":"Equity"},{"s":"ALK","n":"Alaska Air Group","sec":"Industrials","t":"Equity"},{"s":"ALLE","n":"Allegion","sec":"Industrials","t":"Equity"},{"s":"ALLY","n":"Ally Financial","sec":"Financial Services","t":"Equity"},{"s":"ALNY","n":"Alnylam Pharmaceuticals","sec":"Healthcare","t":"Equity"},{"s":"ALV","n":"Autoliv","sec":"Consumer Cyclical","t":"Equity"},{"s":"AMCR","n":"Amcor","sec":"Consumer Cyclical","t":"Equity"},{"s":"AMKBY","n":"A.P. Møller - Mærsk A/S","sec":"Industrials","t":"Equity"},{"s":"AMZN","n":"Amazon.com","sec":"Consumer Cyclical","t":"Equity"},{"s":"ANFGF","n":"Antofagasta","sec":"Basic Materials","t":"Equity"},{"s":"APP","n":"AppLovin","sec":"Communication Services","t":"Equity"},{"s":"APTV","n":"Aptiv","sec":"Consumer Cyclical","t":"Equity"},{"s":"ATO","n":"Atmos Energy","sec":"Utilities","t":"Equity"},{"s":"AUR","n":"Aurora Innovation","sec":"Consumer Cyclical","t":"Equity"},{"s":"AXON","n":"Axon Enterprise","sec":"Industrials","t":"Equity"},{"s":"AZO","n":"AutoZone","sec":"Consumer Cyclical","t":"Equity"},{"s":"BBAI","n":"BigBear.ai Holdings","sec":"Technology","t":"Equity"},{"s":"BCHG","n":"Grayscale Bitcoin Cash Trust","sec":"Unclassified","t":"Equity"},{"s":"BEN","n":"Franklin Templeton","sec":"Financial Services","t":"Equity"},{"s":"BF-B","n":"Brown-Forman","sec":"Consumer Defensive","t":"Equity"},{"s":"BIDU","n":"Baidu","sec":"Communication Services","t":"Equity"},{"s":"BILI","n":"Bilibili","sec":"Communication Services","t":"Equity"},{"s":"BITC","n":"Bitwise Trendwise Bitcoin and Treasuries Rotation Strategy ETF","sec":"Digital-Asset Fund","t":"ETF"},{"s":"BKNG","n":"Booking Holdings","sec":"Consumer Cyclical","t":"Equity"},{"s":"BLDP","n":"Ballard Power Systems","sec":"Industrials","t":"Equity"},{"s":"BLDR","n":"Builders FirstSource","sec":"Industrials","t":"Equity"},{"s":"BMY","n":"Bristol-Myers Squibb","sec":"Healthcare","t":"Equity"},{"s":"BSOL","n":"Bitwise Solana Staking ETF","sec":"Unclassified","t":"Equity"},{"s":"BTF","n":"CoinShares Bitcoin and Ether ETF","sec":"Digital-Asset Fund","t":"ETF"},{"s":"BXP","n":"BXP","sec":"Real Estate","t":"Equity"},{"s":"C","n":"Citigroup","sec":"Financial Services","t":"Equity"},{"s":"CAH","n":"Cardinal Health","sec":"Healthcare","t":"Equity"},{"s":"CARR","n":"Carrier Global","sec":"Industrials","t":"Equity"},{"s":"CAVA","n":"CAVA Group","sec":"Consumer Cyclical","t":"Equity"},{"s":"CB","n":"Chubb Limited","sec":"Financial Services","t":"Equity"},{"s":"CDNS","n":"Cadence Design Systems","sec":"Technology","t":"Equity"},{"s":"CHD","n":"Church & Dwight Co.","sec":"Consumer Defensive","t":"Equity"},{"s":"CI","n":"The Cigna Group","sec":"Healthcare","t":"Equity"},{"s":"CIFR","n":"Cipher Digital","sec":"Technology","t":"Equity"},{"s":"CL","n":"Colgate-Palmolive","sec":"Consumer Defensive","t":"Equity"},{"s":"CLBT","n":"Cellebrite DI","sec":"Technology","t":"Equity"},{"s":"CLNE","n":"Clean Energy Fuels","sec":"Energy","t":"Equity"},{"s":"CNC","n":"Centene","sec":"Healthcare","t":"Equity"},{"s":"CNP","n":"CenterPoint Energy","sec":"Utilities","t":"Equity"},{"s":"COF","n":"Capital One Financial","sec":"Financial Services","t":"Equity"},{"s":"COPX","n":"Global X Copper Miners ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"CORZ","n":"Core Scientific","sec":"Technology","t":"Equity"},{"s":"CPA","n":"Copa Holdings","sec":"Industrials","t":"Equity"},{"s":"CPAY","n":"Corpay","sec":"Technology","t":"Equity"},{"s":"CPNG","n":"Coupang","sec":"Consumer Cyclical","t":"Equity"},{"s":"CRESY","n":"Cresud Sociedad Anónima, Comercial, Inmobiliaria, Financiera y Agropecuaria","sec":"Industrials","t":"Equity"},{"s":"CRH","n":"CRH","sec":"Basic Materials","t":"Equity"},{"s":"CRML","n":"Critical Metals","sec":"Basic Materials","t":"Equity"},{"s":"CRWD","n":"CrowdStrike Holdings","sec":"Technology","t":"Equity"},{"s":"CSCO","n":"Cisco Systems","sec":"Technology","t":"Equity"},{"s":"CTAS","n":"Cintas","sec":"Industrials","t":"Equity"},{"s":"CVS","n":"CVS Health","sec":"Healthcare","t":"Equity"},{"s":"D","n":"Dominion Energy","sec":"Utilities","t":"Equity"},{"s":"DDM","n":"ProShares Ultra Dow30","sec":"Leveraged & Inverse","t":"ETF"},{"s":"DE","n":"Deere &","sec":"Industrials","t":"Equity"},{"s":"DECK","n":"Deckers Outdoor","sec":"Consumer Cyclical","t":"Equity"},{"s":"DG","n":"Dollar General","sec":"Consumer Defensive","t":"Equity"},{"s":"DHI","n":"D.R. Horton","sec":"Consumer Cyclical","t":"Equity"},{"s":"DIA","n":"State Street SPDR Dow Jones Industrial Average ETF Trust","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"DLTR","n":"Dollar Tree","sec":"Consumer Defensive","t":"Equity"},{"s":"DOC","n":"Healthpeak Properties","sec":"Real Estate","t":"Equity"},{"s":"DOG","n":"ProShares Short Dow30","sec":"Leveraged & Inverse","t":"ETF"},{"s":"DOGE-USD","n":"Dogecoin USD","sec":"Cryptocurrency","t":"Crypto"},{"s":"DOV","n":"Dover","sec":"Industrials","t":"Equity"},{"s":"DOW","n":"Dow","sec":"Basic Materials","t":"Equity"},{"s":"DTE","n":"DTE Energy","sec":"Utilities","t":"Equity"},{"s":"DUK","n":"Duke Energy","sec":"Utilities","t":"Equity"},{"s":"DVA","n":"DaVita","sec":"Healthcare","t":"Equity"},{"s":"DXD","n":"ProShares UltraShort Dow30","sec":"Leveraged & Inverse","t":"ETF"},{"s":"EBAY","n":"eBay","sec":"Consumer Cyclical","t":"Equity"},{"s":"ED","n":"Consolidated Edison","sec":"Utilities","t":"Equity"},{"s":"EG","n":"Everest Group","sec":"Financial Services","t":"Equity"},{"s":"ELM","n":"Elm Market Navigator ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"ELV","n":"Elevance Health","sec":"Healthcare","t":"Equity"},{"s":"EOG","n":"EOG Resources","sec":"Energy","t":"Equity"},{"s":"EOSE","n":"Eos Energy Enterprises","sec":"Industrials","t":"Equity"},{"s":"ESS","n":"Essex Property Trust","sec":"Real Estate","t":"Equity"},{"s":"ETH","n":"Grayscale Ethereum Mini Trust ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"ETHE","n":"Grayscale Ethereum Staking ETF","sec":"Digital-Asset Fund","t":"ETF"},{"s":"ETHV","n":"VanEck Ethereum ETF","sec":"Digital-Asset Fund","t":"ETF"},{"s":"ETR","n":"Entergy","sec":"Utilities","t":"Equity"},{"s":"EVR","n":"Evercore","sec":"Financial Services","t":"Equity"},{"s":"EVRG","n":"Evergy","sec":"Utilities","t":"Equity"},{"s":"EWC","n":"iShares MSCI Canada ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"EWG","n":"iShares MSCI Germany ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"EWL","n":"iShares MSCI Switzerland ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"EXC","n":"Exelon","sec":"Utilities","t":"Equity"},{"s":"EXR","n":"Extra Space Storage","sec":"Real Estate","t":"Equity"},{"s":"F","n":"Ford Motor","sec":"Consumer Cyclical","t":"Equity"},{"s":"FCX","n":"Freeport-McMoRan","sec":"Basic Materials","t":"Equity"},{"s":"FDX","n":"FedEx","sec":"Industrials","t":"Equity"},{"s":"FEMY","n":"Femasys","sec":"Healthcare","t":"Equity"},{"s":"FER","n":"Ferrovial","sec":"Industrials","t":"Equity"},{"s":"FLEX","n":"Flex","sec":"Technology","t":"Equity"},{"s":"FLMX","n":"Franklin FTSE Mexico ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"FRT","n":"Federal Realty Investment Trust","sec":"Real Estate","t":"Equity"},{"s":"FTAI","n":"FTAI Aviation","sec":"Industrials","t":"Equity"},{"s":"FTV","n":"Fortive","sec":"Technology","t":"Equity"},{"s":"FVRR","n":"Fiverr International","sec":"Communication Services","t":"Equity"},{"s":"GEHC","n":"GE HealthCare Technologies","sec":"Healthcare","t":"Equity"},{"s":"GFAI","n":"Guardforce AI Co., Limited","sec":"Industrials","t":"Equity"},{"s":"GFF","n":"Griffon","sec":"Industrials","t":"Equity"},{"s":"GGLS","n":"Direxion Daily GOOGL Bear 1X Shares","sec":"Leveraged & Inverse","t":"ETF"},{"s":"GM","n":"General Motors","sec":"Consumer Cyclical","t":"Equity"},{"s":"GOOG","n":"Alphabet","sec":"Communication Services","t":"Equity"},{"s":"GOOGL","n":"Alphabet","sec":"Communication Services","t":"Equity"},{"s":"GPC","n":"Genuine Parts","sec":"Consumer Cyclical","t":"Equity"},{"s":"GPN","n":"Global Payments","sec":"Industrials","t":"Equity"},{"s":"GS","n":"The Goldman Sachs Group","sec":"Financial Services","t":"Equity"},{"s":"GWRE","n":"Guidewire Software","sec":"Technology","t":"Equity"},{"s":"GWW","n":"W.W. Grainger","sec":"Industrials","t":"Equity"},{"s":"GXO","n":"GXO Logistics","sec":"Industrials","t":"Equity"},{"s":"HAL","n":"Halliburton","sec":"Energy","t":"Equity"},{"s":"HAS","n":"Hasbro","sec":"Consumer Cyclical","t":"Equity"},{"s":"HASI","n":"HA Sustainable Infrastructure Capital","sec":"Financial Services","t":"Equity"},{"s":"HBAN","n":"Huntington Bancshares Incorporated","sec":"Financial Services","t":"Equity"},{"s":"HNGE","n":"Hinge Health","sec":"Healthcare","t":"Equity"},{"s":"HONA","n":"Honeywell Aerospace","sec":"Industrials","t":"Equity"},{"s":"HRL","n":"Hormel Foods","sec":"Consumer Defensive","t":"Equity"},{"s":"HSIC","n":"Henry Schein","sec":"Healthcare","t":"Equity"},{"s":"HST","n":"Host Hotels & Resorts","sec":"Real Estate","t":"Equity"},{"s":"HUBB","n":"Hubbell Incorporated","sec":"Industrials","t":"Equity"},{"s":"IBM","n":"International Business Machines","sec":"Technology","t":"Equity"},{"s":"IEV","n":"iShares Europe ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"IHAK","n":"iShares Cybersecurity and Tech ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"IP","n":"International Paper","sec":"Consumer Cyclical","t":"Equity"},{"s":"IQV","n":"IQVIA Holdings","sec":"Healthcare","t":"Equity"},{"s":"IT","n":"Gartner","sec":"Technology","t":"Equity"},{"s":"ITW","n":"Illinois Tool Works","sec":"Industrials","t":"Equity"},{"s":"IVZ","n":"Invesco","sec":"Financial Services","t":"Equity"},{"s":"JKHY","n":"Jack Henry & Associates","sec":"Technology","t":"Equity"},{"s":"JNJ","n":"Johnson & Johnson","sec":"Healthcare","t":"Equity"},{"s":"JOBY","n":"Joby Aviation","sec":"Industrials","t":"Equity"},{"s":"KDP","n":"Keurig Dr Pepper","sec":"Consumer Defensive","t":"Equity"},{"s":"KEY","n":"KeyCorp","sec":"Financial Services","t":"Equity"},{"s":"KIM","n":"Kimco Realty","sec":"Real Estate","t":"Equity"},{"s":"KKR","n":"KKR & Co.","sec":"Financial Services","t":"Equity"},{"s":"KMB","n":"Kimberly-Clark","sec":"Consumer Defensive","t":"Equity"},{"s":"KWEB","n":"KraneShares CSI China Internet ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"LABU","n":"Direxion Daily S&P Biotech Bull 3X Shares","sec":"Leveraged & Inverse","t":"ETF"},{"s":"LAC","n":"Lithium Americas","sec":"Basic Materials","t":"Equity"},{"s":"LAES","n":"SEALSQ","sec":"Technology","t":"Equity"},{"s":"LH","n":"Labcorp Holdings","sec":"Healthcare","t":"Equity"},{"s":"LHX","n":"L3Harris Technologies","sec":"Industrials","t":"Equity"},{"s":"LII","n":"Lennox International","sec":"Industrials","t":"Equity"},{"s":"LIN","n":"Linde","sec":"Basic Materials","t":"Equity"},{"s":"LITE","n":"Lumentum Holdings","sec":"Technology","t":"Equity"},{"s":"LMND","n":"Lemonade","sec":"Financial Services","t":"Equity"},{"s":"LNT","n":"Alliant Energy","sec":"Utilities","t":"Equity"},{"s":"LUNR","n":"Intuitive Machines","sec":"Industrials","t":"Equity"},{"s":"LVS","n":"Las Vegas Sands","sec":"Consumer Cyclical","t":"Equity"},{"s":"LYG","n":"Lloyds Banking Group","sec":"Financial Services","t":"Equity"},{"s":"LYV","n":"Live Nation Entertainment","sec":"Communication Services","t":"Equity"},{"s":"MARA","n":"MARA Holdings","sec":"Financial Services","t":"Equity"},{"s":"MAS","n":"Masco","sec":"Industrials","t":"Equity"},{"s":"MBGYY","n":"Mercedes-Benz Group AG","sec":"Consumer Cyclical","t":"Equity"},{"s":"MCD","n":"McDonald's","sec":"Consumer Cyclical","t":"Equity"},{"s":"MHK","n":"Mohawk Industries","sec":"Consumer Cyclical","t":"Equity"},{"s":"MLM","n":"Martin Marietta Materials","sec":"Basic Materials","t":"Equity"},{"s":"MNST","n":"Monster Beverage","sec":"Consumer Defensive","t":"Equity"},{"s":"MPC","n":"Marathon Petroleum","sec":"Energy","t":"Equity"},{"s":"MS","n":"Morgan Stanley","sec":"Financial Services","t":"Equity"},{"s":"MSCI","n":"MSCI","sec":"Financial Services","t":"Equity"},{"s":"MSFU","n":"Direxion Daily MSFT Bull 2X Shares","sec":"Leveraged & Inverse","t":"ETF"},{"s":"NDAQ","n":"Nasdaq","sec":"Financial Services","t":"Equity"},{"s":"NEE","n":"NextEra Energy","sec":"Utilities","t":"Equity"},{"s":"NET","n":"Cloudflare","sec":"Technology","t":"Equity"},{"s":"NFLX","n":"Netflix","sec":"Communication Services","t":"Equity"},{"s":"NI","n":"NiSource","sec":"Utilities","t":"Equity"},{"s":"NIO","n":"NIO","sec":"Consumer Cyclical","t":"Equity"},{"s":"NKE","n":"NIKE","sec":"Consumer Cyclical","t":"Equity"},{"s":"NNN","n":"NNN REIT","sec":"Real Estate","t":"Equity"},{"s":"NRG","n":"NRG Energy","sec":"Utilities","t":"Equity"},{"s":"NSC","n":"Norfolk Southern","sec":"Industrials","t":"Equity"},{"s":"NTAP","n":"NetApp","sec":"Technology","t":"Equity"},{"s":"NVR","n":"NVR","sec":"Consumer Cyclical","t":"Equity"},{"s":"NWSA","n":"News","sec":"Communication Services","t":"Equity"},{"s":"ODFL","n":"Old Dominion Freight Line","sec":"Industrials","t":"Equity"},{"s":"OKLL","n":"Defiance Daily Target 2X Long OKLO ETF","sec":"Leveraged & Inverse","t":"ETF"},{"s":"OKLO","n":"Oklo","sec":"Utilities","t":"Equity"},{"s":"OKTA","n":"Okta","sec":"Technology","t":"Equity"},{"s":"OMC","n":"Omnicom Group","sec":"Communication Services","t":"Equity"},{"s":"ONON","n":"On Holding AG","sec":"Consumer Cyclical","t":"Equity"},{"s":"ORLY","n":"O'Reilly Automotive","sec":"Consumer Cyclical","t":"Equity"},{"s":"OTIS","n":"Otis Worldwide","sec":"Industrials","t":"Equity"},{"s":"PDD","n":"PDD Holdings","sec":"Consumer Cyclical","t":"Equity"},{"s":"PEG","n":"Public Service Enterprise Group Incorporated","sec":"Utilities","t":"Equity"},{"s":"PGR","n":"The Progressive","sec":"Financial Services","t":"Equity"},{"s":"PHM","n":"PulteGroup","sec":"Consumer Cyclical","t":"Equity"},{"s":"PKG","n":"Packaging Corporation of America","sec":"Consumer Cyclical","t":"Equity"},{"s":"PKX","n":"POSCO Holdings","sec":"Basic Materials","t":"Equity"},{"s":"PL","n":"Planet Labs PBC","sec":"Industrials","t":"Equity"},{"s":"PNR","n":"Pentair","sec":"Industrials","t":"Equity"},{"s":"PNW","n":"Pinnacle West Capital","sec":"Utilities","t":"Equity"},{"s":"PODD","n":"Insulet","sec":"Healthcare","t":"Equity"},{"s":"PONY","n":"Pony AI","sec":"Technology","t":"Equity"},{"s":"PPG","n":"PPG Industries","sec":"Basic Materials","t":"Equity"},{"s":"PRSO","n":"Peraso","sec":"Technology","t":"Equity"},{"s":"PSA","n":"Public Storage","sec":"Real Estate","t":"Equity"},{"s":"QBTS","n":"D-Wave Quantum","sec":"Technology","t":"Equity"},{"s":"QBTX","n":"Tradr 2X Long QBTS Daily ETF","sec":"Leveraged & Inverse","t":"ETF"},{"s":"QID","n":"ProShares UltraShort QQQ","sec":"Leveraged & Inverse","t":"ETF"},{"s":"QMCO","n":"Quantum","sec":"Technology","t":"Equity"},{"s":"QNC","n":"Quantum eMotion","sec":"Technology","t":"Equity"},{"s":"QS","n":"QuantumScape","sec":"Consumer Cyclical","t":"Equity"},{"s":"QSI","n":"Quantum-Si incorporated","sec":"Healthcare","t":"Equity"},{"s":"QUBT","n":"Quantum Computing","sec":"Technology","t":"Equity"},{"s":"QXO","n":"QXO","sec":"Industrials","t":"Equity"},{"s":"RDDT","n":"Reddit","sec":"Communication Services","t":"Equity"},{"s":"REBN","n":"Reborn Coffee","sec":"Consumer Cyclical","t":"Equity"},{"s":"REG","n":"Regency Centers","sec":"Real Estate","t":"Equity"},{"s":"REMX","n":"VanEck Rare Earth and Strategic Metals ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"RIVN","n":"Rivian Automotive","sec":"Consumer Cyclical","t":"Equity"},{"s":"RJF","n":"Raymond James Financial","sec":"Financial Services","t":"Equity"},{"s":"RKLB","n":"Rocket Lab","sec":"Industrials","t":"Equity"},{"s":"RL","n":"Ralph Lauren","sec":"Consumer Cyclical","t":"Equity"},{"s":"ROOT","n":"Root","sec":"Financial Services","t":"Equity"},{"s":"RS","n":"Reliance","sec":"Basic Materials","t":"Equity"},{"s":"RUN","n":"Sunrun","sec":"Technology","t":"Equity"},{"s":"RVTY","n":"Revvity","sec":"Healthcare","t":"Equity"},{"s":"SAN","n":"Banco Santander","sec":"Financial Services","t":"Equity"},{"s":"SBAC","n":"SBA Communications","sec":"Real Estate","t":"Equity"},{"s":"SBRA","n":"Sabra Health Care REIT","sec":"Real Estate","t":"Equity"},{"s":"SBUX","n":"Starbucks","sec":"Consumer Cyclical","t":"Equity"},{"s":"SCHW-PD","n":"The Charles Schwab","sec":"Financial Services","t":"Equity"},{"s":"SDOW","n":"ProShares UltraPro Short Dow30","sec":"Leveraged & Inverse","t":"ETF"},{"s":"SDP","n":"ProShares UltraShort Utilities","sec":"Leveraged & Inverse","t":"ETF"},{"s":"SEMI","n":"Columbia Select Technology ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"SGML","n":"Sigma Lithium","sec":"Basic Materials","t":"Equity"},{"s":"SHOP","n":"Shopify","sec":"Technology","t":"Equity"},{"s":"SHW","n":"The Sherwin-Williams","sec":"Basic Materials","t":"Equity"},{"s":"SJM","n":"The J. M. Smucker","sec":"Consumer Defensive","t":"Equity"},{"s":"SNX","n":"TD SYNNEX","sec":"Technology","t":"Equity"},{"s":"SO","n":"The Southern","sec":"Utilities","t":"Equity"},{"s":"SOLV","n":"Solventum","sec":"Healthcare","t":"Equity"},{"s":"SOUX","n":"Defiance Daily Target 2X Long SOUN ETF","sec":"Leveraged & Inverse","t":"ETF"},{"s":"SOXS","n":"Direxion Daily Semiconductor Bear 3X Shares","sec":"Leveraged & Inverse","t":"ETF"},{"s":"SRE","n":"Sempra","sec":"Utilities","t":"Equity"},{"s":"STLD","n":"Steel Dynamics","sec":"Basic Materials","t":"Equity"},{"s":"STT","n":"State Street","sec":"Financial Services","t":"Equity"},{"s":"SW","n":"Smurfit Westrock Plc","sec":"Consumer Cyclical","t":"Equity"},{"s":"SWK","n":"Stanley Black & Decker","sec":"Industrials","t":"Equity"},{"s":"SYF","n":"Synchrony Financial","sec":"Financial Services","t":"Equity"},{"s":"TAN","n":"Invesco Solar ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"TDG","n":"TransDigm Group Incorporated","sec":"Industrials","t":"Equity"},{"s":"TDOC","n":"Teladoc Health","sec":"Healthcare","t":"Equity"},{"s":"TECS","n":"Direxion Daily Technology Bear 3X Shares","sec":"Leveraged & Inverse","t":"ETF"},{"s":"TEX","n":"Terex","sec":"Industrials","t":"Equity"},{"s":"TGT","n":"Target","sec":"Consumer Defensive","t":"Equity"},{"s":"TNK","n":"Teekay Tankers","sec":"Energy","t":"Equity"},{"s":"TOL","n":"Toll Brothers","sec":"Consumer Cyclical","t":"Equity"},{"s":"TPL","n":"Texas Pacific Land","sec":"Energy","t":"Equity"},{"s":"TRMD","n":"TORM","sec":"Energy","t":"Equity"},{"s":"TROW","n":"T. Rowe Price Group","sec":"Financial Services","t":"Equity"},{"s":"TSCO","n":"Tractor Supply","sec":"Consumer Cyclical","t":"Equity"},{"s":"TSLR","n":"Graniteshares 2x Long TSLA Daily ETF","sec":"Leveraged & Inverse","t":"ETF"},{"s":"TSN","n":"Tyson Foods","sec":"Consumer Defensive","t":"Equity"},{"s":"TTD","n":"The Trade Desk","sec":"Communication Services","t":"Equity"},{"s":"TUR","n":"iShares MSCI Turkey ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"TWLO","n":"Twilio","sec":"Technology","t":"Equity"},{"s":"TXT","n":"Textron","sec":"Industrials","t":"Equity"},{"s":"UCO","n":"ProShares Ultra Bloomberg Crude Oil","sec":"Leveraged & Inverse","t":"ETF"},{"s":"UDOW","n":"ProShares UltraPro Dow30","sec":"Leveraged & Inverse","t":"ETF"},{"s":"UDR","n":"UDR","sec":"Real Estate","t":"Equity"},{"s":"UNH","n":"UnitedHealth Group Incorporated","sec":"Healthcare","t":"Equity"},{"s":"UPS","n":"United Parcel Service","sec":"Industrials","t":"Equity"},{"s":"UPST","n":"Upstart Holdings","sec":"Financial Services","t":"Equity"},{"s":"UPWK","n":"Upwork","sec":"Communication Services","t":"Equity"},{"s":"URA","n":"Global X Uranium ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"URI","n":"United Rentals","sec":"Industrials","t":"Equity"},{"s":"VALE","n":"Vale","sec":"Basic Materials","t":"Equity"},{"s":"VICI","n":"VICI Properties","sec":"Real Estate","t":"Equity"},{"s":"VLO","n":"Valero Energy","sec":"Energy","t":"Equity"},{"s":"VMC","n":"Vulcan Materials","sec":"Basic Materials","t":"Equity"},{"s":"VRSK","n":"Verisk Analytics","sec":"Industrials","t":"Equity"},{"s":"WBD","n":"Warner Bros. Discovery","sec":"Communication Services","t":"Equity"},{"s":"WDC","n":"Western Digital","sec":"Technology","t":"Equity"},{"s":"WEC","n":"WEC Energy Group","sec":"Utilities","t":"Equity"},{"s":"WMT","n":"Walmart","sec":"Consumer Defensive","t":"Equity"},{"s":"WRB","n":"W. R. Berkley","sec":"Financial Services","t":"Equity"},{"s":"WULF","n":"TeraWulf","sec":"Financial Services","t":"Equity"},{"s":"WYNN","n":"Wynn Resorts, Limited","sec":"Consumer Cyclical","t":"Equity"},{"s":"XEL","n":"Xcel Energy","sec":"Utilities","t":"Equity"},{"s":"XLI","n":"State Street Industrial Select Sector SPDR ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"XMAG","n":"Defiance Large Cap ex-Mag 7 ETF","sec":"Index / Sector / Thematic","t":"ETF"},{"s":"XPEV","n":"XPeng","sec":"Consumer Cyclical","t":"Equity"},{"s":"YUM","n":"Yum! Brands","sec":"Consumer Cyclical","t":"Equity"},{"s":"ZBH","n":"Zimmer Biomet Holdings","sec":"Healthcare","t":"Equity"},{"s":"ZION","n":"Zions Bancorporation, National Association","sec":"Financial Services","t":"Equity"},{"s":"ZTS","n":"Zoetis","sec":"Healthcare","t":"Equity"}];
+
+  var FAILED = [
+    {s:"EVGOW", r:"insufficient_bars"},
+    {s:"FM", r:"yfinance returned empty data for FM period=1y"},
+    {s:"MIDZ", r:"yfinance returned empty data for MIDZ period=1y"},
+    {s:"TBHC", r:"insufficient_bars"}
+  ];
+
+  var SECTOR_COUNTS = {"Basic Materials":18,"Consumer Cyclical":41,"Healthcare":25,"Financial Services":35,"Technology":32,"Utilities":22,"Industrials":44,"Communication Services":14,"Unclassified":2,"Consumer Defensive":13,"Digital-Asset Fund":4,"Real Estate":14,"Energy":8,"Index / Sector / Thematic":18,"Leveraged & Inverse":17,"Cryptocurrency":1};
+
+  var HIST = {"3":1,"4":9,"5":21,"6":58,"7":93,"8":140,"9":166,"10":151,"11":156,"12":82,"13":37,"14":17,"15":9,"16":4,"17":1,"18":2,"19":1,"21":1,"23":1};
+
+  var TOP_BULL = [{"ticker":"MSFU","score":0.5833,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":1,"total_signals":8,"name":"Direxion Daily MSFT Bull 2X Shares","sec":"Leveraged & Inverse","type":"ETF"},{"ticker":"TNK","score":0.5522,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":1,"total_signals":7,"name":"Teekay Tankers","sec":"Energy","type":"Equity"},{"ticker":"LITE","score":0.5146,"bias":"bullish","action":"BUY","bull_count":9,"bear_count":3,"total_signals":12,"name":"Lumentum Holdings","sec":"Technology","type":"Equity"},{"ticker":"TWLO","score":0.5109,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":2,"total_signals":9,"name":"Twilio","sec":"Technology","type":"Equity"},{"ticker":"AMKBY","score":0.5028,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":2,"total_signals":8,"name":"A.P. Møller - Mærsk A/S","sec":"Industrials","type":"Equity"},{"ticker":"IHAK","score":0.4958,"bias":"bullish","action":"BUY","bull_count":5,"bear_count":1,"total_signals":6,"name":"iShares Cybersecurity and Tech ETF","sec":"Index / Sector / Thematic","type":"ETF"},{"ticker":"VLO","score":0.4958,"bias":"bullish","action":"BUY","bull_count":5,"bear_count":1,"total_signals":6,"name":"Valero Energy","sec":"Energy","type":"Equity"},{"ticker":"BTF","score":0.4828,"bias":"bullish","action":"BUY","bull_count":5,"bear_count":1,"total_signals":6,"name":"CoinShares Bitcoin and Ether ETF","sec":"Digital-Asset Fund","type":"ETF"},{"ticker":"MPC","score":0.4828,"bias":"bullish","action":"BUY","bull_count":5,"bear_count":1,"total_signals":6,"name":"Marathon Petroleum","sec":"Energy","type":"Equity"},{"ticker":"WBD","score":0.476,"bias":"bullish","action":"BUY","bull_count":8,"bear_count":4,"total_signals":12,"name":"Warner Bros. Discovery","sec":"Communication Services","type":"Equity"},{"ticker":"NET","score":0.4737,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":2,"total_signals":8,"name":"Cloudflare","sec":"Technology","type":"Equity"},{"ticker":"SEMI","score":0.4737,"bias":"bullish","action":"BUY","bull_count":8,"bear_count":4,"total_signals":12,"name":"Columbia Select Technology ETF","sec":"Index / Sector / Thematic","type":"ETF"},{"ticker":"GGLS","score":0.4696,"bias":"bullish","action":"BUY","bull_count":8,"bear_count":2,"total_signals":10,"name":"Direxion Daily GOOGL Bear 1X Shares","sec":"Leveraged & Inverse","type":"ETF"},{"ticker":"BCHG","score":0.4654,"bias":"bullish","action":"BUY","bull_count":8,"bear_count":3,"total_signals":11,"name":"Grayscale Bitcoin Cash Trust","sec":"Unclassified","type":"Equity"},{"ticker":"HNGE","score":0.4595,"bias":"bullish","action":"BUY","bull_count":4,"bear_count":1,"total_signals":5,"name":"Hinge Health","sec":"Healthcare","type":"Equity"},{"ticker":"SDOW","score":0.4579,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":3,"total_signals":10,"name":"ProShares UltraPro Short Dow30","sec":"Leveraged & Inverse","type":"ETF"},{"ticker":"BSOL","score":0.4526,"bias":"bullish","action":"BUY","bull_count":10,"bear_count":4,"total_signals":14,"name":"Bitwise Solana Staking ETF","sec":"Unclassified","type":"Equity"},{"ticker":"ETH","score":0.4396,"bias":"bullish","action":"BUY","bull_count":8,"bear_count":3,"total_signals":11,"name":"Grayscale Ethereum Mini Trust ETF","sec":"Index / Sector / Thematic","type":"ETF"},{"ticker":"TRMD","score":0.4342,"bias":"bullish","action":"BUY","bull_count":5,"bear_count":2,"total_signals":7,"name":"TORM","sec":"Energy","type":"Equity"},{"ticker":"DOGE-USD","score":0.434,"bias":"bullish","action":"BUY","bull_count":4,"bear_count":1,"total_signals":5,"name":"Dogecoin USD","sec":"Cryptocurrency","type":"Crypto"},{"ticker":"UCO","score":0.434,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":2,"total_signals":9,"name":"ProShares Ultra Bloomberg Crude Oil","sec":"Leveraged & Inverse","type":"ETF"},{"ticker":"CRWD","score":0.433,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":3,"total_signals":10,"name":"CrowdStrike Holdings","sec":"Technology","type":"Equity"},{"ticker":"DXD","score":0.4314,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":3,"total_signals":9,"name":"ProShares UltraShort Dow30","sec":"Leveraged & Inverse","type":"ETF"},{"ticker":"ETHE","score":0.4268,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":2,"total_signals":9,"name":"Grayscale Ethereum Staking ETF","sec":"Digital-Asset Fund","type":"ETF"},{"ticker":"SDP","score":0.4258,"bias":"bullish","action":"BUY","bull_count":8,"bear_count":4,"total_signals":12,"name":"ProShares UltraShort Utilities","sec":"Leveraged & Inverse","type":"ETF"},{"ticker":"BIIB","score":0.4241,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":3,"total_signals":10,"name":"Biogen","sec":"Healthcare","type":"Equity"},{"ticker":"ZBRA","score":0.3923,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":3,"total_signals":9,"name":"Zebra Technologies","sec":"Technology","type":"Equity"},{"ticker":"RVTY","score":0.3852,"bias":"bullish","action":"BUY","bull_count":8,"bear_count":5,"total_signals":13,"name":"Revvity","sec":"Healthcare","type":"Equity"},{"ticker":"GTLB","score":0.3813,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":2,"total_signals":8,"name":"GitLab","sec":"Technology","type":"Equity"},{"ticker":"ETHV","score":0.375,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":2,"total_signals":8,"name":"VanEck Ethereum ETF","sec":"Digital-Asset Fund","type":"ETF"},{"ticker":"ETHA","score":0.375,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":2,"total_signals":8,"name":"iShares Ethereum Trust ETF","sec":"Digital-Asset Fund","type":"ETF"},{"ticker":"REBN","score":0.3697,"bias":"bullish","action":"BUY","bull_count":9,"bear_count":5,"total_signals":18,"name":"Reborn Coffee","sec":"Consumer Cyclical","type":"Equity"},{"ticker":"XP","score":0.3696,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":3,"total_signals":9,"name":"XP","sec":"Financial Services","type":"Equity"},{"ticker":"DOG","score":0.3687,"bias":"bullish","action":"BUY","bull_count":6,"bear_count":4,"total_signals":11,"name":"ProShares Short Dow30","sec":"Leveraged & Inverse","type":"ETF"},{"ticker":"VTRS","score":0.3627,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":4,"total_signals":11,"name":"Viatris","sec":"Healthcare","type":"Equity"},{"ticker":"SHOP","score":0.3617,"bias":"bullish","action":"BUY","bull_count":5,"bear_count":2,"total_signals":7,"name":"Shopify","sec":"Technology","type":"Equity"},{"ticker":"OKTA","score":0.3607,"bias":"bullish","action":"BUY","bull_count":8,"bear_count":3,"total_signals":11,"name":"Okta","sec":"Technology","type":"Equity"},{"ticker":"QSI","score":0.3596,"bias":"bullish","action":"BUY","bull_count":10,"bear_count":6,"total_signals":21,"name":"Quantum-Si incorporated","sec":"Healthcare","type":"Equity"},{"ticker":"NTAP","score":0.359,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":5,"total_signals":12,"name":"NetApp","sec":"Technology","type":"Equity"},{"ticker":"IT","score":0.3582,"bias":"bullish","action":"BUY","bull_count":4,"bear_count":2,"total_signals":6,"name":"Gartner","sec":"Technology","type":"Equity"},{"ticker":"WAT","score":0.3506,"bias":"bullish","action":"BUY","bull_count":7,"bear_count":5,"total_signals":12,"name":"Waters","sec":"Healthcare","type":"Equity"},{"ticker":"KEYS","score":0.3493,"bias":"bullish","action":"HOLD","bull_count":7,"bear_count":4,"total_signals":11,"name":"Keysight Technologies","sec":"Technology","type":"Equity"},{"ticker":"JCI","score":0.3491,"bias":"bullish","action":"HOLD","bull_count":6,"bear_count":3,"total_signals":9,"name":"Johnson Controls International","sec":"Industrials","type":"Equity"},{"ticker":"QQQ","score":0.3413,"bias":"bullish","action":"HOLD","bull_count":6,"bear_count":3,"total_signals":9,"name":"Invesco QQQ Trust","sec":"Index / Sector / Thematic","type":"ETF"},{"ticker":"SHEL","score":0.3377,"bias":"bullish","action":"HOLD","bull_count":6,"bear_count":3,"total_signals":9,"name":"Shell","sec":"Energy","type":"Equity"},{"ticker":"AMD","score":0.3333,"bias":"bullish","action":"HOLD","bull_count":7,"bear_count":4,"total_signals":11,"name":"Advanced Micro Devices","sec":"Technology","type":"Equity"},{"ticker":"BTCT","score":0.3333,"bias":"bullish","action":"HOLD","bull_count":3,"bear_count":1,"total_signals":4,"name":"BTC Digital","sec":"Technology","type":"Equity"},{"ticker":"FORM","score":0.3333,"bias":"bullish","action":"HOLD","bull_count":8,"bear_count":5,"total_signals":13,"name":"FormFactor","sec":"Technology","type":"Equity"},{"ticker":"NGVC","score":0.3333,"bias":"bullish","action":"HOLD","bull_count":6,"bear_count":3,"total_signals":9,"name":"Natural Grocers by Vitamin Cottage","sec":"Consumer Defensive","type":"Equity"},{"ticker":"A","score":0.3304,"bias":"bullish","action":"HOLD","bull_count":8,"bear_count":5,"total_signals":13,"name":"Agilent Technologies","sec":"Healthcare","type":"Equity"}];
+
+  var TOP_BEAR = [{"ticker":"GOOGL","score":-0.7351,"bias":"bearish","action":"SELL","bull_count":0,"bear_count":8,"total_signals":8,"name":"Alphabet","sec":"Communication Services","type":"Equity"},{"ticker":"VMC","score":-0.6954,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":8,"total_signals":9,"name":"Vulcan Materials","sec":"Basic Materials","type":"Equity"},{"ticker":"HSIC","score":-0.6842,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":8,"total_signals":9,"name":"Henry Schein","sec":"Healthcare","type":"Equity"},{"ticker":"GWW","score":-0.6825,"bias":"bearish","action":"SELL","bull_count":0,"bear_count":5,"total_signals":5,"name":"W.W. Grainger","sec":"Industrials","type":"Equity"},{"ticker":"ED","score":-0.6739,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"Consolidated Edison","sec":"Utilities","type":"Equity"},{"ticker":"ALK","score":-0.661,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":8,"total_signals":9,"name":"Alaska Air Group","sec":"Industrials","type":"Equity"},{"ticker":"FER","score":-0.646,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":9,"total_signals":11,"name":"Ferrovial","sec":"Industrials","type":"Equity"},{"ticker":"NKE","score":-0.645,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":8,"total_signals":9,"name":"NIKE","sec":"Consumer Cyclical","type":"Equity"},{"ticker":"OKLO","score":-0.6341,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"Oklo","sec":"Utilities","type":"Equity"},{"ticker":"QXO","score":-0.6341,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"QXO","sec":"Industrials","type":"Equity"},{"ticker":"WRB","score":-0.633,"bias":"bearish","action":"SELL","bull_count":0,"bear_count":5,"total_signals":5,"name":"W. R. Berkley","sec":"Financial Services","type":"Equity"},{"ticker":"AZO","score":-0.6226,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":8,"total_signals":9,"name":"AutoZone","sec":"Consumer Cyclical","type":"Equity"},{"ticker":"CVS","score":-0.6226,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"CVS Health","sec":"Healthcare","type":"Equity"},{"ticker":"UPS","score":-0.6226,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"United Parcel Service","sec":"Industrials","type":"Equity"},{"ticker":"ALGT","score":-0.6154,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":6,"total_signals":7,"name":"Allegiant Travel","sec":"Industrials","type":"Equity"},{"ticker":"ODFL","score":-0.6104,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":8,"total_signals":9,"name":"Old Dominion Freight Line","sec":"Industrials","type":"Equity"},{"ticker":"QBTS","score":-0.6104,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"D-Wave Quantum","sec":"Technology","type":"Equity"},{"ticker":"TDG","score":-0.6104,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":8,"total_signals":9,"name":"TransDigm Group Incorporated","sec":"Industrials","type":"Equity"},{"ticker":"WMT","score":-0.6078,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":9,"total_signals":11,"name":"Walmart","sec":"Consumer Defensive","type":"Equity"},{"ticker":"GXO","score":-0.5973,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":6,"total_signals":7,"name":"GXO Logistics","sec":"Industrials","type":"Equity"},{"ticker":"QBTX","score":-0.5973,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":6,"total_signals":7,"name":"Tradr 2X Long QBTS Daily ETF","sec":"Leveraged & Inverse","type":"ETF"},{"ticker":"ZTS","score":-0.5973,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":6,"total_signals":7,"name":"Zoetis","sec":"Healthcare","type":"Equity"},{"ticker":"JOBY","score":-0.5876,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":7,"total_signals":9,"name":"Joby Aviation","sec":"Industrials","type":"Equity"},{"ticker":"CPA","score":-0.5833,"bias":"bearish","action":"SELL","bull_count":0,"bear_count":4,"total_signals":4,"name":"Copa Holdings","sec":"Industrials","type":"Equity"},{"ticker":"PL","score":-0.5833,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"Planet Labs PBC","sec":"Industrials","type":"Equity"},{"ticker":"PPG","score":-0.5833,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"PPG Industries","sec":"Basic Materials","type":"Equity"},{"ticker":"PRSO","score":-0.5833,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"Peraso","sec":"Technology","type":"Equity"},{"ticker":"TOL","score":-0.5833,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"Toll Brothers","sec":"Consumer Cyclical","type":"Equity"},{"ticker":"ALGN","score":-0.5816,"bias":"bearish","action":"SELL","bull_count":3,"bear_count":9,"total_signals":12,"name":"Align Technology","sec":"Healthcare","type":"Equity"},{"ticker":"PONY","score":-0.5812,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":7,"total_signals":9,"name":"Pony AI","sec":"Technology","type":"Equity"},{"ticker":"CARR","score":-0.5745,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"Carrier Global","sec":"Industrials","type":"Equity"},{"ticker":"CL","score":-0.5714,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":6,"total_signals":7,"name":"Colgate-Palmolive","sec":"Consumer Defensive","type":"Equity"},{"ticker":"OKLL","score":-0.5683,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":6,"total_signals":7,"name":"Defiance Daily Target 2X Long OKLO ETF","sec":"Leveraged & Inverse","type":"ETF"},{"ticker":"ABNB","score":-0.5678,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":9,"total_signals":11,"name":"Airbnb","sec":"Consumer Cyclical","type":"Equity"},{"ticker":"BF-B","score":-0.5658,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"Brown-Forman","sec":"Consumer Defensive","type":"Equity"},{"ticker":"NDAQ","score":-0.5649,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":6,"total_signals":8,"name":"Nasdaq","sec":"Financial Services","type":"Equity"},{"ticker":"DLTR","score":-0.5635,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":9,"total_signals":11,"name":"Dollar Tree","sec":"Consumer Defensive","type":"Equity"},{"ticker":"URI","score":-0.5635,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":9,"total_signals":11,"name":"United Rentals","sec":"Industrials","type":"Equity"},{"ticker":"UNH","score":-0.5588,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"UnitedHealth Group Incorporated","sec":"Healthcare","type":"Equity"},{"ticker":"HST","score":-0.5522,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":7,"total_signals":8,"name":"Host Hotels & Resorts","sec":"Real Estate","type":"Equity"},{"ticker":"APTV","score":-0.5455,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":6,"total_signals":8,"name":"Aptiv","sec":"Consumer Cyclical","type":"Equity"},{"ticker":"LUNR","score":-0.5455,"bias":"bearish","action":"SELL","bull_count":1,"bear_count":6,"total_signals":7,"name":"Intuitive Machines","sec":"Industrials","type":"Equity"},{"ticker":"MSCI","score":-0.5434,"bias":"bearish","action":"SELL","bull_count":3,"bear_count":8,"total_signals":11,"name":"MSCI","sec":"Financial Services","type":"Equity"},{"ticker":"PKX","score":-0.5424,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":6,"total_signals":9,"name":"POSCO Holdings","sec":"Basic Materials","type":"Equity"},{"ticker":"LIN","score":-0.5408,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":8,"total_signals":10,"name":"Linde","sec":"Basic Materials","type":"Equity"},{"ticker":"BIDU","score":-0.537,"bias":"bearish","action":"SELL","bull_count":3,"bear_count":7,"total_signals":10,"name":"Baidu","sec":"Communication Services","type":"Equity"},{"ticker":"MLM","score":-0.5327,"bias":"bearish","action":"SELL","bull_count":3,"bear_count":7,"total_signals":10,"name":"Martin Marietta Materials","sec":"Basic Materials","type":"Equity"},{"ticker":"KMB","score":-0.5326,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":9,"total_signals":11,"name":"Kimberly-Clark","sec":"Consumer Defensive","type":"Equity"},{"ticker":"BLDP","score":-0.5266,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":7,"total_signals":9,"name":"Ballard Power Systems","sec":"Industrials","type":"Equity"},{"ticker":"EVR","score":-0.5266,"bias":"bearish","action":"SELL","bull_count":2,"bear_count":7,"total_signals":9,"name":"Evercore","sec":"Financial Services","type":"Equity"}];
+
+  function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  function paintCharts(){
+    var ink = cssVar('--ink-dim') || '#5B665A';
+    var border = cssVar('--border') || '#CBD3C8';
+    var accent = cssVar('--accent') || '#1F7A54';
+    var gold = cssVar('--gold') || '#A8791F';
+    var warn = cssVar('--warn') || '#B23A3D';
+    Chart.defaults.color = ink;
+    Chart.defaults.borderColor = border;
+    Chart.defaults.font.family = "'Public Sans', sans-serif";
+
+    var sectorEntries = Object.entries(SECTOR_COUNTS).sort(function(a,b){ return b[1]-a[1]; }).slice(0,12);
+    new Chart(document.getElementById('sectorChart'), {
+      type: 'bar',
+      data: {
+        labels: sectorEntries.map(function(e){ return e[0]; }),
+        datasets: [{
+          data: sectorEntries.map(function(e){ return e[1]; }),
+          backgroundColor: accent, borderRadius: 4, maxBarThickness: 18
+        }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true,
+        plugins: { legend: { display:false }, title: { display:true, text:'Published symbols by sector', font:{size:13, weight:600}, color: cssVar('--ink') } },
+        layout: { padding: { left: 6 } },
+        scales: {
+          x: { beginAtZero:true, grid:{color:border}, ticks:{precision:0} },
+          y: { grid:{display:false}, ticks:{font:{size:11}, crossAlign:'far'} }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('typeChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Equity','ETF','Crypto'],
+        datasets: [{ data: [268,39,1], backgroundColor:[accent, gold, warn], borderColor: cssVar('--surface'), borderWidth:2 }]
+      },
+      options: {
+        responsive:true,
+        plugins: {
+          legend: { position:'bottom', labels:{ boxWidth:12, font:{size:12} } },
+          title: { display:true, text:'Published symbols by asset type', font:{size:13, weight:600}, color: cssVar('--ink') }
+        }
+      }
+    });
+
+    var histKeys = Object.keys(HIST).map(Number).sort(function(a,b){return a-b;});
+    new Chart(document.getElementById('histChart'), {
+      type: 'bar',
+      data: {
+        labels: histKeys.map(String),
+        datasets: [{ data: histKeys.map(function(k){ return HIST[k]; }), backgroundColor: accent, borderRadius:3 }]
+      },
+      options: {
+        responsive:true,
+        plugins: { legend:{display:false}, title:{ display:true, text:'Symbols by count of detectors fired (of 28)', font:{size:13,weight:600}, color: cssVar('--ink') } },
+        scales: {
+          x: { title:{display:true, text:'detectors fired', color: ink}, grid:{display:false} },
+          y: { beginAtZero:true, grid:{color:border}, title:{display:true, text:'symbol count', color: ink} }
+        }
+      }
+    });
+  }
+
+  // ---- directory ----
+  var dirGrid = document.getElementById('dirGrid');
+  var gridCount = document.getElementById('gridCount');
+  var qInput = document.getElementById('q');
+  var secSelect = document.getElementById('secf');
+
+  var sectors = Array.from(new Set(PUBLISHED.map(function(r){ return r.sec; }))).sort();
+  sectors.forEach(function(sec){
+    var opt = document.createElement('option');
+    opt.value = sec; opt.textContent = sec;
+    secSelect.appendChild(opt);
+  });
+
+  function render(){
+    var q = qInput.value.trim().toLowerCase();
+    var sec = secSelect.value;
+    var rows = PUBLISHED.filter(function(r){
+      if (sec && r.sec !== sec) return false;
+      if (!q) return true;
+      return r.s.toLowerCase().indexOf(q) !== -1 || r.n.toLowerCase().indexOf(q) !== -1;
+    });
+    gridCount.textContent = rows.length + ' of ' + PUBLISHED.length + ' shown';
+    dirGrid.innerHTML = rows.map(function(r){
+      var cls = r.t === 'ETF' ? 'etf' : (r.t === 'Crypto' ? 'crypto' : '');
+      return '<div class="sym ' + cls + '"><div class="t">' + r.s + '</div><div class="n" title="' + r.n.replace(/"/g,'&quot;') + '">' + r.n + '</div><div class="s">' + r.sec + '</div></div>';
+    }).join('');
+  }
+  qInput.addEventListener('input', render);
+  secSelect.addEventListener('change', render);
+  render();
+
+  document.getElementById('failBody').innerHTML = FAILED.map(function(f){
+    return '<tr><td class="sym">' + f.s + '</td><td><span class="badge">' + f.r + '</span></td></tr>';
+  }).join('');
+
+  function renderRankList(containerId, rangeId, rows, dir){
+    var el = document.getElementById(containerId);
+    el.innerHTML = rows.map(function(r, i){
+      return '<div class="rank-row ' + dir + '">' +
+        '<div class="n">' + (i + 1) + '</div>' +
+        '<div class="who"><div class="t">' + r.ticker + '</div><div class="nm" title="' + r.name.replace(/"/g,'&quot;') + '">' + r.name + ' · ' + r.sec + '</div></div>' +
+        '<div class="sc">' + (r.score > 0 ? '+' : '') + r.score.toFixed(3) + '</div>' +
+      '</div>';
+    }).join('');
+    var scores = rows.map(function(r){ return r.score; });
+    var lo = Math.min.apply(null, scores), hi = Math.max.apply(null, scores);
+    document.getElementById(rangeId).textContent = lo.toFixed(2) + ' to ' + hi.toFixed(2);
+  }
+  renderRankList('bullList', 'bullRange', TOP_BULL, 'bull');
+  renderRankList('bearList', 'bearRange', TOP_BEAR, 'bear');
+
+  paintCharts();
+
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq.addEventListener) mq.addEventListener('change', function(){ location.reload(); });
+})();
+</script>

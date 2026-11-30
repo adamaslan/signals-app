@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Best and Worst Signals</title><style>
+:root{--bg:#f6f7f9;--fg:#15191f;--mut:#5b6573;--card:#fff;--line:#dde1e7;--acc:#1f5fbf;--ok:#17794a;--okbg:#dff3e8;--bad:#b3261e;--badbg:#fbe3e1;--gate:#5b6573;--gatebg:#e8ebef;--hl:#fff4c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--fg:#e8ecf1;--mut:#97a1ae;--card:#171c23;--line:#2a323d;--acc:#6ea2f0;--ok:#5fd39b;--okbg:#14382a;--bad:#ff8c84;--badbg:#42201d;--gate:#97a1ae;--gatebg:#232a33;--hl:#4a4116;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1318;--fg:#e8ecf1;--mut:#97a1ae;--card:#171c23;--line:#2a323d;--acc:#6ea2f0;--ok:#5fd39b;--okbg:#14382a;--bad:#ff8c84;--badbg:#42201d;--gate:#97a1ae;--gatebg:#232a33;--hl:#4a4116;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:24px}
+main{max-width:1080px;margin:0 auto;display:grid;gap:20px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+.sub{color:var(--mut);margin:4px 0 0;font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.stat b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}.stat span{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.sndk{background:var(--hl);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:.9rem;line-height:1.5}
+.note h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+input{flex:1 1 200px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card);max-height:70vh;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+td.tk{font-weight:600;font-family:ui-monospace,Menlo,monospace}td.rs{color:var(--mut);max-width:260px;overflow:hidden;text-overflow:ellipsis}
+tr.hl td{background:var(--hl)}
+.pill{padding:2px 8px;border-radius:99px;font-size:.75rem}
+.pill.published{background:var(--okbg);color:var(--ok)}.pill.failed{background:var(--badbg);color:var(--bad)}.pill.gated{background:var(--gatebg);color:var(--gate)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.n{text-align:right;font-variant-numeric:tabular-nums}.up{color:var(--ok)}.dn{color:var(--bad)}h2{font-size:1.1rem;margin:0 0 8px}.tw{max-height:none}</style>
+<main>
+<header><h1>Best and worst signals, last month</h1>
+<p class="sub">2026-10-05 · default universe, 949 tickers scored · read-only dry run · ranked by confluence score (−1 bearish to +1 bullish)</p></header>
+<section class="stats">
+<div class="stat"><b>+4.6%</b><span>Avg 1M, best 50</span></div>
+<div class="stat"><b>-6.6%</b><span>Avg 1M, worst 50</span></div>
+<div class="stat"><b>-2.2%</b><span>Avg 1M, all 949</span></div></section>
+<section class="note"><h2>How to read it</h2>The score is the net of bullish and bearish detector signals on the latest bar. 1M change is the close now against 21 trading days ago. The signals describe current technical state and are not a forecast, so the two columns can disagree. In the best 50, 32 of 50 rose over the month. In the worst 50, 4 of 50 rose. The scanner fetches about a year of bars for a 1mo request, so indicators use the longer history.</section>
+<section><h2>50 best (most bullish)</h2><div class="tw"><table><thead><tr><th class=n>#</th><th>Ticker</th><th>Name</th><th>Sector</th><th class=n>Score</th><th class=n>Bull/Bear</th><th class=n>Last</th><th class=n>1M change</th></tr></thead><tbody><tr><td class=n>1</td><td class=tk>PEGA</td><td>Pegasystems</td><td>Technology</td><td class=n>+0.68</td><td class=n>6/0</td><td class=n>$34.53</td><td class="n dn">-8.4%</td></tr>
+<tr><td class=n>2</td><td class=tk>TRGP</td><td>Targa Resources</td><td>Energy</td><td class=n>+0.68</td><td class=n>8/1</td><td class=n>$287.40</td><td class="n dn">-2.1%</td></tr>
+<tr><td class=n>3</td><td class=tk>WAT</td><td>Waters</td><td>Healthcare</td><td class=n>+0.67</td><td class=n>9/1</td><td class=n>$440.12</td><td class="n up">+6.4%</td></tr>
+<tr><td class=n>4</td><td class=tk>FCX</td><td>Freeport-McMoRan</td><td>Basic Materials</td><td class=n>+0.67</td><td class=n>8/1</td><td class=n>$72.60</td><td class="n up">+0.1%</td></tr>
+<tr><td class=n>5</td><td class=tk>BTF</td><td>CoinShares Bitcoin and Ether ETF</td><td>Digital-Asset Fund</td><td class=n>+0.66</td><td class=n>8/1</td><td class=n>$23.29</td><td class="n up">+5.2%</td></tr>
+<tr><td class=n>6</td><td class=tk>NTSK</td><td>Netskope</td><td>Technology</td><td class=n>+0.62</td><td class=n>7/1</td><td class=n>$18.42</td><td class="n up">+28.5%</td></tr>
+<tr><td class=n>7</td><td class=tk>AI</td><td>C3.ai</td><td>Technology</td><td class=n>+0.60</td><td class=n>9/2</td><td class=n>$11.09</td><td class="n up">+1.7%</td></tr>
+<tr><td class=n>8</td><td class=tk>YMM</td><td>Full Truck Alliance Co.</td><td>Technology</td><td class=n>+0.60</td><td class=n>12/3</td><td class=n>$8.41</td><td class="n dn">-2.0%</td></tr>
+<tr><td class=n>9</td><td class=tk>CRL</td><td>Charles River Laboratories International</td><td>Healthcare</td><td class=n>+0.59</td><td class=n>9/3</td><td class=n>$310.77</td><td class="n up">+5.9%</td></tr>
+<tr><td class=n>10</td><td class=tk>TWLO</td><td>Twilio</td><td>Technology</td><td class=n>+0.56</td><td class=n>8/2</td><td class=n>$300.91</td><td class="n up">+25.1%</td></tr>
+<tr><td class=n>11</td><td class=tk>ARKG</td><td>ARK Genomic Revolution ETF</td><td>Index / Sector / Thematic</td><td class=n>+0.56</td><td class=n>10/4</td><td class=n>$56.77</td><td class="n up">+20.3%</td></tr>
+<tr><td class=n>12</td><td class=tk>UNG</td><td>United States Natural Gas Fund, LP</td><td>Index / Sector / Thematic</td><td class=n>+0.56</td><td class=n>7/1</td><td class=n>$10.55</td><td class="n up">+0.6%</td></tr>
+<tr><td class=n>13</td><td class=tk>TECK</td><td>Teck Resources Limited</td><td>Basic Materials</td><td class=n>+0.55</td><td class=n>6/1</td><td class=n>$67.87</td><td class="n dn">-1.2%</td></tr>
+<tr><td class=n>14</td><td class=tk>EXPD</td><td>Expeditors International of Washington</td><td>Industrials</td><td class=n>+0.54</td><td class=n>8/3</td><td class=n>$194.12</td><td class="n up">+3.7%</td></tr>
+<tr><td class=n>15</td><td class=tk>EDC</td><td>Direxion Daily MSCI Emerging Markets Bull 3X Shares</td><td>Leveraged &amp; Inverse</td><td class=n>+0.54</td><td class=n>11/3</td><td class=n>$83.40</td><td class="n up">+3.7%</td></tr>
+<tr><td class=n>16</td><td class=tk>ETH-USD</td><td>Ethereum USD</td><td>Cryptocurrency</td><td class=n>+0.54</td><td class=n>6/1</td><td class=n>$2,698.33</td><td class="n up">+7.3%</td></tr>
+<tr><td class=n>17</td><td class=tk>NET</td><td>Cloudflare</td><td>Technology</td><td class=n>+0.53</td><td class=n>8/2</td><td class=n>$359.49</td><td class="n up">+26.4%</td></tr>
+<tr><td class=n>18</td><td class=tk>ARKK</td><td>ARK Innovation ETF</td><td>Index / Sector / Thematic</td><td class=n>+0.53</td><td class=n>8/3</td><td class=n>$92.78</td><td class="n up">+6.5%</td></tr>
+<tr><td class=n>19</td><td class=tk>XLE</td><td>State Street Energy Select Sector SPDR ETF</td><td>Index / Sector / Thematic</td><td class=n>+0.53</td><td class=n>9/3</td><td class=n>$63.45</td><td class="n dn">-1.2%</td></tr>
+<tr><td class=n>20</td><td class=tk>CHD</td><td>Church &amp; Dwight Co.</td><td>Consumer Defensive</td><td class=n>+0.53</td><td class=n>8/2</td><td class=n>$95.66</td><td class="n dn">-3.0%</td></tr>
+<tr><td class=n>21</td><td class=tk>BSY</td><td>Bentley Systems, Incorporated</td><td>Technology</td><td class=n>+0.52</td><td class=n>10/4</td><td class=n>$34.75</td><td class="n dn">-2.1%</td></tr>
+<tr><td class=n>22</td><td class=tk>MDT</td><td>Medtronic</td><td>Healthcare</td><td class=n>+0.52</td><td class=n>6/1</td><td class=n>$87.97</td><td class="n dn">-4.7%</td></tr>
+<tr><td class=n>23</td><td class=tk>WCBR</td><td>WisdomTree Cybersecurity Fund</td><td>Index / Sector / Thematic</td><td class=n>+0.52</td><td class=n>7/3</td><td class=n>$47.21</td><td class="n up">+17.6%</td></tr>
+<tr><td class=n>24</td><td class=tk>UCYB</td><td>ProShares Ultra Nasdaq Cybersecurity</td><td>Index / Sector / Thematic</td><td class=n>+0.52</td><td class=n>7/3</td><td class=n>$101.56</td><td class="n up">+22.9%</td></tr>
+<tr><td class=n>25</td><td class=tk>IEO</td><td>iShares U.S. Oil &amp; Gas Exploration &amp; Production ETF</td><td>Index / Sector / Thematic</td><td class=n>+0.52</td><td class=n>9/3</td><td class=n>$138.90</td><td class="n dn">-0.3%</td></tr>
+<tr><td class=n>26</td><td class=tk>SNX</td><td>TD SYNNEX</td><td>Technology</td><td class=n>+0.51</td><td class=n>6/2</td><td class=n>$277.28</td><td class="n up">+5.6%</td></tr>
+<tr><td class=n>27</td><td class=tk>TMO</td><td>Thermo Fisher Scientific</td><td>Healthcare</td><td class=n>+0.51</td><td class=n>8/2</td><td class=n>$676.76</td><td class="n up">+9.5%</td></tr>
+<tr><td class=n>28</td><td class=tk>BCHG</td><td>Grayscale Bitcoin Cash Trust</td><td>Unclassified</td><td class=n>+0.51</td><td class=n>7/2</td><td class=n>$2.40</td><td class="n up">+22.4%</td></tr>
+<tr><td class=n>29</td><td class=tk>GEHC</td><td>GE HealthCare Technologies</td><td>Healthcare</td><td class=n>+0.51</td><td class=n>8/2</td><td class=n>$65.74</td><td class="n dn">-5.7%</td></tr>
+<tr><td class=n>30</td><td class=tk>EEM</td><td>iShares MSCI Emerging Markets ETF</td><td>Index / Sector / Thematic</td><td class=n>+0.50</td><td class=n>8/4</td><td class=n>$68.73</td><td class="n up">+1.9%</td></tr>
+<tr><td class=n>31</td><td class=tk>VIRT</td><td>Virtu Financial</td><td>Financial Services</td><td class=n>+0.50</td><td class=n>9/3</td><td class=n>$62.88</td><td class="n dn">-2.0%</td></tr>
+<tr><td class=n>32</td><td class=tk>EWJ</td><td>iShares MSCI Japan ETF</td><td>Index / Sector / Thematic</td><td class=n>+0.50</td><td class=n>12/6</td><td class=n>$99.30</td><td class="n up">+1.4%</td></tr>
+<tr><td class=n>33</td><td class=tk>GTLB</td><td>GitLab</td><td>Technology</td><td class=n>+0.50</td><td class=n>11/5</td><td class=n>$51.50</td><td class="n up">+4.4%</td></tr>
+<tr><td class=n>34</td><td class=tk>TDC</td><td>Teradata</td><td>Technology</td><td class=n>+0.50</td><td class=n>6/2</td><td class=n>$29.91</td><td class="n up">+3.9%</td></tr>
+<tr><td class=n>35</td><td class=tk>VEEV</td><td>Veeva Systems</td><td>Healthcare</td><td class=n>+0.50</td><td class=n>9/3</td><td class=n>$283.45</td><td class="n dn">-0.3%</td></tr>
+<tr><td class=n>36</td><td class=tk>DHR</td><td>Danaher</td><td>Healthcare</td><td class=n>+0.50</td><td class=n>8/2</td><td class=n>$221.21</td><td class="n up">+5.0%</td></tr>
+<tr><td class=n>37</td><td class=tk>GDLC</td><td>Grayscale CoinDesk Crypto 5 ETF</td><td>Digital-Asset Fund</td><td class=n>+0.50</td><td class=n>8/3</td><td class=n>$39.28</td><td class="n up">+5.2%</td></tr>
+<tr><td class=n>38</td><td class=tk>ZS</td><td>Zscaler</td><td>Technology</td><td class=n>+0.50</td><td class=n>5/1</td><td class=n>$201.80</td><td class="n up">+13.5%</td></tr>
+<tr><td class=n>39</td><td class=tk>MCK</td><td>McKesson</td><td>Healthcare</td><td class=n>+0.49</td><td class=n>12/5</td><td class=n>$915.45</td><td class="n dn">-0.6%</td></tr>
+<tr><td class=n>40</td><td class=tk>JCI</td><td>Johnson Controls International</td><td>Industrials</td><td class=n>+0.49</td><td class=n>8/4</td><td class=n>$156.85</td><td class="n up">+10.6%</td></tr>
+<tr><td class=n>41</td><td class=tk>ABBV</td><td>AbbVie</td><td>Healthcare</td><td class=n>+0.48</td><td class=n>5/1</td><td class=n>$265.76</td><td class="n up">+2.1%</td></tr>
+<tr><td class=n>42</td><td class=tk>GBTC</td><td>Grayscale Bitcoin Trust ETF</td><td>Digital-Asset Fund</td><td class=n>+0.48</td><td class=n>9/4</td><td class=n>$66.23</td><td class="n up">+4.7%</td></tr>
+<tr><td class=n>43</td><td class=tk>VTRS</td><td>Viatris</td><td>Healthcare</td><td class=n>+0.48</td><td class=n>5/1</td><td class=n>$17.62</td><td class="n up">+4.0%</td></tr>
+<tr><td class=n>44</td><td class=tk>MSFU</td><td>Direxion Daily MSFT Bull 2X Shares</td><td>Leveraged &amp; Inverse</td><td class=n>+0.48</td><td class=n>9/4</td><td class=n>$41.20</td><td class="n up">+4.9%</td></tr>
+<tr><td class=n>45</td><td class=tk>FOX</td><td>Fox</td><td>Communication Services</td><td class=n>+0.48</td><td class=n>3/0</td><td class=n>$56.70</td><td class="n dn">-6.2%</td></tr>
+<tr><td class=n>46</td><td class=tk>VLTO</td><td>Veralto</td><td>Industrials</td><td class=n>+0.48</td><td class=n>7/3</td><td class=n>$96.57</td><td class="n dn">-1.2%</td></tr>
+<tr><td class=n>47</td><td class=tk>RS</td><td>Reliance</td><td>Basic Materials</td><td class=n>+0.48</td><td class=n>10/4</td><td class=n>$408.24</td><td class="n up">+2.5%</td></tr>
+<tr><td class=n>48</td><td class=tk>ESTC</td><td>Elastic</td><td>Technology</td><td class=n>+0.48</td><td class=n>8/4</td><td class=n>$94.91</td><td class="n dn">-1.3%</td></tr>
+<tr><td class=n>49</td><td class=tk>IQV</td><td>IQVIA Holdings</td><td>Healthcare</td><td class=n>+0.48</td><td class=n>8/2</td><td class=n>$266.09</td><td class="n dn">-2.0%</td></tr>
+<tr><td class=n>50</td><td class=tk>ZBH</td><td>Zimmer Biomet Holdings</td><td>Healthcare</td><td class=n>+0.47</td><td class=n>8/2</td><td class=n>$91.57</td><td class="n dn">-7.2%</td></tr></tbody></table></div></section>
+<section><h2>50 worst (most bearish)</h2><div class="tw"><table><thead><tr><th class=n>#</th><th>Ticker</th><th>Name</th><th>Sector</th><th class=n>Score</th><th class=n>Bull/Bear</th><th class=n>Last</th><th class=n>1M change</th></tr></thead><tbody><tr><td class=n>1</td><td class=tk>HBAN</td><td>Huntington Bancshares Incorporated</td><td>Financial Services</td><td class=n>-0.71</td><td class=n>1/9</td><td class=n>$15.29</td><td class="n dn">-9.5%</td></tr>
+<tr><td class=n>2</td><td class=tk>C</td><td>Citigroup</td><td>Financial Services</td><td class=n>-0.68</td><td class=n>0/5</td><td class=n>$128.55</td><td class="n dn">-6.9%</td></tr>
+<tr><td class=n>3</td><td class=tk>UAL</td><td>United Airlines Holdings</td><td>Industrials</td><td class=n>-0.66</td><td class=n>0/6</td><td class=n>$110.00</td><td class="n up">+1.2%</td></tr>
+<tr><td class=n>4</td><td class=tk>D</td><td>Dominion Energy</td><td>Utilities</td><td class=n>-0.65</td><td class=n>1/8</td><td class=n>$61.02</td><td class="n dn">-7.7%</td></tr>
+<tr><td class=n>5</td><td class=tk>BA</td><td>The Boeing</td><td>Industrials</td><td class=n>-0.60</td><td class=n>1/8</td><td class=n>$192.72</td><td class="n dn">-8.5%</td></tr>
+<tr><td class=n>6</td><td class=tk>TXT</td><td>Textron</td><td>Industrials</td><td class=n>-0.60</td><td class=n>2/8</td><td class=n>$75.75</td><td class="n dn">-4.5%</td></tr>
+<tr><td class=n>7</td><td class=tk>CDNL</td><td>Cardinal Infrastructure Group</td><td>Industrials</td><td class=n>-0.60</td><td class=n>1/7</td><td class=n>$28.71</td><td class="n dn">-18.8%</td></tr>
+<tr><td class=n>8</td><td class=tk>AZO</td><td>AutoZone</td><td>Consumer Cyclical</td><td class=n>-0.60</td><td class=n>1/6</td><td class=n>$2,807.73</td><td class="n dn">-5.4%</td></tr>
+<tr><td class=n>9</td><td class=tk>KRE</td><td>State Street SPDR S&amp;P Regional Banking ETF</td><td>Index / Sector / Thematic</td><td class=n>-0.58</td><td class=n>1/7</td><td class=n>$70.39</td><td class="n dn">-5.4%</td></tr>
+<tr><td class=n>10</td><td class=tk>AIZ</td><td>Assurant</td><td>Financial Services</td><td class=n>-0.58</td><td class=n>1/7</td><td class=n>$266.41</td><td class="n dn">-7.4%</td></tr>
+<tr><td class=n>11</td><td class=tk>TPR</td><td>Tapestry</td><td>Consumer Cyclical</td><td class=n>-0.58</td><td class=n>1/7</td><td class=n>$116.95</td><td class="n dn">-4.2%</td></tr>
+<tr><td class=n>12</td><td class=tk>JBHT</td><td>J.B. Hunt Transport Services</td><td>Industrials</td><td class=n>-0.58</td><td class=n>2/9</td><td class=n>$229.74</td><td class="n dn">-13.7%</td></tr>
+<tr><td class=n>13</td><td class=tk>EEV</td><td>ProShares UltraShort MSCI Emerging Markets</td><td>Leveraged &amp; Inverse</td><td class=n>-0.58</td><td class=n>2/8</td><td class=n>$10.01</td><td class="n dn">-4.0%</td></tr>
+<tr><td class=n>14</td><td class=tk>JEF</td><td>Jefferies Financial Group</td><td>Financial Services</td><td class=n>-0.57</td><td class=n>2/8</td><td class=n>$45.84</td><td class="n dn">-15.5%</td></tr>
+<tr><td class=n>15</td><td class=tk>DRIP</td><td>Direxion Daily S&amp;P Oil &amp; Gas Exp. &amp; Prod. Bear 2X Shares</td><td>Leveraged &amp; Inverse</td><td class=n>-0.57</td><td class=n>2/8</td><td class=n>$34.38</td><td class="n up">+3.8%</td></tr>
+<tr><td class=n>16</td><td class=tk>COLB</td><td>Columbia Banking System</td><td>Financial Services</td><td class=n>-0.57</td><td class=n>1/7</td><td class=n>$28.84</td><td class="n dn">-5.3%</td></tr>
+<tr><td class=n>17</td><td class=tk>FLMX</td><td>Franklin FTSE Mexico ETF</td><td>Index / Sector / Thematic</td><td class=n>-0.56</td><td class=n>2/8</td><td class=n>$34.85</td><td class="n dn">-6.8%</td></tr>
+<tr><td class=n>18</td><td class=tk>KR</td><td>The Kroger</td><td>Consumer Defensive</td><td class=n>-0.56</td><td class=n>1/6</td><td class=n>$58.78</td><td class="n up">+0.5%</td></tr>
+<tr><td class=n>19</td><td class=tk>LEN</td><td>Lennar</td><td>Consumer Cyclical</td><td class=n>-0.56</td><td class=n>4/10</td><td class=n>$74.44</td><td class="n dn">-11.9%</td></tr>
+<tr><td class=n>20</td><td class=tk>NCLH</td><td>Norwegian Cruise Line Holdings</td><td>Consumer Cyclical</td><td class=n>-0.55</td><td class=n>1/6</td><td class=n>$14.87</td><td class="n dn">-4.6%</td></tr>
+<tr><td class=n>21</td><td class=tk>MAC</td><td>The Macerich</td><td>Real Estate</td><td class=n>-0.55</td><td class=n>1/7</td><td class=n>$22.87</td><td class="n dn">-0.1%</td></tr>
+<tr><td class=n>22</td><td class=tk>STT</td><td>State Street</td><td>Financial Services</td><td class=n>-0.55</td><td class=n>1/6</td><td class=n>$176.37</td><td class="n dn">-8.6%</td></tr>
+<tr><td class=n>23</td><td class=tk>ETR</td><td>Entergy</td><td>Utilities</td><td class=n>-0.54</td><td class=n>2/8</td><td class=n>$100.82</td><td class="n dn">-6.5%</td></tr>
+<tr><td class=n>24</td><td class=tk>ODFL</td><td>Old Dominion Freight Line</td><td>Industrials</td><td class=n>-0.54</td><td class=n>1/6</td><td class=n>$179.37</td><td class="n dn">-3.4%</td></tr>
+<tr><td class=n>25</td><td class=tk>GL</td><td>Globe Life</td><td>Financial Services</td><td class=n>-0.54</td><td class=n>1/6</td><td class=n>$165.92</td><td class="n dn">-5.8%</td></tr>
+<tr><td class=n>26</td><td class=tk>AEP</td><td>American Electric Power Company</td><td>Utilities</td><td class=n>-0.54</td><td class=n>1/6</td><td class=n>$119.73</td><td class="n dn">-4.0%</td></tr>
+<tr><td class=n>27</td><td class=tk>FSLR</td><td>First Solar</td><td>Technology</td><td class=n>-0.53</td><td class=n>2/7</td><td class=n>$176.16</td><td class="n dn">-15.1%</td></tr>
+<tr><td class=n>28</td><td class=tk>FDXF</td><td>FedEx Freight Holding Company</td><td>Industrials</td><td class=n>-0.53</td><td class=n>2/7</td><td class=n>$111.58</td><td class="n dn">-12.3%</td></tr>
+<tr><td class=n>29</td><td class=tk>CMI</td><td>Cummins</td><td>Industrials</td><td class=n>-0.52</td><td class=n>1/6</td><td class=n>$523.37</td><td class="n dn">-4.1%</td></tr>
+<tr><td class=n>30</td><td class=tk>AEE</td><td>Ameren</td><td>Utilities</td><td class=n>-0.52</td><td class=n>2/8</td><td class=n>$99.70</td><td class="n dn">-5.6%</td></tr>
+<tr><td class=n>31</td><td class=tk>DAL</td><td>Delta Air Lines</td><td>Industrials</td><td class=n>-0.52</td><td class=n>1/6</td><td class=n>$83.08</td><td class="n up">+5.5%</td></tr>
+<tr><td class=n>32</td><td class=tk>AMGN</td><td>Amgen</td><td>Healthcare</td><td class=n>-0.51</td><td class=n>1/5</td><td class=n>$402.98</td><td class="n dn">-9.3%</td></tr>
+<tr><td class=n>33</td><td class=tk>SQQQ</td><td>ProShares UltraPro Short QQQ</td><td>Leveraged &amp; Inverse</td><td class=n>-0.51</td><td class=n>3/7</td><td class=n>$32.25</td><td class="n dn">-14.7%</td></tr>
+<tr><td class=n>34</td><td class=tk>PSQ</td><td>ProShares Short QQQ</td><td>Leveraged &amp; Inverse</td><td class=n>-0.51</td><td class=n>3/7</td><td class=n>$24.30</td><td class="n dn">-4.8%</td></tr>
+<tr><td class=n>35</td><td class=tk>PSA</td><td>Public Storage</td><td>Real Estate</td><td class=n>-0.50</td><td class=n>3/7</td><td class=n>$281.66</td><td class="n dn">-6.9%</td></tr>
+<tr><td class=n>36</td><td class=tk>PRSO</td><td>Peraso</td><td>Technology</td><td class=n>-0.50</td><td class=n>3/7</td><td class=n>$0.45</td><td class="n dn">-15.1%</td></tr>
+<tr><td class=n>37</td><td class=tk>NTRS</td><td>Northern Trust</td><td>Financial Services</td><td class=n>-0.50</td><td class=n>2/7</td><td class=n>$170.67</td><td class="n dn">-8.5%</td></tr>
+<tr><td class=n>38</td><td class=tk>CARR</td><td>Carrier Global</td><td>Industrials</td><td class=n>-0.50</td><td class=n>2/7</td><td class=n>$55.73</td><td class="n dn">-5.7%</td></tr>
+<tr><td class=n>39</td><td class=tk>PPL</td><td>PPL</td><td>Utilities</td><td class=n>-0.50</td><td class=n>1/5</td><td class=n>$32.95</td><td class="n dn">-5.4%</td></tr>
+<tr><td class=n>40</td><td class=tk>GXO</td><td>GXO Logistics</td><td>Industrials</td><td class=n>-0.50</td><td class=n>1/5</td><td class=n>$45.99</td><td class="n dn">-2.5%</td></tr>
+<tr><td class=n>41</td><td class=tk>BILI</td><td>Bilibili</td><td>Communication Services</td><td class=n>-0.50</td><td class=n>1/5</td><td class=n>$14.75</td><td class="n dn">-4.8%</td></tr>
+<tr><td class=n>42</td><td class=tk>CHRW</td><td>C.H. Robinson Worldwide</td><td>Industrials</td><td class=n>-0.49</td><td class=n>4/11</td><td class=n>$140.61</td><td class="n dn">-3.7%</td></tr>
+<tr><td class=n>43</td><td class=tk>WEC</td><td>WEC Energy Group</td><td>Utilities</td><td class=n>-0.48</td><td class=n>2/7</td><td class=n>$101.30</td><td class="n dn">-5.1%</td></tr>
+<tr><td class=n>44</td><td class=tk>TAN</td><td>Invesco Solar ETF</td><td>Index / Sector / Thematic</td><td class=n>-0.48</td><td class=n>2/7</td><td class=n>$43.67</td><td class="n dn">-8.5%</td></tr>
+<tr><td class=n>45</td><td class=tk>SCHW-PD</td><td>The Charles Schwab</td><td>Financial Services</td><td class=n>-0.48</td><td class=n>2/7</td><td class=n>$21.36</td><td class="n dn">-7.4%</td></tr>
+<tr><td class=n>46</td><td class=tk>NEE</td><td>NextEra Energy</td><td>Utilities</td><td class=n>-0.48</td><td class=n>2/7</td><td class=n>$76.28</td><td class="n dn">-9.3%</td></tr>
+<tr><td class=n>47</td><td class=tk>FE</td><td>FirstEnergy</td><td>Utilities</td><td class=n>-0.48</td><td class=n>2/7</td><td class=n>$43.64</td><td class="n dn">-7.2%</td></tr>
+<tr><td class=n>48</td><td class=tk>DUK</td><td>Duke Energy</td><td>Utilities</td><td class=n>-0.48</td><td class=n>2/7</td><td class=n>$113.84</td><td class="n dn">-6.2%</td></tr>
+<tr><td class=n>49</td><td class=tk>ROST</td><td>Ross Stores</td><td>Consumer Cyclical</td><td class=n>-0.48</td><td class=n>3/8</td><td class=n>$226.37</td><td class="n dn">-2.1%</td></tr>
+<tr><td class=n>50</td><td class=tk>OKLO</td><td>Oklo</td><td>Utilities</td><td class=n>-0.48</td><td class=n>2/6</td><td class=n>$35.97</td><td class="n dn">-9.7%</td></tr></tbody></table></div></section>
+</main></body></html>

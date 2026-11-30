@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { fetchSignal, LANDING_PERIOD } from "@/lib/api";
 import { pickFeatured } from "@/lib/landing";
@@ -8,7 +7,7 @@ import { SIGNAL_COLORS, SIGNAL_LABELS, type SignalOutput } from "@/lib/types";
 import { EvidenceList } from "@/components/EvidenceList";
 import { SignalMatrixRow } from "@/components/SignalMatrixRow";
 import { useLandingData } from "./LandingData";
-import { EmptyState, Section, SkeletonBlock } from "./Shared";
+import { EmptyState, Section, SectionLink, SkeletonBlock } from "./Shared";
 
 const MAX_SUPPORTING = 3;
 const MAX_COUNTER = 1;
@@ -42,15 +41,14 @@ export function FeaturedDeepDive() {
   return (
     <Section
       testId="landing-featured"
+      eyebrow="What a deep dive looks like"
       title="Featured deep dive"
+      description="The top signal, read across every timeframe, with the case for and against."
       aside={
         ticker && (
-          <Link
-            href={`/signal/?symbol=${ticker}&period=${LANDING_PERIOD}`}
-            className="text-xs text-gray-500 hover:text-gray-300"
-          >
+          <SectionLink href={`/signal/?symbol=${ticker}&period=${LANDING_PERIOD}`}>
             Full analysis →
-          </Link>
+          </SectionLink>
         )
       }
     >

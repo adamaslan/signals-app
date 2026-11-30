@@ -18,7 +18,7 @@ function Row({ s }: { s: LandingSignal }) {
     <li>
       <Link
         href={`/signal/?symbol=${s.ticker}&period=3mo`}
-        className="flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-white/5"
+        className="flex items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-white/5"
       >
         <span className="w-16 font-bold text-white">{s.ticker}</span>
         <span className="text-xs font-semibold" style={{ color: SIGNAL_COLORS[s.direction] }}>
@@ -46,7 +46,13 @@ export function TopSignals() {
   );
 
   return (
-    <Section testId="landing-top-signals" title="Today's strongest signals">
+    <Section
+      testId="landing-top-signals"
+      id="top-signals"
+      eyebrow="Live from the latest scan"
+      title="Today's strongest signals"
+      description="The highest-conviction calls on each side. Open any row for the full evidence."
+    >
       {!loaded ? (
         <SkeletonBlock />
       ) : !top || (top.bullish.length === 0 && top.bearish.length === 0) ? (
@@ -54,13 +60,17 @@ export function TopSignals() {
           No published signals yet — the engine hasn&apos;t run, or Supabase isn&apos;t configured.
         </EmptyState>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 md:divide-x md:divide-white/5">
           <div>
-            <p className="mb-1 text-xs text-gray-500">Bullish</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              ▲ Bullish
+            </p>
             <ul>{top.bullish.map((s) => <Row key={s.ticker} s={s} />)}</ul>
           </div>
-          <div>
-            <p className="mb-1 text-xs text-gray-500">Bearish</p>
+          <div className="md:pl-6">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-red-400">
+              ▼ Bearish
+            </p>
             <ul>{top.bearish.map((s) => <Row key={s.ticker} s={s} />)}</ul>
           </div>
         </div>

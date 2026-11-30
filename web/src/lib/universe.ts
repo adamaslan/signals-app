@@ -312,17 +312,54 @@ export interface BacktestHistoryEntry extends UniverseBacktest {
   universeName: string;
 }
 
-/** Every cached backtest across every universe, newest first. */
-export async function getBacktestHistory(): Promise<BacktestHistoryEntry[]> {
+const DELETED_UNIVERSE_NAME = "(deleted universe)";
+
+async function universeNameMap(): Promise<Map<number | undefined, string>> {
+  if (!db) return new Map();
+  const universes = await db.universes.toArray();
+  return new Map(universes.map((u) => [u.id, u.name]));
+}
+
+/** Cached backtests, newest first — every universe, or just `universeId`. */
+export async function getBacktestHistory(
+  universeId: number | null = null,
+): Promise<BacktestHistoryEntry[]> {
   if (!db) return [];
-  const [backtests, universes] = await Promise.all([
-    db.universeBacktests.orderBy("ranAt").reverse().toArray(),
-    db.universes.toArray(),
+  const [backtests, nameById] = await Promise.all([
+    universeId == null
+      ? db.universeBacktests.orderBy("ranAt").reverse().toArray()
+      : db.universeBacktests
+          .where("universeId")
+          .equals(universeId)
+          .reverse()
+          .sortBy("ranAt"),
+    universeNameMap(),
   ]);
-  const nameById = new Map(universes.map((u) => [u.id, u.name]));
   return backtests.map((bt) => ({
     ...bt,
-    universeName: nameById.get(bt.universeId) ?? "(deleted universe)",
+    universeName: nameById.get(bt.universeId) ?? DELETED_UNIVERSE_NAME,
+  }));
+}
+
+export interface UniverseRunHistoryEntry extends UniverseRun {
+  universeName: string;
+}
+
+/** Universe scans, newest first — every universe, or just `universeId`. */
+export async function getUniverseRunHistory(
+  universeId: number | null = null,
+  limit = 50,
+): Promise<UniverseRunHistoryEntry[]> {
+  if (!db) return [];
+  const [runs, nameById] = await Promise.all([
+    universeId == null
+      ? db.universeRuns.orderBy("startedAt").reverse().limit(limit).toArray()
+      : listUniverseRuns(universeId, limit),
+    universeNameMap(),
+  ]);
+  return runs.map((run) => ({
+    ...run,
+    universeName: nameById.get(run.universeId) ?? DELETED_UNIVERSE_NAME,
   }));
 }
 

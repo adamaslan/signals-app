@@ -23,7 +23,12 @@ export function PipelineFunnel() {
     : [];
 
   return (
-    <Section testId="landing-pipeline" title="How a signal is made">
+    <Section
+      testId="landing-pipeline"
+      eyebrow="Under the hood"
+      title="How a signal is made"
+      description="Most symbols are rejected before any AI spend — only strong setups get written up."
+    >
       {!loaded ? (
         <SkeletonBlock />
       ) : !funnel ? (
@@ -32,7 +37,7 @@ export function PipelineFunnel() {
         <div className="space-y-3">
           <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
             {stages.map((s) => (
-              <li key={s.label} className="rounded-lg border border-white/5 p-2 text-center">
+              <li key={s.label} className="rounded-xl border border-white/5 bg-white/[0.02] p-3 text-center">
                 <p className="text-lg font-bold text-white">{s.count.toLocaleString()}</p>
                 <p className="text-xs font-semibold text-gray-300">{s.label}</p>
                 <p className="text-[11px] text-gray-600">{s.note}</p>

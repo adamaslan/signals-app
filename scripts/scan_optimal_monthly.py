@@ -47,6 +47,7 @@ from signals_app.db.supabase import (
     SupabaseWriter,
     confluence_result_to_signal_record,
 )
+from signals_app.config import MIN_HISTORICAL_LOOKBACK
 from signals_app.detection.historical import scan_historical
 from signals_app.detection.orchestrator import detect_all_signals
 from signals_app.indicators.compute import compute_indicators
@@ -67,7 +68,7 @@ DEFAULT_SCAN_PERIOD = "1y"
 DEFAULT_CALIBRATION_PERIOD = "5y"
 MAX_CONCURRENT_FETCHES = 4
 DEFAULT_TOP_N = 50
-WINDOW_SIZE = 10                      # number of recent bars for aggregation
+WINDOW_SIZE = HORIZON_DAYS            # 21 consecutive trading bars = one month
 MIN_CATEGORIES = 4                    # minimum distinct categories required
 MAX_LLM_CANDIDATES = 200              # cap on LLM synthesis per run
 TRANSITION_BONUS = 0.2                # added to score per transition signal
@@ -224,15 +225,18 @@ def compute_window_metrics(
     """
     data_quality = score_data_quality(df, period)
     df_indicators = compute_indicators(df)
-    bars = scan_historical(df_indicators)
+    # Only the final WINDOW_SIZE bars feed the window metrics, so skip scanning
+    # earlier ones; warmup floor keeps detectors off NaN-laden indicator rows.
+    scan_start = max(MIN_HISTORICAL_LOOKBACK, len(df_indicators) - WINDOW_SIZE)
+    bars = scan_historical(df_indicators, min_lookback=scan_start)
     if not bars:
         return None, None, data_quality.score, 0, 0, 0
 
-    # Keep only the last WINDOW_SIZE bars that have signals
-    bars_with_signals = [b for b in bars if b.signals]
-    if not bars_with_signals:
+    # Last WINDOW_SIZE consecutive trading bars; quiet bars stay in so the
+    # window is a true calendar-bounded month rather than "last N busy bars".
+    recent_bars = bars[-WINDOW_SIZE:]
+    if len(recent_bars) < WINDOW_SIZE or not recent_bars[-1].signals:
         return None, None, data_quality.score, 0, 0, 0
-    recent_bars = bars_with_signals[-WINDOW_SIZE:]
 
     ranker = ConfluenceRanker()
     scores = []
@@ -517,6 +521,30 @@ def write_markdown_report(bullish, bearish, top_n: int) -> Path:
     return output_file
 
 
+def write_json_report(bullish, bearish) -> Path:
+    import json
+    sector_map = load_sector_mapping()
+
+    def row(c):
+        w = c.window
+        return {
+            "ticker": c.ticker, "sector": sector_map.get(c.ticker, "N/A"),
+            "direction": c.direction, "final_score": round(w.final_score, 4),
+            "avg_score": round(w.avg_score, 4), "trend_score": round(w.trend_score, 4),
+            "bull_bars": w.bull_bars, "bear_bars": w.bear_bars, "total_bars": w.total_bars,
+            "categories": w.category_diversity, "transitions": w.transition_count,
+            "bull_count": c.bull_count, "bear_count": c.bear_count,
+            "signals": c.total_signals, "data_quality": c.data_quality_score,
+            "latest_signal_names": sorted({s.signal for s in c.latest_signals})[:12],
+            "bar_ts": c.bar_ts,
+        }
+
+    out = OUTPUT_DIR / f"optimal_monthly_candidates_{datetime.date.today().strftime('%Y%m%d')}.json"
+    out.write_text(json.dumps({"window_bars": WINDOW_SIZE, "bullish": [row(c) for c in bullish],
+                               "bearish": [row(c) for c in bearish]}, indent=1))
+    return out
+
+
 def print_summary(bullish, bearish, top_n):
     print(f"\n📅 Optimal One-Month Candidates (top {top_n} each side)\n")
     print("## Bullish\n")
@@ -604,11 +632,12 @@ def main():
     # Split
     bullish = [c for c in candidates if c.window.final_score > 0]
     bearish = [c for c in candidates if c.window.final_score < 0]
-    bullish.sort(key=lambda c: c.rank_score, reverse=True)
-    bearish.sort(key=lambda c: c.rank_score, reverse=True)
+    bullish.sort(key=lambda c: abs(c.rank_score), reverse=True)
+    bearish.sort(key=lambda c: abs(c.rank_score), reverse=True)  # strongest bearish first
 
     # Report
     output_path = write_markdown_report(bullish, bearish, args.top)
+    write_json_report(bullish, bearish)
     print_summary(bullish, bearish, args.top)
 
     print(f"\nStats: {stats['ok']} passed gate, {stats['llm_applied']} LLM synth, {stats['failed']} failed, {stats['elapsed']:.1f}s")

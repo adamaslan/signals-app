@@ -1,3 +1,8 @@
+/*
+ * ARCHIVED: 2026-09-24
+ * REASON: Superseded by web/src/components/AdminRunHistory.tsx (adds universe
+ *         scans, a universe picker defaulting to All Symbols, and analyses).
+ */
 "use client";
 
 /**

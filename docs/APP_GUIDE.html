@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signals Run Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --surface-2: #e9eeeb;
+  --ink: #16211d;
+  --muted: #55655f;
+  --line: #d3dcd7;
+  --accent: #0d6b5c;
+  --accent-soft: #d8ede7;
+  --on-accent: #ffffff;
+  --code-bg: #10201b;
+  --code-ink: #d9efe6;
+  --code-line: #24382f;
+  --ok: #1d6f3a;
+  --ok-soft: #dcefe2;
+  --be: #8a5205;
+  --be-soft: #f6e8cf;
+  --na: #5c6862;
+  --na-soft: #e4e9e6;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1613;
+    --surface: #15201c;
+    --surface-2: #1c2a25;
+    --ink: #e4efe9;
+    --muted: #93a79d;
+    --line: #263630;
+    --accent: #4fc3a8;
+    --accent-soft: #163a31;
+    --on-accent: #06251e;
+    --code-bg: #0a110e;
+    --code-ink: #d2eadf;
+    --code-line: #1f302a;
+    --ok: #6fd192;
+    --ok-soft: #173a25;
+    --be: #efbb6a;
+    --be-soft: #3a2b10;
+    --na: #9aaba3;
+    --na-soft: #22302a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1613;
+  --surface: #15201c;
+  --surface-2: #1c2a25;
+  --ink: #e4efe9;
+  --muted: #93a79d;
+  --line: #263630;
+  --accent: #4fc3a8;
+  --accent-soft: #163a31;
+  --on-accent: #06251e;
+  --code-bg: #0a110e;
+  --code-ink: #d2eadf;
+  --code-line: #1f302a;
+  --ok: #6fd192;
+  --ok-soft: #173a25;
+  --be: #efbb6a;
+  --be-soft: #3a2b10;
+  --na: #9aaba3;
+  --na-soft: #22302a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-inline: 16px;
+  padding-block: 0 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(22px, 3.4vw, 28px); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 17px; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, [role="tab"]:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+}
+code {
+  font-family: var(--font-mono); font-size: 0.88em;
+  background: var(--surface-2); padding: 1px 6px; border-radius: 4px;
+}
+.eyebrow {
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); font-weight: 600;
+}
+.lead { color: var(--muted); font-size: 17px; max-width: 62ch; }
+
+header.top { padding-block: 44px 28px; display: grid; gap: 14px; }
+section.block { padding-block: 34px 6px; display: grid; gap: 16px; }
+.section-note { color: var(--muted); max-width: 70ch; }
+
+/* environment cards */
+.envs { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.env-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; display: grid; gap: 8px; align-content: start;
+}
+.env-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13.5px; }
+.env-card dt { color: var(--muted); }
+.env-card dd { margin: 0; overflow-wrap: anywhere; }
+.env-card .url { font-family: var(--font-mono); font-size: 12.5px; }
+.env-card .pick { border-top: 1px solid var(--line); padding-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+/* status pills */
+.pill {
+  display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px;
+  border-radius: 999px; white-space: nowrap; line-height: 1.5;
+}
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.be { background: var(--be-soft); color: var(--be); }
+.pill.na { background: var(--na-soft); color: var(--na); }
+
+/* matrix */
+.scroll-x { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); position: sticky; top: 0; }
+tbody tr:last-child td { border-bottom: 0; }
+td.route { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+td.fname { font-weight: 600; }
+
+/* tabs */
+.tabbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--line);
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.tab {
+  font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 16px;
+}
+.tab[aria-selected="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.panel[hidden] { display: none; }
+.panel { display: grid; gap: 30px; padding-block: 24px 0; }
+.panel-head { display: grid; gap: 6px; }
+
+/* steps */
+.steps { display: grid; gap: 16px; }
+.step { display: grid; gap: 8px; }
+.step h3 { display: flex; gap: 10px; align-items: baseline; }
+.step .n { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.step .desc { color: var(--muted); max-width: 72ch; }
+.expect { font-size: 13.5px; color: var(--muted); }
+.expect strong { color: var(--ink); font-weight: 600; }
+.dash { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--be); background: var(--be-soft); border-radius: 4px; padding: 1px 7px; margin-right: 6px; }
+
+.code {
+  position: relative; background: var(--code-bg); border: 1px solid var(--code-line);
+  border-radius: 8px; overflow: hidden;
+}
+.code pre {
+  margin: 0; padding: 12px 84px 12px 14px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--code-ink);
+  white-space: pre;
+}
+.copy {
+  position: absolute; top: 8px; right: 8px; font: inherit; font-size: 12px; font-weight: 600;
+  background: transparent; color: var(--code-ink); border: 1px solid var(--code-line);
+  border-radius: 6px; padding: 3px 10px; cursor: pointer;
+}
+.copy:hover { background: var(--code-line); }
+
+/* feature list */
+.features { display: grid; gap: 12px; }
+.feature {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; display: grid; gap: 10px;
+}
+.feature header { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; justify-content: space-between; }
+.feature .froute { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.feature .what { color: var(--muted); max-width: 74ch; }
+.feature ul { margin: 0; padding-left: 20px; display: grid; gap: 3px; }
+.feature .envnote { border-top: 1px solid var(--line); padding-top: 10px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.feature .envnote span.t { flex: 1 1 260px; min-width: 0; }
+
+.callout {
+  background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; max-width: 78ch;
+}
+.callout.warn { background: var(--be-soft); }
+.callout strong { font-weight: 600; }
+
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.tool { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+.tool p { color: var(--muted); font-size: 13.5px; }
+
+footer.end { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; display: grid; gap: 4px; }
+
+@media (max-width: 520px) {
+  .code pre { padding-right: 14px; padding-top: 40px; }
+  .copy { top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">signals-app field guide</span>
+    <h1>Using Signals locally, on GitHub Pages, and on Vercel</h1>
+    <p class="lead">One codebase, three ways to open it. The hosted sites are the same static build reading the same Supabase data; running it locally adds the Python backend, which unlocks two features nothing else can do. Every feature below is covered for each environment.</p>
+  </header>
+
+  <section class="block" aria-labelledby="h-envs">
+    <h2 id="h-envs">Pick an environment</h2>
+    <div class="envs" id="envs"></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-matrix">
+    <h2 id="h-matrix">What works where</h2>
+    <p class="section-note">Read this first. The two amber cells are the only real differences: they need the local backend running, and neither hosted site has one.</p>
+    <div class="scroll-x"><table id="matrix"></table></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-guide">
+    <h2 id="h-guide">The guide, per environment</h2>
+    <p class="section-note">Each tab has copy-paste setup steps with the output to expect, then every feature as it behaves in that environment.</p>
+  </section>
+
+  <div class="tabbar" role="tablist" aria-label="Environment">
+    <button class="tab" role="tab" id="tab-local" aria-controls="panel-local" data-env="local">Local</button>
+    <button class="tab" role="tab" id="tab-pages" aria-controls="panel-pages" data-env="pages">GitHub Pages</button>
+    <button class="tab" role="tab" id="tab-vercel" aria-controls="panel-vercel" data-env="vercel">Vercel</button>
+  </div>
+  <div id="panels"></div>
+
+  <section class="block" aria-labelledby="h-shared">
+    <h2 id="h-shared">Things that are true everywhere</h2>
+    <div class="callout"><strong>Same data, separate browsers.</strong> Every host reads one Supabase project, so signals are identical. But your universes, watchlist, recent runs and settings live in the browser's IndexedDB, which is per site address: <code>localhost:3000</code>, the GitHub Pages address and the Vercel address each start empty. Sign in from Settings to sync a profile and watchlist between them.</div>
+    <div class="callout"><strong>Signals are read, not computed, in the browser.</strong> The site shows what the weekday scan published (about 21:25 UTC, after the US close). Ticker search opens the newest published signal; it does not analyse a ticker on demand. Only the local backend can compute fresh signals.</div>
+    <div class="callout warn"><strong>LLM narrative is currently off.</strong> Every published signal shows the rule-based 55% confidence because no OpenRouter key is set for the scan yet. That is the same on all three environments and will change once the key is added to the repo secrets.</div>
+  </section>
+
+  <section class="block" aria-labelledby="h-trouble">
+    <h2 id="h-trouble">When something looks wrong</h2>
+    <div class="scroll-x"><table id="trouble"></table></div>
+  </section>
+
+  <footer class="end">
+    <span>Written 2026-09-26 against <code>main</code> at e56f603 plus open PR #37 (Vercel deploy). Vercel production is pending that PR.</span>
+    <span>Companion docs: <code>docs/APP_SUMMARY.md</code> (features and TODOs) and <code>wiki/index.md</code> (architecture).</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var PAGES_URL = "https://adamaslan.github.io/signals-app/";
+  var VERCEL_URL = "https://signals-app-adam-aslans-projects.vercel.app/";
+
+  /* ── data ─────────────────────────────────────────────────────────── */
+  var ENVS = {
+    local: {
+      name: "Local",
+      url: "http://localhost:3000/signals-app/",
+      runs: "Next.js dev server + FastAPI backend on your machine",
+      data: "Supabase (reads) + your local backend (scans, backtests)",
+      backend: "Yes, at localhost:8000",
+      pick: "Use for Backtest Lab, fresh scans of your own baskets, the API docs, or developing."
+    },
+    pages: {
+      name: "GitHub Pages",
+      url: PAGES_URL,
+      runs: "Static export built by GitHub Actions on every push to main that touches web/",
+      data: "Supabase, read directly from the browser",
+      backend: "No",
+      pick: "Use for the public, always-on view. It is live now."
+    },
+    vercel: {
+      name: "Vercel",
+      url: VERCEL_URL,
+      runs: "The same static export, built by Vercel from the web/ directory",
+      data: "Supabase, read directly from the browser",
+      backend: "No",
+      pick: "Use for branch previews and a second host. Production goes live when PR #37 merges."
+    }
+  };
+
+  var OK = "ok", BE = "be", NA = "na";
+  var LABEL = { ok: "Works", be: "Needs local backend", na: "Not available" };
+
+  var FEATURES = [
+    {
+      name: "Landing showcase", route: "/",
+      what: "The front page is a live read of the latest scan: strongest signals, a plain-English guide to all 18 detectors, a heatmap preview, the pipeline funnel (scanned to published), the track record, and a featured deep dive.",
+      steps: ["Open the site root and scroll: Top signals, Signal guide, Heatmap, Pipeline funnel, Track record, Featured deep dive.", "Tap an example chip to jump straight to a ticker.", "Recent Runs and Watchlist at the bottom are personal and stored in this browser."],
+      env: {
+        local: [OK, "Needs the two NEXT_PUBLIC_SUPABASE_* values in web/.env.local. Without them each section shows its empty state instead of failing."],
+        pages: [OK, "Supabase values are baked in at build time from repo variables. Data itself is fetched live in your browser, so it is fresh without a redeploy."],
+        vercel: [OK, "Same build. Both Supabase values are already set for Production and Preview in the Vercel project."]
+      }
+    },
+    {
+      name: "Ticker search and signal detail", route: "/signal/?symbol=AAPL&period=3mo",
+      what: "Search a ticker and open its newest published signal: direction, confidence, the confluence bar, evidence for and against, the fixed-slot timeframe matrix, data-quality meter, freshness badge, provenance chips, history and lineage tree.",
+      steps: ["Type a ticker on the landing page and pick a period.", "Optionally toggle skip-LLM and save the combination as a named config for one-tap reuse.", "On the detail page read the confluence bar first, then evidence and counter-evidence, then the timeframe matrix."],
+      env: {
+        local: [OK, "Reads published signals, not live analysis. A ticker outside the scanned universe has nothing until you add it to a universe and use Run real scan."],
+        pages: [OK, "Only tickers the scheduled scan has published (the 954-ticker universe) have a signal. Deep links work through the 404 redirect page."],
+        vercel: [OK, "Same coverage as Pages. Deep links resolve natively, no redirect page needed."]
+      }
+    },
+    {
+      name: "Universes: create and edit baskets", route: "/universe/  and  /universe/?id=1",
+      what: "A universe is a named basket of tickers kept on your device. A 954-ticker default is seeded automatically and pinned first. Set a default period per universe, add or remove tickers, and see coverage (which tickers the engine actually scans).",
+      steps: ["Open Universes and create a basket, or open the pinned default.", "Add tickers and set the default period.", "Uncovered tickers are flagged; see Coverage requests below."],
+      env: {
+        local: [OK, "Stored in this browser's IndexedDB."],
+        pages: [OK, "Stored in this browser for the Pages address only. Not shared with Vercel or localhost unless you sign in."],
+        vercel: [OK, "Stored in this browser for the Vercel address only. Sign in to sync across hosts."]
+      }
+    },
+    {
+      name: "Run basket: read a universe", route: "/universe/?id=1",
+      what: "Run basket reads whatever the scanner has already published for every ticker in the basket and renders it: summary strip, grouped heatmap, filterable table, drift view against the last run, and a run timeline. Large baskets read in batches with a progress counter.",
+      steps: ["Open a universe and press Run basket (period).", "Read the summary strip, then scan the heatmap grouped by bias.", "Filter the table, then open Drift to see what changed since the previous run."],
+      env: {
+        local: [OK, "Works the same as hosted."],
+        pages: [OK, "Full feature. This is the main hosted workflow."],
+        vercel: [OK, "Full feature."]
+      }
+    },
+    {
+      name: "Run real scan", route: "/universe/?id=1  (blue button)",
+      what: "Computes fresh signals for the basket now (up to 100 tickers) through the local backend, publishes them to Supabase, then re-reads. Use it to cover tickers the scheduled scan does not.",
+      steps: ["Start the backend (see the Local steps).", "Open a universe with 100 tickers or fewer and press Run real scan.", "When it finishes the basket re-reads automatically."],
+      env: {
+        local: [BE, "Needs the backend running. To publish, the backend .env must hold SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. This writes to the same database the public sites read, so it is not a sandbox."],
+        pages: [NA, "There is no backend to call. The button reports the local backend is not reachable."],
+        vercel: [NA, "Same: no backend. The button reports the local backend is not reachable."]
+      }
+    },
+    {
+      name: "Universe backtest", route: "/universe/?id=1  (backtest panel)",
+      what: "How did published signals actually perform? Pick a horizon and see hit rates bucketed by strength, category, ticker and detector, each with Wilson 95% bounds and a thin-data flag under 30 samples, against the unconditional up-rate baseline. Reads aggregate-only Supabase functions, up to 1,000 tickers.",
+      steps: ["Open a universe and scroll to the backtest panel.", "Choose a horizon and read the buckets: a bar past its baseline marker beats chance.", "Treat rows marked thin as anecdotes."],
+      env: {
+        local: [OK, "Same Supabase functions as hosted."],
+        pages: [OK, "Full feature."],
+        vercel: [OK, "Full feature."]
+      }
+    },
+    {
+      name: "Coverage requests", route: "/universe/?id=1  (uncovered ticker)",
+      what: "If a ticker in your basket is not scanned, a signed-in user can queue a coverage request. The operator reads the pending queue.",
+      steps: ["Sign in from Settings.", "On an uncovered ticker choose the request-coverage action.", "The request shows as pending under your account."],
+      env: {
+        local: [OK, "Requires sign-in."],
+        pages: [OK, "Requires sign-in."],
+        vercel: [OK, "Requires sign-in, and the Vercel address must be allowed in Supabase (see Sign-in)."]
+      }
+    },
+    {
+      name: "Backtest Lab", route: "/backtest/?symbols=AAPL,MSFT",
+      what: "Replays every detector on every daily bar of a basket and tests a claim, including signals that never cleared the publish gate. Up to 25 tickers, history of 1y, 2y, 5y or 10y, horizons of 5, 10, 20 or 60 days. Verdicts (supported, contradicted, inconclusive) are judged against a chance baseline that matches each bucket's bullish/bearish mix.",
+      steps: ["Open Backtest Lab, enter tickers, choose period and horizon, press Run backtest.", "Or press Suggest backtests: the engine reads each ticker's live signals (up to 100 tickers) and proposes runnable hypotheses of five kinds: cluster, single, conflict, category, strength.", "Press Run all to test every suggestion, then read each verdict."],
+      env: {
+        local: [BE, "Needs the backend running and the dev server, not the static export."],
+        pages: [NA, "The page loads, but every run fails with a backend-unreachable message."],
+        vercel: [NA, "Same as Pages."]
+      }
+    },
+    {
+      name: "Admin: backtest history", route: "/admin/",
+      what: "A list of the backtest runs saved for this browser's profile. Local-only in the sense of storage: no account, nothing leaves the device.",
+      steps: ["Open Admin from the header.", "Review previous runs and their outcomes."],
+      env: {
+        local: [OK, "Fills up as you run backtests here."],
+        pages: [OK, "Works, but starts empty for this address."],
+        vercel: [OK, "Works, but starts empty for this address."]
+      }
+    },
+    {
+      name: "Settings and profile defaults", route: "/settings/",
+      what: "Default period and the default skip-LLM choice, applied whenever you search. A default on-device profile is created on your first search, so there is no name gate.",
+      steps: ["Open Settings, set your default period and skip-LLM preference.", "Return to the landing page: the search box now starts from those defaults."],
+      env: {
+        local: [OK, "Stored in this browser."],
+        pages: [OK, "Stored in this browser for this address."],
+        vercel: [OK, "Stored in this browser for this address."]
+      }
+    },
+    {
+      name: "Sign-in and cross-device sync", route: "/settings/",
+      what: "Optional passwordless sign-in by emailed magic link. Signing in syncs your profile, watchlist and universes across devices, and a forget-me option clears the cloud copy. The app works fully signed out.",
+      steps: ["In Settings enter your email and press the sign-in button.", "Open the emailed link on the same device. It returns you to the page you signed in from.", "Your local data merges once with the cloud copy."],
+      env: {
+        local: [OK, "The link returns to localhost, so http://localhost:3000/signals-app/settings/ must be in the Supabase redirect allow-list."],
+        pages: [OK, "The link returns to the Pages settings address, which must be in the Supabase redirect allow-list."],
+        vercel: [OK, "New host, so add the Vercel settings address to the Supabase redirect allow-list before signing in there, or the link will not return correctly."]
+      }
+    },
+    {
+      name: "Watchlist and recent runs", route: "/  (bottom of the landing page)",
+      what: "A quick-access watchlist and a table of your recent analyses, both on-device.",
+      steps: ["Use the watchlist button on a signal to add a ticker.", "Recent Runs lists what you opened, newest first."],
+      env: {
+        local: [OK, "This browser only."],
+        pages: [OK, "This browser and address only; sign in to sync."],
+        vercel: [OK, "This browser and address only; sign in to sync."]
+      }
+    },
+    {
+      name: "Engine health and trust badges", route: "every page (header strip and signal cards)",
+      what: "A health strip for the last engine run plus per-signal badges: freshness, data quality, provenance and calibration hints. They tell you whether a number is stale, thin, or produced without the LLM.",
+      steps: ["Glance at the strip under the header for the last run's status.", "On a signal, check the freshness and data-quality badges before trusting the score."],
+      env: {
+        local: [OK, "Reads the same engine_runs table."],
+        pages: [OK, "Full feature."],
+        vercel: [OK, "Full feature."]
+      }
+    }
+  ];
+
+  var LOCAL_TOOLS = [
+    { t: "API explorer", p: "Interactive docs for every backend route, including GET /signals/{symbol}, which runs the full pipeline live for one ticker (add no_llm=true to skip the LLM), plus /history, /backtest, /scan and /health.", c: "open http://localhost:8000/docs" },
+    { t: "signals CLI", p: "Same service layer as the API, from a terminal: analyze, backtest, history, detectors, health, serve. Ask for one ticker without starting anything.", c: "cd ~/code/signals-app && mamba run -n signals-app signals analyze AAPL --help" },
+    { t: "Free full-universe dry run", p: "Runs gate and log over all 954 tickers with no LLM calls and no database writes. About 45 seconds.", c: "cd ~/code/signals-app && mamba run -n signals-app python scripts/scan_universe.py --seed seed/universe_symbols.csv --dry-run" },
+    { t: "Per-ticker Markdown report", p: "Writes a readable signal report (counts by strength and category, top signals) into docs/reports/, gitignored.", c: "cd ~/code/signals-app && mamba run -n signals-app python scripts/generate_signal_report.py --help" }
+  ];
+
+  var STEPS = {
+    local: [
+      { t: "Preflight", d: "Confirm Node 22, the mamba environment, and that port 8000 is free. Do not kill whatever holds the port without checking what it is.",
+        cmd: "cd ~/code/signals-app\nnode --version\nmamba env list | grep signals-app\nlsof -i :8000 -sTCP:LISTEN || echo \"port 8000 free\"",
+        expect: "<strong>v22.x</strong>, one <strong>signals-app</strong> line, then <strong>port 8000 free</strong>. If the environment is missing, create it once with the block below." },
+      { t: "Create the Python environment (first time only)", d: "",
+        cmd: "cd ~/code/signals-app && mamba env create -f environment.yml -y",
+        expect: "Ends with the activate instructions; takes a few minutes." },
+      { t: "Give the frontend its Supabase values", d: "The anon key is public by design (row-level security is the access control). This never overwrites an existing file.",
+        cmd: "cd ~/code/signals-app/web && { test -f .env.local && echo \".env.local already exists, keeping it\"; } || { printf 'NEXT_PUBLIC_SUPABASE_URL=%s\\nNEXT_PUBLIC_SUPABASE_ANON_KEY=%s\\nBACKEND_URL=http://localhost:8000\\n' \"$(gh variable get NEXT_PUBLIC_SUPABASE_URL)\" \"$(gh variable get NEXT_PUBLIC_SUPABASE_ANON_KEY)\" > .env.local && echo \"wrote .env.local\"; }",
+        expect: "<strong>wrote .env.local</strong> or the keep message." },
+      { t: "Start the backend (terminal 1)", d: "Loads .env, sets SIGNALS_ENV=local and serves on port 8000 with reload. Run it from anywhere; the script finds the repo root.",
+        cmd: "bash ~/code/signals-app/scripts/run_local.sh",
+        expect: "<strong>Starting signals-app (env=local) on port 8000...</strong> then uvicorn's startup lines. Leave it running." },
+      { t: "Start the frontend (terminal 2)", d: "Local uses the same base path as GitHub Pages, so the address ends in /signals-app/.",
+        cmd: "cd ~/code/signals-app/web && npm ci && npm run dev",
+        expect: "<strong>Ready</strong> with a local address. Open <code>http://localhost:3000/signals-app/</code>." },
+      { t: "Verify both halves (terminal 3)", d: "",
+        cmd: "curl -s -o /dev/null -w \"backend docs: %{http_code}\\n\" http://localhost:8000/docs\ncurl -s -o /dev/null -w \"frontend:     %{http_code}\\n\" http://localhost:3000/signals-app/",
+        expect: "<strong>200</strong> on both lines." },
+      { t: "Optional: allow Run real scan to publish", d: "Only needed if you want the blue button to write results. The service-role key belongs in the backend .env, never in web/.env.local. This writes to the database the public sites read.",
+        cmd: "grep -cE '^(SUPABASE_URL|SUPABASE_SERVICE_ROLE_KEY)=.+' ~/code/signals-app/.env",
+        expect: "<strong>2</strong>. If it prints less, add the missing names to the backend .env by hand." },
+      { t: "Optional: preview exactly what Pages serves", d: "Builds the static export and serves it with the same base path and 404 redirect as GitHub Pages. Backend features are off here, by design.",
+        cmd: "cd ~/code/signals-app/web && npm run build && npm run start:static",
+        expect: "Serves <code>http://localhost:3000/signals-app</code>." },
+      { t: "Optional: preview exactly what Vercel serves", d: "Building with VERCEL=1 drops the base path, so the site lives at the root. Any static file server works.",
+        cmd: "cd ~/code/signals-app/web && VERCEL=1 npm run build && python3 -m http.server 3000 --directory out",
+        expect: "Serves <code>http://localhost:3000/</code>. Stop the file server when done." }
+    ],
+    pages: [
+      { t: "Open the site", d: "Deployed by GitHub Actions on every push to main that touches web/. Nothing to install.",
+        cmd: "open https://adamaslan.github.io/signals-app/",
+        expect: "The landing page with live signals." },
+      { t: "Check it is up", d: "",
+        cmd: "curl -s -o /dev/null -w \"root: %{http_code}\\n\" https://adamaslan.github.io/signals-app/\ncurl -s -o /dev/null -w \"universe: %{http_code}\\n\" https://adamaslan.github.io/signals-app/universe/",
+        expect: "<strong>200</strong> on both." },
+      { t: "Check the last deploy", d: "",
+        cmd: "cd ~/code/signals-app && gh run list --workflow deploy-pages.yml --limit 3",
+        expect: "Top row <strong>completed success</strong>." },
+      { t: "Check the data behind it is fresh", d: "Uses the public anon key from the repo variables; nothing is printed except the newest row.",
+        cmd: "cd ~/code/signals-app && URL=$(gh variable get NEXT_PUBLIC_SUPABASE_URL) && KEY=$(gh variable get NEXT_PUBLIC_SUPABASE_ANON_KEY) && curl -s \"$URL/rest/v1/latest_signals?select=ticker,created_at&order=created_at.desc&limit=1\" -H \"apikey: $KEY\" -H \"Authorization: Bearer $KEY\"",
+        expect: "One row whose <strong>created_at</strong> is from the latest weekday scan." },
+      { t: "Redeploy without a code change", d: "Needed when you change the Supabase repo variables, because they are baked in at build time.",
+        cmd: "cd ~/code/signals-app && gh workflow run deploy-pages.yml",
+        expect: "Check the result about a minute later with the deploy check above." },
+      { t: "See which build-time variables exist", d: "Names only.",
+        cmd: "cd ~/code/signals-app && gh variable list | awk '{print $1}'",
+        expect: "<strong>NEXT_PUBLIC_SUPABASE_ANON_KEY</strong> and <strong>NEXT_PUBLIC_SUPABASE_URL</strong>." }
+    ],
+    vercel: [
+      { t: "Know the current state", d: "Production is not deployed until PR #37 merges: the project was first imported with the wrong preset and its earlier production builds failed. The fix is in that PR.",
+        cmd: "gh pr view 37 --json state -q .state",
+        expect: "<strong>OPEN</strong> means Vercel production is still pending; <strong>MERGED</strong> means it builds on its own." },
+      { t: "After merge: open production", d: "Vercel builds from Git automatically. The site lives at the domain root, with no /signals-app prefix.",
+        cmd: "curl -s -o /dev/null -w \"%{http_code}\\n\" https://signals-app-adam-aslans-projects.vercel.app/",
+        expect: "<strong>200</strong>. A <strong>302</strong> to a Vercel login means Deployment Protection is on; see the dashboard step below." },
+      { t: "Link this checkout to the project (once)", d: "Creates a git-ignored .vercel folder so the CLI knows which project to use.",
+        cmd: "cd ~/code/signals-app && vercel link --yes --project signals-app --scope adam-aslans-projects",
+        expect: "<strong>Linked to adam-aslans-projects/signals-app</strong>." },
+      { t: "Make a preview from any branch", d: "Uploads the repo and builds web/. Once PR #37 is merged, .vercelignore keeps the Python side out of the upload. Previews sit behind Vercel login by default.",
+        cmd: "cd ~/code/signals-app && vercel deploy --scope adam-aslans-projects --yes",
+        expect: "Ends with a <strong>Preview:</strong> URL. Status should reach <strong>Ready</strong>." },
+      { t: "Confirm the Supabase variables are set", d: "Names and environments only.",
+        cmd: "cd ~/code/signals-app && vercel env ls --scope adam-aslans-projects",
+        expect: "<strong>NEXT_PUBLIC_SUPABASE_URL</strong> and <strong>NEXT_PUBLIC_SUPABASE_ANON_KEY</strong> on Production and Preview." },
+      { t: "Allow sign-in on the new host", dash: true, d: "Magic links return to the page you signed in from, so the Vercel address must be in Supabase's redirect allow-list. There is no CLI for this.",
+        cmd: "open https://supabase.com/dashboard/projects",
+        expect: "Choose the project, then Authentication, URL Configuration, Redirect URLs. Add the Vercel production address followed by <code>/settings/</code>." },
+      { t: "Decide who can see it", dash: true, d: "Public production access versus login-gated is a project setting.",
+        cmd: "open https://vercel.com/adam-aslans-projects/signals-app/settings/deployment-protection",
+        expect: "Pick the protection level that matches whether the site should be public." },
+      { t: "Read a failed build", d: "",
+        cmd: "cd ~/code/signals-app && vercel inspect <deployment-url> --logs --scope adam-aslans-projects",
+        expect: "Replace the placeholder with the URL a failed deploy printed. The last lines name the failing step." }
+    ]
+  };
+
+  var TROUBLE = [
+    ["The page loads but sections are empty", "Supabase values are missing or wrong. Locally check web/.env.local; on hosts check the build variables, then redeploy (they are baked in at build time)."],
+    ["\"Local backend not reachable\" on a scan or backtest", "Expected on GitHub Pages and Vercel. Locally, start scripts/run_local.sh and use the dev server, not the static export."],
+    ["Local pages 404 at localhost:3000", "The local address needs the base path: use /signals-app/, not the bare root. Only the Vercel build serves at the root."],
+    ["Every route returns 500 in next dev", "Node 25's experimental storage API breaks server rendering. Use Node 22 (web/.nvmrc), or run <code>NODE_OPTIONS=\"--no-experimental-webstorage\" npm run dev</code>."],
+    ["Backend will not start: port in use", "Something else owns 8000. Find it with <code>lsof -i :8000 -sTCP:LISTEN</code> and check what it is before stopping anything."],
+    ["All signals show 55% and no narrative", "Not a bug in the site: the scan has no LLM key yet, so it falls back to rule-based output."],
+    ["Magic link opens but does not sign in", "The address you signed in from is not in Supabase's redirect allow-list. Add it (Authentication, URL Configuration)."],
+    ["My universes vanished on another site", "Universes are per-browser, per-address. Sign in on both to sync."]
+  ];
+
+  /* ── tiny helpers ─────────────────────────────────────────────────── */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function withCode(parent, text) {
+    text.split("`").forEach(function (part, i) {
+      parent.appendChild(i % 2 ? el("code", null, part) : document.createTextNode(part));
+    });
+    return parent;
+  }
+  function pill(status, text) { return el("span", "pill " + status, text || LABEL[status]); }
+
+  function copyText(text, btn) {
+    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy"; }, 1400); }
+    function fallback() {
+      var sel = window.getSelection(), r = document.createRange();
+      r.selectNodeContents(btn.parentNode.querySelector("pre"));
+      sel.removeAllRanges(); sel.addRange(r);
+      btn.textContent = "Selected";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1400);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  }
+  function codeBlock(cmd) {
+    var box = el("div", "code");
+    var pre = el("pre", null, cmd);
+    var btn = el("button", "copy", "Copy");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Copy command");
+    btn.addEventListener("click", function () { copyText(cmd, btn); });
+    box.appendChild(pre); box.appendChild(btn);
+    return box;
+  }
+
+  /* ── environment cards ────────────────────────────────────────────── */
+  var envsNode = document.getElementById("envs");
+  Object.keys(ENVS).forEach(function (k) {
+    var e = ENVS[k];
+    var card = el("div", "env-card");
+    card.appendChild(el("h3", null, e.name));
+    card.appendChild(el("div", "url", e.url));
+    var dl = el("dl");
+    [["Runs", e.runs], ["Data", e.data], ["Backend", e.backend]].forEach(function (row) {
+      dl.appendChild(el("dt", null, row[0])); dl.appendChild(el("dd", null, row[1]));
+    });
+    card.appendChild(dl);
+    card.appendChild(el("p", "pick", e.pick));
+    envsNode.appendChild(card);
+  });
+
+  /* ── matrix ───────────────────────────────────────────────────────── */
+  var matrix = document.getElementById("matrix");
+  var thead = el("thead"), hr = el("tr");
+  ["Feature", "Route", "Local", "GitHub Pages", "Vercel"].forEach(function (h) { hr.appendChild(el("th", null, h)); });
+  thead.appendChild(hr); matrix.appendChild(thead);
+  var tbody = el("tbody");
+  FEATURES.forEach(function (f) {
+    var tr = el("tr");
+    tr.appendChild(el("td", "fname", f.name));
+    tr.appendChild(el("td", "route", f.route.split("  ")[0]));
+    ["local", "pages", "vercel"].forEach(function (k) {
+      var td = el("td"); td.appendChild(pill(f.env[k][0])); tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  matrix.appendChild(tbody);
+
+  /* ── panels ───────────────────────────────────────────────────────── */
+  var panelsNode = document.getElementById("panels");
+  var HEAD = {
+    local: ["Running it on your machine", "Two terminals: the Python backend and the Next.js dev server. This is the only environment where all features work."],
+    pages: ["The GitHub Pages site", "Always on, no setup. A static build that reads Supabase from your browser."],
+    vercel: ["The Vercel site", "The same static build on a second host, served from the domain root."]
+  };
+
+  Object.keys(ENVS).forEach(function (k) {
+    var panel = el("section", "panel");
+    panel.id = "panel-" + k;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", "tab-" + k);
+    panel.hidden = true;
+
+    var head = el("div", "panel-head");
+    head.appendChild(el("h2", null, HEAD[k][0]));
+    head.appendChild(el("p", "section-note", HEAD[k][1]));
+    panel.appendChild(head);
+
+    var steps = el("div", "steps");
+    STEPS[k].forEach(function (s, i) {
+      var st = el("div", "step");
+      var h = el("h3");
+      h.appendChild(el("span", "n", String(i + 1).padStart(2, "0")));
+      h.appendChild(document.createTextNode(s.t));
+      st.appendChild(h);
+      if (s.d) {
+        var d = el("p", "desc");
+        if (s.dash) { d.appendChild(el("span", "dash", "Dashboard")); }
+        d.appendChild(document.createTextNode(s.d));
+        st.appendChild(d);
+      }
+      st.appendChild(codeBlock(s.cmd));
+      var ex = el("p", "expect");
+      ex.appendChild(el("strong", null, "Expect: "));
+      var tmp = el("span"); tmp.innerHTML = s.expect; ex.appendChild(tmp);
+      st.appendChild(ex);
+      steps.appendChild(st);
+    });
+    panel.appendChild(steps);
+
+    var fh = el("div", "panel-head");
+    fh.appendChild(el("h2", null, "Every feature on " + ENVS[k].name));
+    panel.appendChild(fh);
+    var list = el("div", "features");
+    FEATURES.forEach(function (f) {
+      var card = el("article", "feature");
+      var header = el("header");
+      header.appendChild(el("h3", null, f.name));
+      header.appendChild(el("span", "froute", f.route));
+      card.appendChild(header);
+      card.appendChild(el("p", "what", f.what));
+      var ul = el("ul");
+      f.steps.forEach(function (s) { ul.appendChild(el("li", null, s)); });
+      card.appendChild(ul);
+      var note = el("div", "envnote");
+      note.appendChild(pill(f.env[k][0]));
+      note.appendChild(el("span", "t", f.env[k][1]));
+      card.appendChild(note);
+      list.appendChild(card);
+    });
+    panel.appendChild(list);
+
+    if (k === "local") {
+      var th = el("div", "panel-head");
+      th.appendChild(el("h2", null, "Local-only tooling"));
+      th.appendChild(el("p", "section-note", "Not part of the website: these run from a terminal or open the backend's own pages."));
+      panel.appendChild(th);
+      var tools = el("div", "tools");
+      LOCAL_TOOLS.forEach(function (t) {
+        var c = el("div", "tool");
+        c.appendChild(el("h3", null, t.t));
+        c.appendChild(el("p", null, t.p));
+        c.appendChild(codeBlock(t.c));
+        tools.appendChild(c);
+      });
+      panel.appendChild(tools);
+    }
+    panelsNode.appendChild(panel);
+  });
+
+  /* ── tabs ─────────────────────────────────────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function select(env, focus) {
+    if (!ENVS[env]) env = "local";
+    tabs.forEach(function (t) {
+      var on = t.dataset.env === env;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    Object.keys(ENVS).forEach(function (k) { document.getElementById("panel-" + k).hidden = k !== env; });
+    try { history.replaceState(null, "", "#" + env); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t.dataset.env, false); });
+    t.addEventListener("keydown", function (ev) {
+      var dir = ev.key === "ArrowRight" ? 1 : ev.key === "ArrowLeft" ? -1 : 0;
+      if (!dir) return;
+      ev.preventDefault();
+      select(tabs[(i + dir + tabs.length) % tabs.length].dataset.env, true);
+    });
+  });
+  select((location.hash || "").replace("#", "") || "local", false);
+
+  /* ── troubleshooting ──────────────────────────────────────────────── */
+  var tr = document.getElementById("trouble");
+  var th2 = el("thead"), thr = el("tr");
+  ["Symptom", "Cause and fix"].forEach(function (h) { thr.appendChild(el("th", null, h)); });
+  th2.appendChild(thr); tr.appendChild(th2);
+  var tb = el("tbody");
+  TROUBLE.forEach(function (row) {
+    var r = el("tr");
+    r.appendChild(el("td", "fname", row[0]));
+    var td = el("td"); td.innerHTML = row[1]; r.appendChild(td);
+    tb.appendChild(r);
+  });
+  tr.appendChild(tb);
+})();
+</script>
+
+</body>
+</html>

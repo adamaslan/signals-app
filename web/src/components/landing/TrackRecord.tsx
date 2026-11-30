@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { loadCalibration, type CalibrationBucket } from "@/lib/calibration";
 import { toHitRateBucket } from "@/lib/stats";
-import { EmptyState, Section, SkeletonBlock } from "./Shared";
+import { EmptyState, Section, SectionLink, SkeletonBlock } from "./Shared";
 
 const STRENGTH_ORDER: Array<[string, string]> = [
   ["STRONG_BULLISH", "Strong buy"],
@@ -38,7 +38,13 @@ export function TrackRecord() {
   const best = rows ? bestPerKey(rows) : null;
 
   return (
-    <Section testId="landing-track-record" title="Track record">
+    <Section
+      testId="landing-track-record"
+      eyebrow="Proof, not promises"
+      title="Track record"
+      description="How often each signal strength was right on realized forward returns."
+      aside={<SectionLink href="/admin">Your backtests →</SectionLink>}
+    >
       {rows == null ? (
         <SkeletonBlock height="h-20" />
       ) : !best || best.size === 0 ? (

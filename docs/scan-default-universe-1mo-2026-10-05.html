@@ -1,0 +1,1001 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Signals Scan 1mo</title><style>
+:root{--bg:#f6f7f9;--fg:#15191f;--mut:#5b6573;--card:#fff;--line:#dde1e7;--acc:#1f5fbf;--ok:#17794a;--okbg:#dff3e8;--bad:#b3261e;--badbg:#fbe3e1;--gate:#5b6573;--gatebg:#e8ebef;--hl:#fff4c2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--fg:#e8ecf1;--mut:#97a1ae;--card:#171c23;--line:#2a323d;--acc:#6ea2f0;--ok:#5fd39b;--okbg:#14382a;--bad:#ff8c84;--badbg:#42201d;--gate:#97a1ae;--gatebg:#232a33;--hl:#4a4116;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1318;--fg:#e8ecf1;--mut:#97a1ae;--card:#171c23;--line:#2a323d;--acc:#6ea2f0;--ok:#5fd39b;--okbg:#14382a;--bad:#ff8c84;--badbg:#42201d;--gate:#97a1ae;--gatebg:#232a33;--hl:#4a4116;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:24px}
+main{max-width:1080px;margin:0 auto;display:grid;gap:20px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}
+.sub{color:var(--mut);margin:4px 0 0;font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.stat b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}.stat span{color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.sndk{background:var(--hl);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:.9rem;line-height:1.5}
+.note h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+input{flex:1 1 200px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card);max-height:70vh;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+td.tk{font-weight:600;font-family:ui-monospace,Menlo,monospace}td.rs{color:var(--mut);max-width:260px;overflow:hidden;text-overflow:ellipsis}
+tr.hl td{background:var(--hl)}
+.pill{padding:2px 8px;border-radius:99px;font-size:.75rem}
+.pill.published{background:var(--okbg);color:var(--ok)}.pill.failed{background:var(--badbg);color:var(--bad)}.pill.gated{background:var(--gatebg);color:var(--gate)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<main>
+<header><h1>Signals scan, default universe, 1 month</h1>
+<p class="sub">Run 2026-10-05 · dry run (no LLM calls, no database writes) · source: seed/universe_symbols.csv · 63.86s</p></header>
+<section class="stats">
+<div class="stat"><b>954</b><span>Scanned</span></div>
+<div class="stat"><b>263</b><span>Cleared gate</span></div>
+<div class="stat"><b>686</b><span>Gated out</span></div>
+<div class="stat"><b>5</b><span>Failed</span></div></section>
+<section class="sndk"><strong>SNDK</strong> (Sandisk) was scanned. Status: <strong>gated</strong>. It scanned without error and did not clear the publication gate this run.</section>
+<section class="note"><h2>Read before relying on this</h2>
+An earlier run of the same command gated 77 symbols; this run gated 263. The cause is not yet known, so treat the gated count as unstable until it is explained.
+The failure messages report <code>period=1y</code>, so the scanner appears to fetch more than one month of history. The <code>TrendSignalDetector</code> logged a NoneType comparison error for many symbols in the first run, so trend signals may be missing from some results.</section>
+<div class="bar"><input id="q" type="search" placeholder="Filter by ticker, name or sector" aria-label="Filter"><select id="st" aria-label="Status"><option value="">All statuses</option><option>published</option><option>failed</option><option>gated</option></select></div>
+<div class="tw"><table><thead><tr><th>Ticker</th><th>Name</th><th>Type</th><th>Sector</th><th>Status</th><th>Reason</th></tr></thead><tbody id="tb">
+<tr data-s="published"><td class=tk>A</td><td>Agilent Technologies</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ABBV</td><td>AbbVie</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AEE</td><td>Ameren</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AEM</td><td>Agnico Eagle Mines Limited</td><td>Equity</td><td>Basic Materials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AEP</td><td>American Electric Power Company</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AI</td><td>C3.ai</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AIZ</td><td>Assurant</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AKAM</td><td>Akamai Technologies</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ALGT</td><td>Allegiant Travel</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ALK</td><td>Alaska Air Group</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ALV</td><td>Autoliv</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AMCR</td><td>Amcor</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AMGN</td><td>Amgen</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AOS</td><td>A. O. Smith</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>APTV</td><td>Aptiv</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ARE</td><td>Alexandria Real Estate Equities</td><td>Equity</td><td>Real Estate</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ARKG</td><td>ARK Genomic Revolution ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ARKK</td><td>ARK Innovation ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ASML</td><td>ASML Holding</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AVPT</td><td>AvePoint</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AWK</td><td>American Water Works Company</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AXP</td><td>American Express</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>AZO</td><td>AutoZone</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BA</td><td>The Boeing</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BCHG</td><td>Grayscale Bitcoin Cash Trust</td><td>Equity</td><td>Unclassified</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BIIB</td><td>Biogen</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BILI</td><td>Bilibili</td><td>Equity</td><td>Communication Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BITC</td><td>Bitwise Trendwise Bitcoin and Treasuries Rotation Strategy ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BLDR</td><td>Builders FirstSource</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BRO</td><td>Brown &amp; Brown</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BSY</td><td>Bentley Systems, Incorporated</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BTC</td><td>Grayscale Bitcoin Mini Trust ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BTCT</td><td>BTC Digital</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BTF</td><td>CoinShares Bitcoin and Ether ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BTU</td><td>Peabody Energy</td><td>Equity</td><td>Energy</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>BUD</td><td>Anheuser-Busch InBev SA/NV</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>C</td><td>Citigroup</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CARR</td><td>Carrier Global</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CDNL</td><td>Cardinal Infrastructure Group</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CG</td><td>The Carlyle Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CHD</td><td>Church &amp; Dwight Co.</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CHRW</td><td>C.H. Robinson Worldwide</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CLNE</td><td>Clean Energy Fuels</td><td>Equity</td><td>Energy</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CMI</td><td>Cummins</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>COLB</td><td>Columbia Banking System</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CRCL</td><td>Circle Internet Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CRDO</td><td>Credo Technology Group Holding</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CRL</td><td>Charles River Laboratories International</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>CRWD</td><td>CrowdStrike Holdings</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>D</td><td>Dominion Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DAL</td><td>Delta Air Lines</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DAX</td><td>Global X DAX Germany ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DHR</td><td>Danaher</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DPST</td><td>Direxion Daily Regional Banks Bull 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DPZ</td><td>Domino&#x27;s Pizza</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DRI</td><td>Darden Restaurants</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DRIP</td><td>Direxion Daily S&amp;P Oil &amp; Gas Exp. &amp; Prod. Bear 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DTE</td><td>DTE Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DUK</td><td>Duke Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DVN</td><td>Devon Energy</td><td>Equity</td><td>Energy</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>DXCM</td><td>DexCom</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ECHO</td><td>EchoStar</td><td>Equity</td><td>Communication Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ED</td><td>Consolidated Edison</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EDC</td><td>Direxion Daily MSCI Emerging Markets Bull 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EDZ</td><td>Direxion Daily MSCI Emerging Markets Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EEM</td><td>iShares MSCI Emerging Markets ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EEV</td><td>ProShares UltraShort MSCI Emerging Markets</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EOSE</td><td>Eos Energy Enterprises</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ERX</td><td>Direxion Daily Energy Bull 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ES</td><td>Eversource Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ESTC</td><td>Elastic</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ETH-USD</td><td>Ethereum USD</td><td>Crypto</td><td>Cryptocurrency</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ETR</td><td>Entergy</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EUM</td><td>ProShares Short MSCI Emerging Markets</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EVRG</td><td>Evergy</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EWC</td><td>iShares MSCI Canada ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EWJ</td><td>iShares MSCI Japan ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EWW</td><td>iShares MSCI Mexico ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EXPD</td><td>Expeditors International of Washington</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>EXR</td><td>Extra Space Storage</td><td>Equity</td><td>Real Estate</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>F</td><td>Ford Motor</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FCX</td><td>Freeport-McMoRan</td><td>Equity</td><td>Basic Materials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FDXF</td><td>FedEx Freight Holding Company</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FE</td><td>FirstEnergy</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FFIV</td><td>F5</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FICO</td><td>Fair Isaac</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FLMX</td><td>Franklin FTSE Mexico ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FOX</td><td>Fox</td><td>Equity</td><td>Communication Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FRT</td><td>Federal Realty Investment Trust</td><td>Equity</td><td>Real Estate</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FSLR</td><td>First Solar</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FSLY</td><td>Fastly</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>FTNT</td><td>Fortinet</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GAP</td><td>The Gap</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GBTC</td><td>Grayscale Bitcoin Trust ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GDDY</td><td>GoDaddy</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GDLC</td><td>Grayscale CoinDesk Crypto 5 ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GE</td><td>GE Aerospace</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GEHC</td><td>GE HealthCare Technologies</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GGLS</td><td>Direxion Daily GOOGL Bear 1X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GL</td><td>Globe Life</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GLNCY</td><td>Glencore</td><td>Equity</td><td>Basic Materials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GPC</td><td>Genuine Parts</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GRRR</td><td>Gorilla Technology Group</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GS</td><td>The Goldman Sachs Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GTLB</td><td>GitLab</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GUSH</td><td>Direxion Daily S&amp;P Oil &amp; Gas Exp. &amp; Prod. Bull 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GWRE</td><td>Guidewire Software</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>GXO</td><td>GXO Logistics</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>HACK</td><td>Amplify Cybersecurity ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>HBAN</td><td>Huntington Bancshares Incorporated</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>HCA</td><td>HCA Healthcare</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>HD</td><td>The Home Depot</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>HNGE</td><td>Hinge Health</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>HONA</td><td>Honeywell Aerospace</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>HPQ</td><td>HP</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>HSIC</td><td>Henry Schein</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>IBIT</td><td>iShares Bitcoin Trust ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>IEO</td><td>iShares U.S. Oil &amp; Gas Exploration &amp; Production ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>IGPT</td><td>Invesco AI and Next Gen Software ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>IHAK</td><td>iShares Cybersecurity and Tech ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ILMN</td><td>Illumina</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>IONQ</td><td>IonQ</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>IOT</td><td>Samsara</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>IQV</td><td>IQVIA Holdings</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>IVZ</td><td>Invesco</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>JBHT</td><td>J.B. Hunt Transport Services</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>JCI</td><td>Johnson Controls International</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>JEF</td><td>Jefferies Financial Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>JOBY</td><td>Joby Aviation</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>KEY</td><td>KeyCorp</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>KIM</td><td>Kimco Realty</td><td>Equity</td><td>Real Estate</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>KMB</td><td>Kimberly-Clark</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>KMX</td><td>CarMax</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>KR</td><td>The Kroger</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>KRE</td><td>State Street SPDR S&amp;P Regional Banking ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>KVYO</td><td>Klaviyo</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>LAC</td><td>Lithium Americas</td><td>Equity</td><td>Basic Materials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>LEN</td><td>Lennar</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>LII</td><td>Lennox International</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>LIN</td><td>Linde</td><td>Equity</td><td>Basic Materials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>LUMN</td><td>Lumen Technologies</td><td>Equity</td><td>Communication Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>LUNR</td><td>Intuitive Machines</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MAC</td><td>The Macerich</td><td>Equity</td><td>Real Estate</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MAS</td><td>Masco</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MCK</td><td>McKesson</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MDB</td><td>MongoDB</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MDT</td><td>Medtronic</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MELI</td><td>MercadoLibre</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MET</td><td>MetLife</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>META</td><td>Meta Platforms</td><td>Equity</td><td>Communication Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MHK</td><td>Mohawk Industries</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MRNA</td><td>Moderna</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MS</td><td>Morgan Stanley</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MSFT</td><td>Microsoft</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MSFU</td><td>Direxion Daily MSFT Bull 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MSTU</td><td>T-Rex 2X Long MSTR Daily Target ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MTD</td><td>Mettler-Toledo International</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>MUU</td><td>Direxion Daily MU Bull 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NCLH</td><td>Norwegian Cruise Line Holdings</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NDSN</td><td>Nordson</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NEE</td><td>NextEra Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NET</td><td>Cloudflare</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NSC</td><td>Norfolk Southern</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NTRS</td><td>Northern Trust</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NTSK</td><td>Netskope</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NU</td><td>Nu Holdings</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NUE</td><td>Nucor</td><td>Equity</td><td>Basic Materials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>NXPI</td><td>NXP Semiconductors</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ODFL</td><td>Old Dominion Freight Line</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>OKLO</td><td>Oklo</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>OKTA</td><td>Okta</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>PANW</td><td>Palo Alto Networks</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>PEGA</td><td>Pegasystems</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>PL</td><td>Planet Labs PBC</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>PNR</td><td>Pentair</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>PPL</td><td>PPL</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>PRSO</td><td>Peraso</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>PSA</td><td>Public Storage</td><td>Equity</td><td>Real Estate</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>PSKY</td><td>Paramount Skydance</td><td>Equity</td><td>Communication Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>PSQ</td><td>ProShares Short QQQ</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>QBTS</td><td>D-Wave Quantum</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>QID</td><td>ProShares UltraShort QQQ</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>QMCO</td><td>Quantum</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>QQQ</td><td>Invesco QQQ Trust</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>QTUM</td><td>Defiance Quantum ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>QUBT</td><td>Quantum Computing</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>RGTI</td><td>Rigetti Computing</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>RIVN</td><td>Rivian Automotive</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>RKLZ</td><td>Defiance Daily Target 2X Short RKLB ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ROBO</td><td>Robo Global Robotics and Automation Index ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ROST</td><td>Ross Stores</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>RS</td><td>Reliance</td><td>Equity</td><td>Basic Materials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>RUN</td><td>Sunrun</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>RVTY</td><td>Revvity</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>S</td><td>SentinelOne</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SCHW-PD</td><td>The Charles Schwab</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SCO</td><td>ProShares UltraShort Bloomberg Crude Oil</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SDS</td><td>ProShares UltraShort S&amp;P500</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SH</td><td>ProShares Short S&amp;P500</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SHMD</td><td>SCHMID Group</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SKF</td><td>ProShares UltraShort Financials</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SKHY</td><td>SK hynix</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SMCI</td><td>Super Micro Computer</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SNA</td><td>Snap-on Incorporated</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SNX</td><td>TD SYNNEX</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SOL-USD</td><td>Solana USD</td><td>Crypto</td><td>Cryptocurrency</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SOLT</td><td>2x Solana ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SOXS</td><td>Direxion Daily Semiconductor Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SPCX</td><td>Space Exploration Technologies</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SPXL</td><td>Direxion Daily S&amp;P500 Bull 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SPXS</td><td>Direxion Daily S&amp;P 500 Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SPXU</td><td>ProShares UltraPro Short S&amp;P500</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SQQQ</td><td>ProShares UltraPro Short QQQ</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SRE</td><td>Sempra</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>SSG</td><td>ProShares UltraShort Semiconductors</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>STT</td><td>State Street</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>STX</td><td>Seagate Technology Holdings</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TAN</td><td>Invesco Solar ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TDC</td><td>Teradata</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TDOC</td><td>Teladoc Health</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TEAM</td><td>Atlassian</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TECK</td><td>Teck Resources Limited</td><td>Equity</td><td>Basic Materials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TECS</td><td>Direxion Daily Technology Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TMO</td><td>Thermo Fisher Scientific</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TMUS</td><td>T-Mobile US</td><td>Equity</td><td>Communication Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TPR</td><td>Tapestry</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TRGP</td><td>Targa Resources</td><td>Equity</td><td>Energy</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TRMB</td><td>Trimble</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TTD</td><td>The Trade Desk</td><td>Equity</td><td>Communication Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TW</td><td>Tradeweb Markets</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TWLO</td><td>Twilio</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>TXT</td><td>Textron</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>U</td><td>Unity Software</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>UAL</td><td>United Airlines Holdings</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>UCYB</td><td>ProShares Ultra Nasdaq Cybersecurity</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>UNG</td><td>United States Natural Gas Fund, LP</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>UNP</td><td>Union Pacific</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>UPRO</td><td>ProShares UltraPro S&amp;P500</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>UPS</td><td>United Parcel Service</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>USB</td><td>U.S. Bancorp</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>VEEV</td><td>Veeva Systems</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>VIPS</td><td>Vipshop Holdings Limited</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>VIRT</td><td>Virtu Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>VLRS</td><td>Controladora Vuela Compañía de Aviación, S.A.B. de C.V.</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>VLTO</td><td>Veralto</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>VRT</td><td>Vertiv Holdings Co</td><td>Equity</td><td>Industrials</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>VTRS</td><td>Viatris</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>VTSAX</td><td>Vanguard MStar Total Stk Mkt Idx Admiral</td><td>Fund</td><td>Mutual Fund</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>WAT</td><td>Waters</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>WCBR</td><td>WisdomTree Cybersecurity Fund</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>WEC</td><td>WEC Energy Group</td><td>Equity</td><td>Utilities</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>WFC</td><td>Wells Fargo &amp;</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>WIT</td><td>Wipro Limited</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>WSM</td><td>Williams-Sonoma</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>WST</td><td>West Pharmaceutical Services</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>XLE</td><td>State Street Energy Select Sector SPDR ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>XP</td><td>XP</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>XPEV</td><td>XPeng</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>YMM</td><td>Full Truck Alliance Co.</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ZBH</td><td>Zimmer Biomet Holdings</td><td>Equity</td><td>Healthcare</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ZBRA</td><td>Zebra Technologies</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ZION</td><td>Zions Bancorporation, National Association</td><td>Equity</td><td>Financial Services</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="published"><td class=tk>ZS</td><td>Zscaler</td><td>Equity</td><td>Technology</td><td><span class="pill published">published</span></td><td class=rs></td></tr>
+<tr data-s="failed"><td class=tk>ET</td><td>Energy Transfer LP</td><td>Equity</td><td>Energy</td><td><span class="pill failed">failed</span></td><td class=rs>insufficient_bars</td></tr>
+<tr data-s="failed"><td class=tk>EVGOW</td><td>EVgo</td><td>Equity</td><td>Unclassified</td><td><span class="pill failed">failed</span></td><td class=rs>insufficient_bars</td></tr>
+<tr data-s="failed"><td class=tk>FM</td><td>iShares</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill failed">failed</span></td><td class=rs>yfinance returned empty data for FM period=1y</td></tr>
+<tr data-s="failed"><td class=tk>MIDZ</td><td>Direxion Daily Mid Cap Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill failed">failed</span></td><td class=rs>yfinance returned empty data for MIDZ period=1y</td></tr>
+<tr data-s="failed"><td class=tk>TBHC</td><td>The Brand House Collective</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill failed">failed</span></td><td class=rs>insufficient_bars</td></tr>
+<tr data-s="gated"><td class=tk>AA</td><td>Alcoa</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AAPL</td><td>Apple</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AAPU</td><td>Direxion Daily AAPL Bull 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ABNB</td><td>Airbnb</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ABSI</td><td>Absci</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ABT</td><td>Abbott Laboratories</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ACA</td><td>Arcosa</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ACGL</td><td>Arch Capital Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ACN</td><td>Accenture</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ADBE</td><td>Adobe</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ADI</td><td>Analog Devices</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ADM</td><td>Archer-Daniels-Midland</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ADP</td><td>Automatic Data Processing</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ADSK</td><td>Autodesk</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AES</td><td>The AES</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AFL</td><td>Aflac Incorporated</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AFRM</td><td>Affirm Holdings</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AG</td><td>First Majestic Silver</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AGG</td><td>iShares Core U.S. Aggregate Bond ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AGQ</td><td>ProShares Ultra Silver</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AIG</td><td>American International Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AJG</td><td>Arthur J. Gallagher &amp;</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ALAB</td><td>Astera Labs</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ALB</td><td>Albemarle</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ALGN</td><td>Align Technology</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ALL</td><td>The Allstate</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ALLE</td><td>Allegion</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ALLY</td><td>Ally Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ALNY</td><td>Alnylam Pharmaceuticals</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMAT</td><td>Applied Materials</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMBA</td><td>Ambarella</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMD</td><td>Advanced Micro Devices</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AME</td><td>AMETEK</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMKBY</td><td>A.P. Møller - Mærsk A/S</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMKR</td><td>Amkor Technology</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMP</td><td>Ameriprise Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMPG</td><td>AmpliTech Group</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMT</td><td>American Tower</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMZN</td><td>Amazon.com</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AMZU</td><td>Direxion Daily AMZN Bull 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ANDE</td><td>The Andersons</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ANET</td><td>Arista Networks</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ANFGF</td><td>Antofagasta</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ANGPY</td><td>Valterra Platinum Limited</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AON</td><td>Aon</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>APA</td><td>APA</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>APD</td><td>Air Products and Chemicals</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>APH</td><td>Amphenol</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>APLD</td><td>Applied Digital</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>APO</td><td>Apollo Global Management</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>APP</td><td>AppLovin</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ARES</td><td>Ares Management</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ARM</td><td>Arm Holdings</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ARQQ</td><td>Arqit Quantum</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AS</td><td>Amer Sports</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ASX</td><td>ASE Technology Holding Co.</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ATO</td><td>Atmos Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ATOM</td><td>Atomera Incorporated</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ATRO</td><td>Astronics</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AU</td><td>AngloGold Ashanti</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AUR</td><td>Aurora Innovation</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AVGO</td><td>Broadcom</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AVY</td><td>Avery Dennison</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>AXON</td><td>Axon Enterprise</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>B</td><td>Barrick Mining</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BABA</td><td>Alibaba Group Holding Limited</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BAC</td><td>Bank of America</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BALL</td><td>Ball</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BAX</td><td>Baxter International</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BBAI</td><td>BigBear.ai Holdings</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BBBY</td><td>Bed Bath &amp; Beyond</td><td>Equity</td><td>Unclassified</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BBGI</td><td>Beasley Broadcast Group</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BBVA</td><td>Banco Bilbao Vizcaya Argentaria</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BBY</td><td>Best Buy Co.</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BDX</td><td>Becton, Dickinson and</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BEN</td><td>Franklin Templeton</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BF-B</td><td>Brown-Forman</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BG</td><td>Bunge Global SA</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BHP</td><td>BHP Group Limited</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BIDU</td><td>Baidu</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BITB</td><td>Bitwise Bitcoin ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BITO</td><td>ProShares Bitcoin ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BITQ</td><td>Bitwise Crypto Industry Innovators ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BITU</td><td>Proshares Ultra Bitcoin ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BITX</td><td>2x Bitcoin Strategy ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BKNG</td><td>Booking Holdings</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BKR</td><td>Baker Hughes</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BLDP</td><td>Ballard Power Systems</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BLK</td><td>BlackRock</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BMY</td><td>Bristol-Myers Squibb</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BNY</td><td>The Bank of New York Mellon Cor</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BOIL</td><td>ProShares Ultra Bloomberg Natural Gas</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BOTZ</td><td>Global X Robotics &amp; Artificial Intelligence ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BR</td><td>Broadridge Financial Solutions</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BRK-B</td><td>Berkshire Hathaway</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BSOL</td><td>Bitwise Solana Staking ETF</td><td>Equity</td><td>Unclassified</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BSX</td><td>Boston Scientific</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BTC-USD</td><td>Bitcoin USD</td><td>Crypto</td><td>Cryptocurrency</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BURL</td><td>Burlington Stores</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BX</td><td>Blackstone</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BXP</td><td>BXP</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BYDDF</td><td>BYD Company Limited</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BYND</td><td>Beyond Meat</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>BZFD</td><td>BuzzFeed</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CAG</td><td>Conagra Brands</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CAH</td><td>Cardinal Health</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CAKE</td><td>The Cheesecake Factory Incorporated</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CART</td><td>Maplebear</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CASY</td><td>Casey&#x27;s General Stores</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CAT</td><td>Caterpillar</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CAVA</td><td>CAVA Group</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CB</td><td>Chubb Limited</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CBOE</td><td>Cboe Global Markets</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CBRE</td><td>CBRE Group</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CCEP</td><td>Coca-Cola Europacific Partners</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CCI</td><td>Crown Castle</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CCJ</td><td>Cameco</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CCL</td><td>Carnival Corporation</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CDNS</td><td>Cadence Design Systems</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CDW</td><td>CDW</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CEG</td><td>Constellation Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CF</td><td>CF Industries Holdings</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CFG</td><td>Citizens Financial Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CHKP</td><td>Check Point Software Technologies</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CHTR</td><td>Charter Communications</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CI</td><td>The Cigna Group</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CIEN</td><td>Ciena</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CIFR</td><td>Cipher Digital</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CINF</td><td>Cincinnati Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CL</td><td>Colgate-Palmolive</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CLBT</td><td>Cellebrite DI</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CLF</td><td>Cleveland-Cliffs</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CLSK</td><td>CleanSpark</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CLX</td><td>The Clorox</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CMCSA</td><td>Comcast</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CME</td><td>CME Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CMG</td><td>Chipotle Mexican Grill</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CMS</td><td>CMS Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CNC</td><td>Centene</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CNP</td><td>CenterPoint Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>COF</td><td>Capital One Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>COHR</td><td>Coherent</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>COIN</td><td>Coinbase Global</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CONL</td><td>GraniteShares 2x Long COIN Daily ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CONY</td><td>YieldMax COIN Option Income Strategy ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>COO</td><td>The Cooper Companies</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>COP</td><td>ConocoPhillips</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>COPX</td><td>Global X Copper Miners ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>COR</td><td>Cencora</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CORZ</td><td>Core Scientific</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>COST</td><td>Costco Wholesale</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CPA</td><td>Copa Holdings</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CPAY</td><td>Corpay</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CPNG</td><td>Coupang</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CPRT</td><td>Copart</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CPT</td><td>Camden Property Trust</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CRESY</td><td>Cresud Sociedad Anónima, Comercial, Inmobiliaria, Financiera y Agropecuaria</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CRH</td><td>CRH</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CRM</td><td>Salesforce</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CRML</td><td>Critical Metals</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CRWV</td><td>CoreWeave</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CSCO</td><td>Cisco Systems</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CSGP</td><td>CoStar Group</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CSX</td><td>CSX</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CTAS</td><td>Cintas</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CTSH</td><td>Cognizant Technology Solutions</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CTVA</td><td>Corteva</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CVNA</td><td>Carvana</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CVS</td><td>CVS Health</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CVX</td><td>Chevron</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>CXAI</td><td>CXApp</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DAR</td><td>Darling Ingredients</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DASH</td><td>DoorDash</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DD</td><td>DuPont de Nemours</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DDM</td><td>ProShares Ultra Dow30</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DDOG</td><td>Datadog</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DE</td><td>Deere &amp;</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DECK</td><td>Deckers Outdoor</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DELL</td><td>Dell Technologies</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DG</td><td>Dollar General</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DGX</td><td>Quest Diagnostics Incorporated</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DHI</td><td>D.R. Horton</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DIA</td><td>State Street SPDR Dow Jones Industrial Average ETF Trust</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DIS</td><td>The Walt Disney</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DLR</td><td>Digital Realty Trust</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DLTR</td><td>Dollar Tree</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DOC</td><td>Healthpeak Properties</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DOCN</td><td>DigitalOcean Holdings</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DOG</td><td>ProShares Short Dow30</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DOGE-USD</td><td>Dogecoin USD</td><td>Crypto</td><td>Cryptocurrency</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DOV</td><td>Dover</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DOW</td><td>Dow</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DRV</td><td>Direxion Daily Real Estate Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DUST</td><td>Direxion Daily Gold Miners Index Bear 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DVA</td><td>DaVita</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>DXD</td><td>ProShares UltraShort Dow30</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EADSY</td><td>Airbus SE</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EBAY</td><td>eBay</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ECL</td><td>Ecolab</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EFX</td><td>Equifax</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EG</td><td>Everest Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EIX</td><td>Edison International</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EL</td><td>The Estée Lauder Companies</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ELM</td><td>Elm Market Navigator ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ELV</td><td>Elevance Health</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EME</td><td>EMCOR Group</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EMR</td><td>Emerson Electric</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EOG</td><td>EOG Resources</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EQIX</td><td>Equinix</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EQT</td><td>EQT</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ERIE</td><td>Erie Indemnity</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ESS</td><td>Essex Property Trust</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ETCG</td><td>Grayscale Ethereum Classic Trust (ETC)</td><td>Equity</td><td>Unclassified</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ETH</td><td>Grayscale Ethereum Mini Trust ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ETHA</td><td>iShares Ethereum Trust ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ETHE</td><td>Grayscale Ethereum Staking ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ETHV</td><td>VanEck Ethereum ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ETHW</td><td>Bitwise Ethereum ETF</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ETN</td><td>Eaton Corporation</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ETSY</td><td>Etsy</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EVR</td><td>Evercore</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EW</td><td>Edwards Lifesciences</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EWG</td><td>iShares MSCI Germany ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EWL</td><td>iShares MSCI Switzerland ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EWU</td><td>iShares MSCI United Kingdom ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EXC</td><td>Exelon</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EXE</td><td>Expand Energy</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>EXPE</td><td>Expedia Group</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FANG</td><td>Diamondback Energy</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FAST</td><td>Fastenal</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FAZ</td><td>Direxion Daily Financial Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FBIO</td><td>Fortress Biotech</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FBL</td><td>GraniteShares 2x Long META Daily ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FDS</td><td>FactSet Research Systems</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FDX</td><td>FedEx</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FEMY</td><td>Femasys</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FER</td><td>Ferrovial</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FERG</td><td>Ferguson Enterprises</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FETH</td><td>Fidelity Ethereum Fund</td><td>ETF</td><td>Digital-Asset Fund</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FIS</td><td>Fidelity National Information Services</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FISV</td><td>Fiserv</td><td>Equity</td><td>Unclassified</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FITB</td><td>Fifth Third Bancorp</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FIX</td><td>Comfort Systems USA</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FKU</td><td>First Trust United Kingdom AlphaDEX Fund</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FLEX</td><td>Flex</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FLNG</td><td>FLEX LNG</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FMS</td><td>Fresenius Medical Care AG</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FORM</td><td>FormFactor</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FOXA</td><td>Fox</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FTAI</td><td>FTAI Aviation</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FTV</td><td>Fortive</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FUTU</td><td>Futu Holdings Limited</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FVRR</td><td>Fiverr International</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>FXI</td><td>iShares China Large-Cap ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GD</td><td>General Dynamics</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GEN</td><td>Gen Digital</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GEV</td><td>GE Vernova</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GFAI</td><td>Guardforce AI Co., Limited</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GFF</td><td>Griffon</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GGLL</td><td>Direxion Daily GOOGL Bull 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GILD</td><td>Gilead Sciences</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GIS</td><td>General Mills</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GLD</td><td>SPDR Gold Shares</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GLDM</td><td>SPDR Gold MiniShares</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GLL</td><td>ProShares UltraShort Gold</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GLW</td><td>Corning Incorporated</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GM</td><td>General Motors</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GNRC</td><td>Generac Holdings</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GOOG</td><td>Alphabet</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GOOGL</td><td>Alphabet</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GPCR</td><td>Structure Therapeutics</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GPN</td><td>Global Payments</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GRAB</td><td>Grab Holdings Limited</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GRMN</td><td>Garmin</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GRNY</td><td>Fundstrat Granny Shots US Large Cap ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>GWW</td><td>W.W. Grainger</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HAIN</td><td>The Hain Celestial Group</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HAL</td><td>Halliburton</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HAS</td><td>Hasbro</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HASI</td><td>HA Sustainable Infrastructure Capital</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HIG</td><td>The Hartford Insurance Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HII</td><td>Huntington Ingalls Industries</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HLT</td><td>Hilton Worldwide Holdings</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HON</td><td>Honeywell International</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HOOD</td><td>Robinhood Markets</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HOOG</td><td>Leverage Shares 2X Long HOOD Daily ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HOOX</td><td>Defiance Daily Target 2X Long HOOD ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HPE</td><td>Hewlett Packard Enterprise</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HRL</td><td>Hormel Foods</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HST</td><td>Host Hotels &amp; Resorts</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HSY</td><td>The Hershey</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HUBB</td><td>Hubbell Incorporated</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HUBS</td><td>HubSpot</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HUM</td><td>Humana</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HUT</td><td>Hut 8</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>HWM</td><td>Howmet Aerospace</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IBKR</td><td>Interactive Brokers Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IBM</td><td>International Business Machines</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ICE</td><td>Intercontinental Exchange</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IDXX</td><td>IDEXX Laboratories</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IEV</td><td>iShares Europe ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IEX</td><td>IDEX</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IFF</td><td>International Flavors &amp; Fragrances</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>INCY</td><td>Incyte</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>INFQ</td><td>Infleqtion</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>INTC</td><td>Intel</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>INTU</td><td>Intuit</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>INVH</td><td>Invitation Homes</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IP</td><td>International Paper</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IQ</td><td>iQIYI</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IR</td><td>Ingersoll Rand</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IREN</td><td>IREN Limited</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IRM</td><td>Iron Mountain Incorporated</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ISRG</td><td>Intuitive Surgical</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IT</td><td>Gartner</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ITUB</td><td>Itaú Unibanco Holding</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ITW</td><td>Illinois Tool Works</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IVV</td><td>iShares Core S&amp;P 500 ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>IWM</td><td>iShares Russell 2000 ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>J</td><td>Jacobs Solutions</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>JBL</td><td>Jabil</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>JD</td><td>JD.com</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>JKHY</td><td>Jack Henry &amp; Associates</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>JKS</td><td>JinkoSolar Holding Co.</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>JNJ</td><td>Johnson &amp; Johnson</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>JPM</td><td>JPMorgan Chase &amp;</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KDP</td><td>Keurig Dr Pepper</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KEYS</td><td>Keysight Technologies</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KHC</td><td>The Kraft Heinz</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KKR</td><td>KKR &amp; Co.</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KLAC</td><td>KLA</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KLIC</td><td>Kulicke and Soffa Industries</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KMI</td><td>Kinder Morgan</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KNSL</td><td>Kinsale Capital Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KO</td><td>The Coca-Cola</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KOLD</td><td>ProShares UltraShort Bloomberg Natural Gas</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KVUE</td><td>Kenvue</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>KWEB</td><td>KraneShares CSI China Internet ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>L</td><td>Loews</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LABD</td><td>Direxion Daily S&amp;P Biotech Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LABU</td><td>Direxion Daily S&amp;P Biotech Bull 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LAES</td><td>SEALSQ</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LB</td><td>LandBridge Company LLC</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LCID</td><td>Lucid Group</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LDOS</td><td>Leidos Holdings</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LH</td><td>Labcorp Holdings</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LHX</td><td>L3Harris Technologies</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LI</td><td>Li Auto</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LITE</td><td>Lumentum Holdings</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LKNCY</td><td>Luckin Coffee</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LLY</td><td>Eli Lilly and</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LMND</td><td>Lemonade</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LMT</td><td>Lockheed Martin</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LNT</td><td>Alliant Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LOW</td><td>Lowe&#x27;s Companies</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LRCX</td><td>Lam Research</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LULU</td><td>lululemon athletica inc.</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LUV</td><td>Southwest Airlines</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LVS</td><td>Las Vegas Sands</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LWAY</td><td>Lifeway Foods</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LYB</td><td>LyondellBasell Industries</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LYFT</td><td>Lyft</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LYG</td><td>Lloyds Banking Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>LYV</td><td>Live Nation Entertainment</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MA</td><td>Mastercard Incorporated</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MAA</td><td>Mid-America Apartment Communities</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MAR</td><td>Marriott International</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MARA</td><td>MARA Holdings</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MBGYY</td><td>Mercedes-Benz Group AG</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MCD</td><td>McDonald&#x27;s</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MCHP</td><td>Microchip Technology Incorporated</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MCO</td><td>Moody&#x27;s</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MDLZ</td><td>Mondelez International</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MGM</td><td>MGM Resorts International</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MGPI</td><td>MGP Ingredients</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MKC</td><td>McCormick &amp; Company, Incorporated</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MLM</td><td>Martin Marietta Materials</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MMM</td><td>3M</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MNST</td><td>Monster Beverage</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MO</td><td>Altria Group</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MOD</td><td>Modine Manufacturing</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MOS</td><td>The Mosaic</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MP</td><td>MP Materials</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MPC</td><td>Marathon Petroleum</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MPWR</td><td>Monolithic Power Systems</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MRK</td><td>Merck &amp; Co.</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MRP</td><td>Millrose Properties</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MRSH</td><td>Marsh &amp; McLennan Companies</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MRVL</td><td>Marvell Technology</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MSCI</td><td>MSCI</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MSI</td><td>Motorola Solutions</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MSTR</td><td>Strategy</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MT</td><td>ArcelorMittal</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MTB</td><td>M&amp;T Bank</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MU</td><td>Micron Technology</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>MYY</td><td>ProShares Short MidCap400</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NBIS</td><td>Nebius Group</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NDAQ</td><td>Nasdaq</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NEM</td><td>Newmont</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NFLX</td><td>Netflix</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NGVC</td><td>Natural Grocers by Vitamin Cottage</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NI</td><td>NiSource</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NIO</td><td>NIO</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NKE</td><td>NIKE</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NNN</td><td>NNN REIT</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NOC</td><td>Northrop Grumman</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NOK</td><td>Nokia Oyj</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NOW</td><td>ServiceNow</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NRG</td><td>NRG Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NTAP</td><td>NetApp</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NVD</td><td>Graniteshares 2x Short NVDA Daily ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NVDA</td><td>NVIDIA</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NVDL</td><td>GraniteShares 2x Long NVDA Daily ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NVDX</td><td>T-Rex 2X Long NVIDIA Daily Target ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NVR</td><td>NVR</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NWS</td><td>News</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NWSA</td><td>News</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>NXE</td><td>NexGen Energy</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>O</td><td>Realty Income</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OGN</td><td>Organon &amp;</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OIH</td><td>VanEck Oil Services ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OKE</td><td>ONEOK</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OKLL</td><td>Defiance Daily Target 2X Long OKLO ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OMC</td><td>Omnicom Group</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ON</td><td>ON Semiconductor</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ONON</td><td>On Holding AG</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ONTO</td><td>Onto Innovation</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ORCL</td><td>Oracle</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ORLY</td><td>O&#x27;Reilly Automotive</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OTF</td><td>Blue Owl Technology Finance</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OTIS</td><td>Otis Worldwide</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OUSM</td><td>ALPS O&#x27;Shares U.S. Small-Cap Quality Dividend ETF Shares</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OWL</td><td>Blue Owl Capital</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>OXY</td><td>Occidental Petroleum</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PAAS</td><td>Pan American Silver</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PATH</td><td>UiPath</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PAYX</td><td>Paychex</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PBW</td><td>Invesco WilderHill Clean Energy ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PCAR</td><td>PACCAR</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PCG</td><td>PG&amp;E</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PDD</td><td>PDD Holdings</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PEG</td><td>Public Service Enterprise Group Incorporated</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PEP</td><td>PepsiCo</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PFE</td><td>Pfizer</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PFG</td><td>Principal Financial Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PG</td><td>The Procter &amp; Gamble</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PGR</td><td>The Progressive</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PH</td><td>Parker-Hannifin</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PHM</td><td>PulteGroup</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PKG</td><td>Packaging Corporation of America</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PKX</td><td>POSCO Holdings</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PLD</td><td>Prologis</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PLTR</td><td>Palantir Technologies</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PM</td><td>Philip Morris International</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PNC</td><td>The PNC Financial Services Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PNFP</td><td>Pinnacle Financial Partners</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PNW</td><td>Pinnacle West Capital</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PODD</td><td>Insulet</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PONY</td><td>Pony AI</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PPG</td><td>PPG Industries</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PPLT</td><td>abrdn Physical Platinum Shares ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PRU</td><td>Prudential Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PSX</td><td>Phillips 66</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PTC</td><td>PTC</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PWR</td><td>Quanta Services</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>PYPL</td><td>PayPal Holdings</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>Q</td><td>Qnity Electronics</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>QBTX</td><td>Tradr 2X Long QBTS Daily ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>QBTZ</td><td>Defiance Daily Target 2X Short QBTS ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>QCOM</td><td>QUALCOMM Incorporated</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>QNC</td><td>Quantum eMotion</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>QS</td><td>QuantumScape</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>QSI</td><td>Quantum-Si incorporated</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>QXO</td><td>QXO</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>QYLD</td><td>Global X NASDAQ 100 Covered Call ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RBLX</td><td>Roblox</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RCL</td><td>Royal Caribbean Cruises</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RDDT</td><td>Reddit</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RDW</td><td>Redwire</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>REBN</td><td>Reborn Coffee</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>REG</td><td>Regency Centers</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>REGN</td><td>Regeneron Pharmaceuticals</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>REMX</td><td>VanEck Rare Earth and Strategic Metals ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RF</td><td>Regions Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RGTX</td><td>Defiance Daily Target 2X Long RGTI ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RGTZ</td><td>Defiance Daily Target 2X Short RGTI ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RIG</td><td>Transocean</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RIO</td><td>Rio Tinto Group</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RIOT</td><td>Riot Platforms</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RJF</td><td>Raymond James Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RKDA</td><td>Arcadia Biosciences</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RKLB</td><td>Rocket Lab</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RL</td><td>Ralph Lauren</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RLAY</td><td>Relay Therapeutics</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RMD</td><td>ResMed</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ROK</td><td>Rockwell Automation</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ROL</td><td>Rollins</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ROOT</td><td>Root</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ROP</td><td>Roper Technologies</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RSG</td><td>Republic Services</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RSP</td><td>Invesco S&amp;P 500 Equal Weight ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RTX</td><td>RTX</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RWM</td><td>ProShares Short Russell2000</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>RXRX</td><td>Recursion Pharmaceuticals</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SAIC</td><td>Science Applications International</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SAN</td><td>Banco Santander</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SAP</td><td>SAP SE</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SBAC</td><td>SBA Communications</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SBB</td><td>ProShares Short SmallCap600</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SBRA</td><td>Sabra Health Care REIT</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SBSW</td><td>Sibanye Stillwater Limited</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SBUX</td><td>Starbucks</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SCCO</td><td>Southern Copper</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SCHW</td><td>The Charles Schwab</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SDOW</td><td>ProShares UltraPro Short Dow30</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SDP</td><td>ProShares UltraShort Utilities</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SEB</td><td>Seaboard</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SEMI</td><td>Columbia Select Technology ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SFM</td><td>Sprouts Farmers Market</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SFTBY</td><td>SoftBank Group</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SG</td><td>Sweetgreen</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SGML</td><td>Sigma Lithium</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SHAK</td><td>Shake Shack</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SHEL</td><td>Shell</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SHOP</td><td>Shopify</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SHW</td><td>The Sherwin-Williams</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SJM</td><td>The J. M. Smucker</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SLB</td><td>SLB</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SLG</td><td>SL Green Realty</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SLV</td><td>iShares Silver Trust</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SMDD</td><td>ProShares UltraPro Short MidCap400</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SMH</td><td>VanEck Semiconductor ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SMST</td><td>Defiance Daily Target 2X Short MSTR ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SMTC</td><td>Semtech</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SN</td><td>SharkNinja</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated" class=hl><td class=tk>SNDK</td><td>Sandisk</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SNDU</td><td>T-REX 2X Long SNDK Daily Target ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SNOW</td><td>Snowflake</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SNPS</td><td>Synopsys</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SO</td><td>The Southern</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SOLV</td><td>Solventum</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SOLZ</td><td>Solana ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SOUN</td><td>SoundHound AI</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SOUX</td><td>Defiance Daily Target 2X Long SOUN ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SOXL</td><td>Direxion Daily Semiconductor Bull 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SPAM</td><td>Themes Cybersecurity ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SPG</td><td>Simon Property Group</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SPGI</td><td>S&amp;P Global</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SPOT</td><td>Spotify Technology</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SPWR</td><td>SunPower</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SRNE</td><td>Sorrento Therapeutics</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SRRK</td><td>Scholar Rock Holding</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SRTA</td><td>Strata Critical Medical</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SRTY</td><td>ProShares UltraPro Short Russell2000</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SRUUF</td><td>Sprott Physical Uranium Trust Fund</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>STE</td><td>STERIS</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>STLD</td><td>Steel Dynamics</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>STZ</td><td>Constellation Brands</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SW</td><td>Smurfit Westrock Plc</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SWK</td><td>Stanley Black &amp; Decker</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SWKS</td><td>Skyworks Solutions</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SYF</td><td>Synchrony Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SYK</td><td>Stryker</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SYM</td><td>Symbotic</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SYY</td><td>Sysco</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>SZK</td><td>ProShares UltraShort Consumer Staples</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>T</td><td>AT&amp;T</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TACK</td><td>Fairlead Tactical Sector Fund</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TAP</td><td>Molson Coors Beverage</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TCEHY</td><td>Tencent Holdings Limited</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TDG</td><td>TransDigm Group Incorporated</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TDY</td><td>Teledyne Technologies Incorporated</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TECH</td><td>Bio-Techne</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TEL</td><td>TE Connectivity</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TER</td><td>Teradyne</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TEX</td><td>Terex</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TFC</td><td>Truist Financial</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TGE</td><td>The Generation Essentials Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TGT</td><td>Target</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TH</td><td>Target Hospitality</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TIGR</td><td>UP Fintech Holding Limited</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TJX</td><td>The TJX Companies</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TKO</td><td>TKO Group Holdings</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TLT</td><td>iShares 20+ Year Treasury Bond ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TNA</td><td>Direxion Daily Small Cap Bull 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TNK</td><td>Teekay Tankers</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TOL</td><td>Toll Brothers</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TOST</td><td>Toast</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TPL</td><td>Texas Pacific Land</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TQQQ</td><td>ProShares UltraPro QQQ</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TRI</td><td>Thomson Reuters</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TRMD</td><td>TORM</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TROW</td><td>T. Rowe Price Group</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TRV</td><td>The Travelers Companies</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TSCO</td><td>Tractor Supply</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TSDD</td><td>Graniteshares 2x Short TSLA Daily ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TSLA</td><td>Tesla</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TSLL</td><td>Direxion Daily TSLA Bull 2X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TSLR</td><td>Graniteshares 2x Long TSLA Daily ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TSLS</td><td>Direxion Daily TSLA Bear 1X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TSLZ</td><td>T-Rex 2X Inverse Tesla Daily Target ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TSM</td><td>Taiwan Semiconductor Manufacturing Company Limited</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TSN</td><td>Tyson Foods</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TT</td><td>Trane Technologies</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TTWO</td><td>Take-Two Interactive Software</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TUR</td><td>iShares MSCI Turkey ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TWM</td><td>ProShares UltraShort Russell2000</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TXN</td><td>Texas Instruments Incorporated</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TYL</td><td>Tyler Technologies</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>TZA</td><td>Direxion Daily Small Cap Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UBER</td><td>Uber Technologies</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UCAR</td><td>U Power Limited</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UCO</td><td>ProShares Ultra Bloomberg Crude Oil</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UCTT</td><td>Ultra Clean Holdings</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UDOW</td><td>ProShares UltraPro Dow30</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UDR</td><td>UDR</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UEC</td><td>Uranium Energy</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UGL</td><td>ProShares Ultra Gold</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UHS</td><td>Universal Health Services</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UI</td><td>Ubiquiti</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ULTA</td><td>Ulta Beauty</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UNH</td><td>UnitedHealth Group Incorporated</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UPST</td><td>Upstart Holdings</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UPWK</td><td>Upwork</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>URA</td><td>Global X Uranium ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>URI</td><td>United Rentals</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>URNM</td><td>Sprott Uranium Miners ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>UVXY</td><td>ProShares Ultra VIX Short-Term Futures ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>V</td><td>Visa</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VALE</td><td>Vale</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VECO</td><td>Veeco Instruments</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VGK</td><td>Vanguard FTSE Europe ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VGT</td><td>Vanguard Information Technology Index Fund ETF Shares</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VICI</td><td>VICI Properties</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VIS</td><td>Vanguard Industrials Index Fund ETF Shares</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VIXY</td><td>ProShares VIX Short-Term Futures ETF</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VKTX</td><td>Viking Therapeutics</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VLO</td><td>Valero Energy</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VMC</td><td>Vulcan Materials</td><td>Equity</td><td>Basic Materials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VNOM</td><td>Viper Energy</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VOX</td><td>Vanguard Communication Services Index Fund ETF Shares</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VRSK</td><td>Verisk Analytics</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VRSN</td><td>VeriSign</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VRTX</td><td>Vertex Pharmaceuticals Incorporated</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VST</td><td>Vistra</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VTR</td><td>Ventas</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VTWO</td><td>Vanguard Russell 2000 Index Fund ETF Shares</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VTWV</td><td>Vanguard Russell 2000 Value Index Fund ETF Shares</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>VZ</td><td>Verizon Communications</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WAB</td><td>Westinghouse Air Brake Technologies</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WAL</td><td>Western Alliance Bancorporation</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WANT</td><td>Direxion Daily Cnsmr Discret Bull 3XShrs</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WBD</td><td>Warner Bros. Discovery</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WDAY</td><td>Workday</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WDC</td><td>Western Digital</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WEAT</td><td>Teucrium Wheat Fund</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WELL</td><td>Welltower</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WEN</td><td>The Wendy&#x27;s</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WHR</td><td>Whirlpool</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WIMI</td><td>WiMi Hologram Cloud</td><td>Equity</td><td>Communication Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WISE</td><td>Themes Generative Artificial Intelligence ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WM</td><td>Waste Management</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WMB</td><td>The Williams Companies</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WMT</td><td>Walmart</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WRB</td><td>W. R. Berkley</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WTI</td><td>W&amp;T Offshore</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WTW</td><td>Willis Towers Watson Public Limited</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WULF</td><td>TeraWulf</td><td>Equity</td><td>Financial Services</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WY</td><td>Weyerhaeuser</td><td>Equity</td><td>Real Estate</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>WYNN</td><td>Wynn Resorts, Limited</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>XEL</td><td>Xcel Energy</td><td>Equity</td><td>Utilities</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>XLB</td><td>State Street Materials Select Sector SPDR ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>XLC</td><td>State Street Communication Services Select Sector SPDR ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>XLI</td><td>State Street Industrial Select Sector SPDR ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>XLU</td><td>State Street Utilities Select Sector SPDR ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>XMAG</td><td>Defiance Large Cap ex-Mag 7 ETF</td><td>ETF</td><td>Index / Sector / Thematic</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>XOM</td><td>ExxonMobil Holdings</td><td>Equity</td><td>Energy</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>XYL</td><td>Xylem</td><td>Equity</td><td>Industrials</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>XYZ</td><td>Block</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>YANG</td><td>Direxion Daily FTSE China Bear 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>YINN</td><td>Direxion Daily FTSE China Bull 3X Shares</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>YQ</td><td>17 Education &amp; Technology Group</td><td>Equity</td><td>Consumer Defensive</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>YUM</td><td>Yum! Brands</td><td>Equity</td><td>Consumer Cyclical</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ZM</td><td>Zoom Communications</td><td>Equity</td><td>Technology</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ZSL</td><td>ProShares UltraShort Silver</td><td>ETF</td><td>Leveraged &amp; Inverse</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+<tr data-s="gated"><td class=tk>ZTS</td><td>Zoetis</td><td>Equity</td><td>Healthcare</td><td><span class="pill gated">gated</span></td><td class=rs>gated</td></tr>
+</tbody></table></div>
+<script>
+var q=document.getElementById('q'),st=document.getElementById('st'),rows=[].slice.call(document.querySelectorAll('#tb tr'));
+function f(){var s=q.value.toLowerCase(),k=st.value;rows.forEach(function(r){r.hidden=(k&&r.dataset.s!==k)||(s&&r.textContent.toLowerCase().indexOf(s)<0)})}
+q.oninput=f;st.onchange=f;
+</script></main></body></html>

@@ -59,6 +59,8 @@ import {
   backtestUniverse,
   universeFromWatchlist,
   watchlistFromUniverse,
+  getBacktestHistory,
+  getUniverseRunHistory,
 } from "./universe";
 import { db } from "./db";
 
@@ -468,6 +470,61 @@ describe("wilson bounds + backtest cache", () => {
     });
     await addTicker(u.id!, "MSFT");
     expect(await getCachedUniverseBacktest(u.id!, 20)).toBeNull();
+  });
+});
+
+describe("admin run history", () => {
+  function addRun(universeId: number, startedAt: number) {
+    return db!.universeRuns.add({
+      universeId,
+      universeRevision: 1,
+      period: "3mo",
+      startedAt,
+      finishedAt: startedAt,
+      status: "complete",
+      results: [],
+      summary: null,
+    });
+  }
+
+  it("scopes scans to one universe, newest first, with names attached", async () => {
+    const a = await createUniverse("History A", { tickers: ["AAPL"] });
+    const b = await createUniverse("History B", { tickers: ["MSFT"] });
+    await addRun(a.id!, 1000);
+    await addRun(a.id!, 3000);
+    await addRun(b.id!, 2000);
+
+    const onlyA = await getUniverseRunHistory(a.id!);
+    expect(onlyA.map((r) => r.startedAt)).toEqual([3000, 1000]);
+    expect(onlyA.every((r) => r.universeName === "History A")).toBe(true);
+
+    const all = await getUniverseRunHistory(null);
+    const mine = all.filter((r) => r.universeId === a.id || r.universeId === b.id);
+    expect(mine.map((r) => r.startedAt)).toEqual([3000, 2000, 1000]);
+  });
+
+  it("scopes backtests to one universe", async () => {
+    const a = await createUniverse("History C", { tickers: ["AAPL"] });
+    const b = await createUniverse("History D", { tickers: ["MSFT"] });
+    for (const [universeId, ranAt] of [[a.id!, 10], [b.id!, 20]]) {
+      await db!.universeBacktests.add({
+        universeId,
+        universeRevision: 1,
+        horizonDays: 20,
+        ranAt,
+        byStrength: [],
+        byCategory: [],
+        byTicker: [],
+        tickersScored: 1,
+        tickersRequested: 1,
+        hitsTotal: 1,
+        signalsTotal: 2,
+        baselineUpRate: null,
+      });
+    }
+    const onlyB = await getBacktestHistory(b.id!);
+    expect(onlyB).toHaveLength(1);
+    expect(onlyB[0].universeName).toBe("History D");
   });
 });
 

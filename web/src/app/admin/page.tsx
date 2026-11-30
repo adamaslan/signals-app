@@ -1,4 +1,4 @@
-import { AdminBacktestHistory } from "@/components/AdminBacktestHistory";
+import { AdminRunHistory } from "@/components/AdminRunHistory";
 
 export default function AdminPage() {
   return (
@@ -11,11 +11,12 @@ export default function AdminPage() {
           Admin
         </h1>
         <p className="text-gray-500 text-sm mt-1">
-          Backtest history for this device&apos;s profile. Local-only — no
-          account required.
+          Run history for this device&apos;s profile — universe scans,
+          backtests, and single-ticker analyses. Stored locally in this
+          browser; no account required.
         </p>
       </div>
-      <AdminBacktestHistory />
+      <AdminRunHistory />
     </div>
   );
 }
